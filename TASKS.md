@@ -43,6 +43,7 @@
 | 049 | Qwen3-8B 下载 + 完整 LoRA 训练（1000 steps）| ✅ **完成** | P0 | 朵朵 | 训练验证 | models/qwen3-8b (17.4GB), adapters/hex64-qwen3-8b-final/checkpoint-1000/, loss=3.44→0.046, acc=98.6%, bf16+INT4+gradient_checkpointing, 训练耗时~2.3h |
 | 050 | 测试验证（103/103 通过）| ✅ **完成** | P1 | 朵朵 | 质量验证 | core.test.js + core_extended.test.js 全部通过，adapter 管理/语义缓存/训练数据完整性检查 |
 | 051 | 环境校验修复（清理临时目录 + 更新文档）| ✅ **完成** | P1 | 朵朵 | 最终验证 | verify_env.py 20/20 通过，TRAINING_MANUAL.md 重写，README 更新 |
+| 052 | HXL-030: qwen_loader 接 v1 adapter + 推理验证 + System Prompt 固化 | ✅ **完成** | P0 | 朵朵 | Adapter 验证 | test_hex64.jsonl (20条) / system_hex64_v1.txt / eval_adapter.py / eval_v1.md / qwen_loader.py(v2) |
 ## 5090 部署路径（2026.7 新增）
 
 ```bash
