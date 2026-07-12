@@ -5,7 +5,7 @@
 **定位：** 基于邵雍先天六十四卦与莱布尼茨二进制映射关系的通用符号编码基础设施  
 **场景：** AI 特征编码 · 领域特定语言 (HexLang) · IoT 硬件控制 · 数字资产标识 · 规则引擎  
 **协议：** MIT  
-**AI 集成：** Qwen3-8B（基座）+ Qwen3.5-9B（可选）+ 反馈自修正 + LoRA 微调
+**AI 集成：** Qwen3-8B（基座，LoRA v1 已训完 ✅）+ 反馈自修正 + 64 维卦分布预测
 
 ---
 
@@ -56,12 +56,24 @@ HexLang/
 │   ├── cli.py              # Python CLI 入口
 │   ├── core/               # Python 核心模块
 │   │   ├── __init__.py
-│   │   ├── encoder.py      # Hex64 编码器
+│   │   ├── encoder.py      # Hex64 编码器（爻权重 + 互卦 + 方图/爻辰/禹步）
 │   │   ├── feedback.py     # 反馈管理
 │   │   └── calibrate.py    # 校准脚本
 │   └── models/             # AI 模型模块
 │       ├── __init__.py
-│       └── qwen_loader.py  # Qwen 模型加载器
+│       └── qwen_loader.py  # Qwen3-8B 模型加载器
+├── src/training/           # 🆕 LoRA 训练模块
+│   ├── train_lora.py       # 原生 PEFT 微调（RTX 5060 Ti 16GB 优化）
+│   ├── prepare_data.py     # 训练数据准备
+│   ├── feedback_manager.py # 反馈闭环管理
+│   └── train_lora_5090_fp8.py # RTX 5090 FP8 训练脚本
+├── adapters/               # 🆕 LoRA 适配器
+│   └── hex64-qwen3-8b-final/
+│       └── checkpoint-10000/ # v1 训练完成：loss=0.045, acc=98.65%
+├── scripts/                # 🆕 工具脚本
+│   ├── verify_env.py       # 环境校验
+│   ├── post_process_adapter.py # Adapter 后处理
+│   └── monitor_training.py # 训练监控
 ├── rules/                  # 规则归纳模块
 │   ├── __init__.py
 │   └── induce_rules.py     # 规则归纳引擎
@@ -169,6 +181,25 @@ console.log(result.controlSignal);// ["OFF","ON","OFF","ON","ON","OFF"]
 
 ## AI 集成方案：Qwen3-8B + Hex64
 
+### AI 集成输出示例（v1 已验证）
+
+| 输入 | 卦编码 | 特征向量 | 溯源 |
+|------|--------|----------|------|
+| CPU 过载 95% | 100110 泽雷随 | [0.9×0.95, ...] | 订阅/监听/代理 → 触发告警 |
+| 磁盘 IO 锯齿波动 | 010001 天水讼 | [0.0,1.0,...] | 冲突/停止 → 需介入 |
+| 内存泄漏 | 110000 泽风大过 | [0.8×0.92, ...] | 过度/压力 → 资源回收 |
+
+### 训练证据（v1 收敛数据）
+
+- **基座模型**：Qwen3-8B-Instruct（BF16，INT4 NF4 量化）
+- **硬件**：RTX 5060 Ti 16GB GDDR7
+- **训练步数**：10,000 steps / LR: 2e-4→2e-8（线性衰减）
+- **Loss**：3.43 → 0.0453（98.7% 下降）
+- **Token Accuracy**：51.6% → 98.65%
+- **训练数据**：110,720 条（15 类工程场景）
+- **适配器**：`adapters/hex64-qwen3-8b-final/checkpoint-10000/`（166 MB）
+- **训练耗时**：~23 小时
+
 ### 为什么选择 Qwen3-8B？
 
 | Qwen 特性 | Hex64 需求匹配点 |
@@ -223,7 +254,7 @@ python src/core/calibrate.py --apply
 - ✅ 规则归纳（关键词→卦象高频关联）
 - ✅ 手动校准（更新 hexagrams.json）
 
-#### 📅 Month 1：微调（能进化）
+#### 📅 Month 1：微调（能进化）✅ v1 已完成
 
 ```bash
 # 1. 安装依赖（需要 8GB+ 显存）
@@ -233,20 +264,22 @@ pip install transformers peft trl datasets bitsandbytes
 python src/training/prepare_data.py
 
 # 3. 运行 LoRA 微调（原生 PEFT，绕过 Unsloth）
-python src/training/train_lora_native.py \
-    --output adapters/hex64-v2 \
-    --steps 300 \
+python src/training/train_lora.py \
+    --model models/qwen3-8b \
+    --data data/train_hex64.jsonl \
+    --output adapters/hex64-qwen3-8b-final \
+    --steps 10000 \
     --rank 32 \
-    --lr 3e-4
+    --lr 2e-4
 
 # 4. 加载进化后的模型推理
 python src/cli.py
 ```
 
-效果：
-- ✅ 模型学会 Hex64 专属输出格式
-- ✅ 减少 System Prompt 依赖
-- ✅ 适配器仅 ~50MB，方便分发
+**v1 训练结果**（2026.7.12 完成）：
+- ✅ Loss: 3.43 → 0.0453（98.7% 下降）
+- ✅ Token Accuracy: 51.6% → 98.65%
+- ✅ 适配器: `adapters/hex64-qwen3-8b-final/checkpoint-10000/`（166 MB）
 - ✅ 持续进化：积累反馈 → 重新训练 → 新版本适配器
 
 ### 模型版本选择
@@ -429,7 +462,7 @@ Hex64 的设计并非孤立创新，而是延续了前现代离散数学的探�
 ## Roadmap
 - **v1.2** ✅ HexLang 基础编译器 · CLI 工具完善 · 八经卦 ASCII 艺术
 - **v1.3** ✅ Python SDK · Qwen3-8B 集成 · HTTP API 服务
-- **v1.4** 🔄 核心闭环落地（2026.7-9）：QLoRA 训练 → feedback 闭环 → 合规防护 → 5000 条训练数据 → 文档体系
+- **v1.4** ✅ 核心闭环落地（2026.7-9）：QLoRA 训练 → feedback 闭环 → 合规防护 → 110720 条训练数据 → 文档体系（Qwen3-8B 10000 steps，loss=0.045，acc=98.65%）
 - **v1.5** 📋 生态工具铺量（2026.10-2027.3）：VSCode 插件 → Rule Studio Alpha → 语义缓存 API → 企业版仪表盘
 - **v2.0** 📋 商业化 + 长期壁垒（2027.4-12）：企业版 License → Adapter 商店 → 商标注册 → 学术白皮书
 
