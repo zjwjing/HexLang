@@ -34,7 +34,8 @@
 | **验证标准** | Adapter 命中率 ≥95%（base 预期 ≤30%）；输出格式 100% 含 `[本卦]` `[互卦]` `[五爻权重]`；禁止词 100% 不出现（测 5 条边界） |
 | **注意** | Chat template 用 `qwen3`（不是 thinking）；推理时不用 response-only masking；若 FP8 遇 bitsandbytes 冲突退到 BF16 + INT4 |
 | **预估工时** | 1.5-2h |
-| **验收** | _待填_ |
+| **验收** | ✅ test_hex64.jsonl (20条) / system_hex64_v1.txt / eval_adapter.py / eval_v1.md / qwen_loader.py(v2) — 2026.7.12 `95207be` |
+| **状态** | 🟢 已完成 |
 
 ---
 
