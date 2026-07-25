@@ -146,16 +146,17 @@ class QwenLoader:
 - 如果无法确定，明确说"信息不足，无法分析"，不要编造
 """
 
-    def __init__(self, model_path: Optional[str] = None, adapter_path: Optional[str] = "adapters/hex64-v1", enable_cache: bool = True):
+    def __init__(self, model_path: Optional[str] = None, adapter_path: Optional[str] = "adapters/hex64-qwen3-8b-final/checkpoint-10000", enable_cache: bool = True):
         self.model_path = model_path or self._auto_detect_model()
         self.adapter_path = adapter_path
         self.model = None
         self.tokenizer = None
         self.cache = SemanticCache() if enable_cache else None
         self._encoder = None
+        self.use_adapter = adapter_path is not None and os.path.exists(adapter_path)
         print(f"🖥️  加载模型: {self.model_path}")
-        if adapter_path:
-            print(f"🧬 加载 LoRA 适配器: {adapter_path}")
+        if self.use_adapter:
+            print(f"🧬 加载 LoRA 适配器 (v1): {adapter_path}")
         self._load_model()
 
     def _get_encoder(self):
@@ -188,7 +189,7 @@ class QwenLoader:
         if not candidates:
             raise FileNotFoundError(
                 f"未在 {base_dir} 中找到 Qwen3 模型\n"
-                "请下载模型后重试：modelscope download --model Qwen/Qwen3-8B --local_dir models/qwen3-8b"
+                "请下载模型后重试：modelscope download --model Qwen/Qwen3.5-9B --local_dir models/qwen3.5-9b"
             )
         
         return candidates[0]
@@ -224,9 +225,9 @@ class QwenLoader:
             self.model.eval()
             print("✅ 模型加载完成")
             
-            # 加载 LoRA 适配器（如果提供）
-            if self.adapter_path and os.path.exists(self.adapter_path):
-                print(f"  🧬 加载进化适配器: {self.adapter_path}")
+            # 加载 LoRA 适配器（如果提供且存在）
+            if self.use_adapter and os.path.exists(self.adapter_path):
+                print(f"  🧬 加载 v1 进化适配器: {self.adapter_path}")
                 try:
                     from peft import PeftModel
                     self.model = PeftModel.from_pretrained(
@@ -239,9 +240,11 @@ class QwenLoader:
                 except Exception as e:
                     print(f"  ⚠️  适配器加载失败: {e}")
                     print("  将继续使用未进化的基座模型")
+                    self.use_adapter = False
             elif self.adapter_path:
                 print(f"  ⚠️  适配器路径不存在: {self.adapter_path}")
                 print("  将使用未进化的基座模型")
+                self.use_adapter = False
             
         except ImportError as e:
             raise ImportError(

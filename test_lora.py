@@ -15,7 +15,7 @@ print("="*60 + "\n")
 
 # 加载基础模型
 model_path = "models/qwen3-8b"
-adapter_path = "adapters/hex64-v1"
+adapter_path = "adapters/hex64-qwen3-8b-5060ti"
 
 print(f"1. 加载基础模型（INT4 量化）: {model_path}")
 
