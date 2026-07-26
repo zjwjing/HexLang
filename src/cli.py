@@ -45,10 +45,8 @@ import os
 import json
 from datetime import datetime
 
-# Windows UTF-8 兼容
-if sys.stdout.encoding.lower() != 'utf-8':
-    import io
-    sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
+from src.utils import ensure_utf8_stdout
+ensure_utf8_stdout()
 
 # 添加项目根目录到路径
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))

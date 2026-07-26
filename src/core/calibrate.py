@@ -63,8 +63,9 @@ class Calibrator:
             feedback_file: 反馈文件路径
             hex_db_path: 六十四卦数据文件路径
         """
+        base_dir = Path(__file__).parent.parent.parent
+        
         if feedback_file is None:
-            base_dir = Path(__file__).parent.parent.parent
             feedback_file = str(base_dir / 'data' / 'feedback.json')
         
         if hex_db_path is None:

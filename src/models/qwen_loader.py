@@ -202,7 +202,7 @@ class QwenLoader:
             # 加载 tokenizer
             self.tokenizer = AutoTokenizer.from_pretrained(
                 self.model_path,
-                trust_remote_code=True,
+                trust_remote_code=False,
                 padding_side='left'
             )
             
@@ -219,7 +219,7 @@ class QwenLoader:
                 self.model_path,
                 quantization_config=bnb_config,
                 device_map='auto',
-                trust_remote_code=True
+                trust_remote_code=False
             )
             
             self.model.eval()

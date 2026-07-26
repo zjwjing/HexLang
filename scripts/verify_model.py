@@ -14,10 +14,8 @@ import sys
 import os
 from pathlib import Path
 
-# UTF-8 兼容
-if sys.stdout.encoding.lower() != 'utf-8':
-    import io
-    sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
+from src.utils import ensure_utf8_stdout
+ensure_utf8_stdout()
 
 
 def verify_model(model_path="models/qwen3-8b"):
@@ -67,7 +65,7 @@ def verify_model(model_path="models/qwen3-8b"):
         print(f"  加载 tokenizer...")
         tokenizer = AutoTokenizer.from_pretrained(
             model_path,
-            trust_remote_code=True,
+            trust_remote_code=False,
             padding_side='left'
         )
         
@@ -84,7 +82,7 @@ def verify_model(model_path="models/qwen3-8b"):
             model_path,
             quantization_config=bnb_config,
             device_map='auto',
-            trust_remote_code=True,
+            trust_remote_code=False,
         )
         
         print(f"  ✅ 模型加载成功")

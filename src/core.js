@@ -74,7 +74,7 @@ export class Hex64Engine {
   encodeFangtu(input) {
     const h = hash(input);
     const high32 = (h >>> 0) % 8;
-    const low32 = (h >>> 0) % 8;
+    const low32 = ((h >>> 0) >> 3) % 8;
     const outerBin = high32.toString(2).padStart(3, '0');
     const innerBin = low32.toString(2).padStart(3, '0');
     const fullBin = outerBin + innerBin;

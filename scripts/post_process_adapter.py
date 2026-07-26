@@ -4,10 +4,8 @@ import json
 import argparse
 from pathlib import Path
 
-# UTF-8 兼容
-if sys.stdout.encoding.lower() != 'utf-8':
-    import io
-    sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
+from src.utils import ensure_utf8_stdout
+ensure_utf8_stdout()
 
 
 def merge_adapter(args):
@@ -36,14 +34,14 @@ def merge_adapter(args):
         print(f"[1/5] 加载基座模型: {base_model}")
         tokenizer = AutoTokenizer.from_pretrained(
             base_model,
-            trust_remote_code=True
+            trust_remote_code=False
         )
         
         model = AutoModelForCausalLM.from_pretrained(
             base_model,
             torch_dtype=torch.float16,
             device_map="cpu",
-            trust_remote_code=True,
+            trust_remote_code=False,
         )
         
         print(f"[2/5] 加载 Adapter: {adapter}")

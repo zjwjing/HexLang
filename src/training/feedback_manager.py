@@ -62,9 +62,8 @@ from datetime import datetime, timedelta
 from typing import Dict, List, Optional, Any
 from shutil import copytree, rmtree
 
-# Windows UTF-8 兼容
-if sys.stdout.encoding.lower() != 'utf-8':
-    sys.stdout = __import__('io').TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
+from src.utils import ensure_utf8_stdout
+ensure_utf8_stdout()
 
 
 class FeedbackManager:

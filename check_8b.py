@@ -1,11 +1,8 @@
 """Check Qwen3-8B and 0.8B model configs"""
 from modelscope import snapshot_download
 import json
-import sys
-import io
-
-if sys.stdout.encoding.lower() != 'utf-8':
-    sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
+from src.utils import ensure_utf8_stdout
+ensure_utf8_stdout()
 
 test_models = [
     "Qwen/Qwen3-8B",

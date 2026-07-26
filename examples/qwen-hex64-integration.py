@@ -181,13 +181,13 @@ class QwenHex64Pipeline:
             
             self._tokenizer = AutoTokenizer.from_pretrained(
                 self.model_path,
-                trust_remote_code=True
+                trust_remote_code=False
             )
             
             self._model = AutoModelForCausalLM.from_pretrained(
                 self.model_path,
                 device_map=self.device,
-                trust_remote_code=True,
+                trust_remote_code=False,
                 torch_dtype=torch.float16
             )
             

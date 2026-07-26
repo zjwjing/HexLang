@@ -1,10 +1,7 @@
 """Download Qwen3-8B BF16 model from ModelScope"""
 from modelscope import snapshot_download
-import sys
-import io
-
-if sys.stdout.encoding.lower() != 'utf-8':
-    sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
+from src.utils import ensure_utf8_stdout
+ensure_utf8_stdout()
 
 model_id = "Qwen/Qwen3-8B"
 local_dir = "models/qwen3-8b"

@@ -128,6 +128,11 @@ let positional = [];
 
 for (let i = 0; i < args.length; i++) {
   if (args[i] === '--op') {
+    if (i + 1 >= args.length) {
+      console.error('Error: --op requires a value (e.g., --op cuo)');
+      usage();
+      process.exit(1);
+    }
     opFlag = args[++i];
   } else if (args[i] === '--json') {
     jsonMode = true;

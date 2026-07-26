@@ -1,9 +1,6 @@
 """测试集成 LoRA 适配器的 QwenLoader"""
-import sys
-import io
-
-if sys.stdout.encoding.lower() != 'utf-8':
-    sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
+from src.utils import ensure_utf8_stdout
+ensure_utf8_stdout()
 
 print("\n" + "="*60)
 print("测试 QwenLoader + LoRA 适配器集成")

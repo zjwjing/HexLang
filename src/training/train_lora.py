@@ -12,9 +12,8 @@ RTX 5060 Ti (16GB) 优化配置
 import sys, json, os, torch
 from pathlib import Path
 
-if sys.stdout.encoding.lower() != 'utf-8':
-    import io
-    sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
+from src.utils import ensure_utf8_stdout
+ensure_utf8_stdout()
 
 def train_lora(model_path="models/qwen3-8b",
                data_path="data/train_hex64.jsonl",
@@ -39,7 +38,7 @@ def train_lora(model_path="models/qwen3-8b",
     print("加载 tokenizer...")
     tokenizer = AutoTokenizer.from_pretrained(
         model_path,
-        trust_remote_code=True,
+        trust_remote_code=False,
         padding_side='left'
     )
     if tokenizer.pad_token is None:
@@ -67,7 +66,7 @@ def train_lora(model_path="models/qwen3-8b",
             model_path,
             quantization_config=bnb_config,
             device_map='auto',
-            trust_remote_code=True,
+            trust_remote_code=False,
         )
     elif model_type == 'qwen3':
         # Qwen3-8B: 使用 INT4 量化（16GB 显存必须）
@@ -83,7 +82,7 @@ def train_lora(model_path="models/qwen3-8b",
             model_path,
             quantization_config=bnb_config,
             device_map={"": 0},  # 强制全放 GPU 0
-            trust_remote_code=True,
+            trust_remote_code=False,
         )
     else:
         raise ValueError(f"不支持的模型类型: {model_type}")

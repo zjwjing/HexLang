@@ -26,10 +26,8 @@ import shutil
 from pathlib import Path
 from datetime import datetime
 
-# UTF-8 兼容
-if sys.stdout.encoding.lower() != 'utf-8':
-    import io
-    sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
+from src.utils import ensure_utf8_stdout
+ensure_utf8_stdout()
 
 
 class TrainingResumer:

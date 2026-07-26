@@ -16,9 +16,8 @@ Hex64 LoRA 微调脚本（RTX 5090 FP8 优化版）
 import sys, json, os, torch
 from pathlib import Path
 
-if sys.stdout.encoding.lower() != 'utf-8':
-    import io
-    sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
+from src.utils import ensure_utf8_stdout
+ensure_utf8_stdout()
 
 def train_lora_5090_fp8(
     model_path="models/qwen3.5-9b-instruct",

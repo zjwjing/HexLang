@@ -1,10 +1,7 @@
 """Search for correct Qwen3.5-9B-Instruct model on ModelScope"""
 from modelscope.hub.api import HubApi
-import sys
-import io
-
-if sys.stdout.encoding.lower() != 'utf-8':
-    sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
+from src.utils import ensure_utf8_stdout
+ensure_utf8_stdout()
 
 api = HubApi()
 

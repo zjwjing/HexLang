@@ -1,9 +1,6 @@
 """测试微调后的 Hex64 模型推理"""
-import sys
-import io
-
-if sys.stdout.encoding.lower() != 'utf-8':
-    sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
+from src.utils import ensure_utf8_stdout
+ensure_utf8_stdout()
 
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
@@ -31,7 +28,7 @@ base_model = AutoModelForCausalLM.from_pretrained(
     model_path,
     quantization_config=bnb_config,
     device_map="auto",
-    trust_remote_code=True,
+    trust_remote_code=False,
 )
 
 print(f"2. 加载 LoRA 适配器: {adapter_path}")
@@ -42,7 +39,7 @@ model = PeftModel.from_pretrained(
 model.eval()
 
 print(f"3. 加载 tokenizer")
-tokenizer = AutoTokenizer.from_pretrained(adapter_path, trust_remote_code=True)
+tokenizer = AutoTokenizer.from_pretrained(adapter_path, trust_remote_code=False)
 tokenizer.pad_token = tokenizer.eos_token
 
 # 测试用例

@@ -19,9 +19,8 @@ import sys, json, os, torch
 from pathlib import Path
 from typing import Dict, List, Tuple
 
-if sys.stdout.encoding.lower() != 'utf-8':
-    import io
-    sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
+from src.utils import ensure_utf8_stdout
+ensure_utf8_stdout()
 
 
 class Hex64AuxLossDataset(torch.utils.data.Dataset):
@@ -121,7 +120,7 @@ def train_lora_with_aux_loss(
     print("[步骤 2] 加载 tokenizer...")
     tokenizer = AutoTokenizer.from_pretrained(
         model_path,
-        trust_remote_code=True,
+        trust_remote_code=False,
         padding_side='left'
     )
     if tokenizer.pad_token is None:
@@ -140,7 +139,7 @@ def train_lora_with_aux_loss(
         model_path,
         quantization_config=bnb_config,
         device_map='auto',
-        trust_remote_code=True,
+        trust_remote_code=False,
     )
     model.eval()
 

@@ -44,9 +44,8 @@ import random
 from pathlib import Path
 from typing import List, Dict, Any, Optional
 
-# Windows UTF-8 兼容
-if sys.stdout.encoding.lower() != 'utf-8':
-    sys.stdout = __import__('io').TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
+from src.utils import ensure_utf8_stdout
+ensure_utf8_stdout()
 
 
 class DataPreparer:
