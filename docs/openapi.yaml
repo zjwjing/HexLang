@@ -1,0 +1,584 @@
+openapi: 3.0.3
+info:
+  title: Hex64 API
+  description: |
+    Hex64 通用符号引擎 API - 基于邵雍先天六十四卦与莱布尼茨二进制映射的确定性编码基础设施
+    
+    ## 功能特性
+    - 单次/批量转码：将任意输入转为Hex64卦编码特征
+    - 易经运算：支持错卦、综卦、变爻、卦叠加等7种运算
+    - 多语言编译：将卦象标签编译为JavaScript、Python、Rust、Go代码
+    - 卦象查询：获取64卦详细信息
+    
+    ## 认证方式
+    支持API密钥认证，通过Header或查询参数传递
+    
+    ## 速率限制
+    - 默认：100次/分钟
+    - 编码端点：5次/秒
+  version: 1.2.0
+  contact:
+    name: HexLang
+    url: https://cnb.cool/zjwjing/HexLang
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+
+servers:
+  - url: http://localhost:3456
+    description: 本地开发服务器 (Node.js)
+  - url: http://localhost:3458
+    description: 本地开发服务器 (Python)
+  - url: https://api.hexlang.dev
+    description: 生产服务器
+
+tags:
+  - name: hex64
+    description: Hex64 转码相关接口
+  - name: operations
+    description: 易经运算相关接口
+  - name: compile
+    description: 多语言编译相关接口
+  - name: hexagram
+    description: 卦象查询相关接口
+  - name: system
+    description: 系统相关接口
+
+paths:
+  /health:
+    get:
+      tags:
+        - system
+      summary: 健康检查
+      description: 检查API服务是否正常运行
+      operationId: getHealth
+      responses:
+        '200':
+          description: 服务正常
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+              example:
+                status: ok
+                version: 1.2.0
+                hexagrams: 64
+                tagToOp: 381
+
+  /api/hex64/encode:
+    post:
+      tags:
+        - hex64
+      summary: 单次转码
+      description: 将任意输入转为Hex64卦编码特征
+      operationId: encodeHex64
+      security:
+        - apiKeyHeader: []
+        - apiKeyQuery: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EncodeRequest'
+            example:
+              input: "hello"
+              include_features: true
+              include_compiled: false
+      responses:
+        '200':
+          description: 转码成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EncodeResponse'
+        '400':
+          description: 请求参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: 未授权
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '429':
+          description: 请求过于频繁
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/hex64/batch:
+    post:
+      tags:
+        - hex64
+      summary: 批量转码
+      description: 批量将多个输入转为Hex64卦编码特征
+      operationId: batchEncode
+      security:
+        - apiKeyHeader: []
+        - apiKeyQuery: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                inputs:
+                  type: array
+                  items:
+                    type: string
+                  minItems: 1
+                  maxItems: 100
+                  description: 输入字符串数组
+              required:
+                - inputs
+            example:
+              inputs:
+                - "hello"
+                - "world"
+                - "test"
+      responses:
+        '200':
+          description: 批量转码成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  count:
+                    type: integer
+                  results:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/BatchEncodeItem'
+        '400':
+          description: 请求参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/hex64/operate:
+    post:
+      tags:
+        - operations
+      summary: 易经运算
+      description: 执行易经运算（错卦、综卦、变爻、卦叠加等）
+      operationId: operateHex64
+      security:
+        - apiKeyHeader: []
+        - apiKeyQuery: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OperateRequest'
+            example:
+              op: "cuo"
+              input: "hello"
+              second: null
+      responses:
+        '200':
+          description: 运算成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperateResponse'
+        '400':
+          description: 请求参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/hex64/compile:
+    post:
+      tags:
+        - compile
+      summary: 多语言编译
+      description: 将卦象标签编译为多种编程语言代码
+      operationId: compileHex64
+      security:
+        - apiKeyHeader: []
+        - apiKeyQuery: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CompileRequest'
+            example:
+              input: "hello"
+              languages:
+                - "js"
+                - "py"
+                - "rs"
+                - "go"
+      responses:
+        '200':
+          description: 编译成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CompileResponse'
+        '400':
+          description: 请求参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/hex64/hexagrams:
+    get:
+      tags:
+        - hexagram
+      summary: 获取所有64卦
+      description: 获取所有64卦的基本信息
+      operationId: getHexagrams
+      responses:
+        '200':
+          description: 查询成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HexagramsResponse'
+
+  /api/hex64/hexagram/{index}:
+    get:
+      tags:
+        - hexagram
+      summary: 查询指定卦象
+      description: 根据索引查询指定卦象的详细信息
+      operationId: getHexagram
+      parameters:
+        - name: index
+          in: path
+          required: true
+          description: 卦象索引 (0-63)
+          schema:
+            type: integer
+            minimum: 0
+            maximum: 63
+          example: 0
+      responses:
+        '200':
+          description: 查询成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HexagramResponse'
+        '400':
+          description: 索引无效
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/hex64/schema:
+    get:
+      tags:
+        - system
+      summary: 获取工具Schema
+      description: 获取OpenAI Function Calling格式的工具定义
+      operationId: getSchema
+      responses:
+        '200':
+          description: 获取成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  tool:
+                    type: object
+                    description: OpenAI Function Calling Schema
+
+components:
+  securitySchemes:
+    apiKeyHeader:
+      type: apiKey
+      in: header
+      name: x-api-key
+      description: 通过Header传递API密钥
+    apiKeyQuery:
+      type: apiKey
+      in: query
+      name: api_key
+      description: 通过查询参数传递API密钥
+
+  schemas:
+    EncodeRequest:
+      type: object
+      properties:
+        input:
+          type: string
+          description: 需要转码的输入内容
+          minLength: 1
+        include_features:
+          type: boolean
+          default: true
+          description: 是否包含特征向量
+        include_compiled:
+          type: boolean
+          default: false
+          description: 是否包含编译结果
+      required:
+        - input
+
+    EncodeResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        input:
+          type: string
+        hexagram:
+          type: object
+          properties:
+            index:
+              type: integer
+            name:
+              type: string
+            pinyin:
+              type: string
+            english:
+              type: string
+            category:
+              type: string
+            tags:
+              type: array
+              items:
+                type: string
+            weight:
+              type: number
+            binary:
+              type: string
+        pseudoCode:
+          type: string
+        features:
+          type: object
+          properties:
+            vector:
+              type: array
+              items:
+                type: integer
+              description: 6维特征向量
+            controlSignal:
+              type: array
+              items:
+                type: string
+                enum:
+                  - ON
+                  - OFF
+              description: GPIO控制信号
+
+    OperateRequest:
+      type: object
+      properties:
+        op:
+          type: string
+          description: 运算类型
+          enum:
+            - cuo
+            - zong
+            - bian
+            - AND
+            - OR
+            - XOR
+            - hu
+        input:
+          type: string
+          description: 第一个输入
+        second:
+          type: string
+          description: 第二个输入（AND/OR/XOR需要）
+      required:
+        - op
+        - input
+
+    OperateResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        operation:
+          type: string
+        input:
+          type: object
+          properties:
+            name:
+              type: string
+            binary:
+              type: string
+        result:
+          type: object
+          properties:
+            name:
+              type: string
+            binary:
+              type: string
+        detail:
+          type: string
+
+    CompileRequest:
+      type: object
+      properties:
+        input:
+          type: string
+          description: 需要编译的输入
+        languages:
+          type: array
+          items:
+            type: string
+            enum:
+              - js
+              - py
+              - rs
+              - go
+          default:
+            - js
+            - py
+            - rs
+            - go
+      required:
+        - input
+
+    CompileResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        input:
+          type: string
+        hexagram:
+          type: object
+          properties:
+            name:
+              type: string
+            binary:
+              type: string
+        compiled:
+          type: object
+          properties:
+            js:
+              type: string
+            py:
+              type: string
+            rs:
+              type: string
+            go:
+              type: string
+
+    HexagramResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        hexagram:
+          type: object
+          properties:
+            index:
+              type: integer
+            bin:
+              type: string
+            name:
+              type: string
+            pinyin:
+              type: string
+            en:
+              type: string
+            category:
+              type: string
+            tags:
+              type: array
+              items:
+                type: string
+            weight:
+              type: number
+            hex_font:
+              type: string
+            yao_weights:
+              type: array
+              items:
+                type: number
+
+    HexagramsResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        count:
+          type: integer
+        hexagrams:
+          type: array
+          items:
+            type: object
+            properties:
+              index:
+                type: integer
+              bin:
+                type: string
+              name:
+                type: string
+              pinyin:
+                type: string
+              en:
+                type: string
+              category:
+                type: string
+              weight:
+                type: number
+              hex_font:
+                type: string
+
+    BatchEncodeItem:
+      type: object
+      properties:
+        input:
+          type: string
+        success:
+          type: boolean
+        hex_name:
+          type: string
+        binary:
+          type: string
+        tags:
+          type: array
+          items:
+            type: string
+        error:
+          type: string
+
+    HealthResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          enum:
+            - ok
+        version:
+          type: string
+        hexagrams:
+          type: integer
+        tagToOp:
+          type: integer
+
+    ErrorResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          enum:
+            - false
+        error:
+          type: string

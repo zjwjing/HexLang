@@ -108,12 +108,33 @@ function usage() {
   console.log(`Usage:
   node bin/hex64.js <text>...
   echo <text> | node bin/hex64.js
-  node bin/hex64.js --op <cuo|zong|bian|AND|OR|XOR> <text> [secondText]
+  node bin/hex64.js --op <cuo|zong|bian|AND|OR|XOR|hu> <text> [secondText]
   node bin/hex64.js --json <text>...
+  node bin/hex64.js --lookup <index>
+  node bin/hex64.js --list
+  node bin/hex64.js --grid
+  node bin/hex64.js --server [--port <port>]
+
+Commands:
+  <text>           Encode text to hexagram
+  --op <op>        Perform operation (cuo/zong/bian/AND/OR/XOR/hu)
+  --lookup <idx>   Lookup hexagram by index (0-63)
+  --list           List all 64 hexagrams
+  --grid           Display 8x8 hexagram grid
+  --server         Start HTTP API server
+
 Options:
-  --op <op>   Hexagram operation: cuo, zong, bian, AND, OR, XOR
-  --json      JSON output (machine-readable)
-  --help      Show this help`);
+  --json           JSON output (machine-readable)
+  --port <port>    Server port (default: 3456)
+  --help           Show this help
+
+Examples:
+  node bin/hex64.js hello
+  node bin/hex64.js --op cuo hello
+  node bin/hex64.js --op AND hello world
+  node bin/hex64.js --lookup 0
+  node bin/hex64.js --list --json
+  node bin/hex64.js --server --port 8080`);
 }
 
 const args = process.argv.slice(2);
@@ -125,6 +146,11 @@ if (args.includes('--help') || args.includes('-h')) {
 let opFlag = null;
 let jsonMode = false;
 let positional = [];
+let lookupIndex = null;
+let listMode = false;
+let gridMode = false;
+let serverMode = false;
+let serverPort = 3456;
 
 for (let i = 0; i < args.length; i++) {
   if (args[i] === '--op') {
@@ -136,6 +162,26 @@ for (let i = 0; i < args.length; i++) {
     opFlag = args[++i];
   } else if (args[i] === '--json') {
     jsonMode = true;
+  } else if (args[i] === '--lookup') {
+    if (i + 1 >= args.length) {
+      console.error('Error: --lookup requires an index (0-63)');
+      usage();
+      process.exit(1);
+    }
+    lookupIndex = parseInt(args[++i], 10);
+  } else if (args[i] === '--list') {
+    listMode = true;
+  } else if (args[i] === '--grid') {
+    gridMode = true;
+  } else if (args[i] === '--server') {
+    serverMode = true;
+  } else if (args[i] === '--port') {
+    if (i + 1 >= args.length) {
+      console.error('Error: --port requires a value');
+      usage();
+      process.exit(1);
+    }
+    serverPort = parseInt(args[++i], 10);
   } else if (args[i] === '--help' || args[i] === '-h') {
     usage();
     process.exit(0);
@@ -147,6 +193,72 @@ for (let i = 0; i < args.length; i++) {
 const engine = new Hex64Engine();
 
 console.log(LOGO);
+
+// 处理 --lookup 命令
+if (lookupIndex !== null) {
+  if (lookupIndex < 0 || lookupIndex >= 64) {
+    console.error('Error: Index must be between 0 and 63');
+    process.exit(1);
+  }
+  const hex = HEXAGRAMS[lookupIndex];
+  if (jsonMode) {
+    console.log(JSON.stringify({ index: lookupIndex, ...hex }, null, 2));
+  } else {
+    console.log(`\n${B(' Hexagram')} ${D('#' + lookupIndex)}`);
+    console.log(` ${CYAN('Binary:')} ${YELLOW(hex.bin)} ${B(hex.hex_font || '')} ${B(hex.name)}`);
+    console.log(` ${CYAN('Pinyin:')} ${hex.pinyin}`);
+    console.log(` ${CYAN('English:')} ${hex.en}${hex.english ? ' · ' + hex.english : ''}`);
+    console.log(` ${CYAN('Category:')} ${hex.category}`);
+    console.log(` ${CYAN('Weight:')} ${hex.weight}`);
+    console.log(` ${CYAN('Tags:')} ${hex.tags.join(', ')}`);
+    if (hex.yao_weights) {
+      console.log(` ${CYAN('Yao Weights:')} [${hex.yao_weights.map(w => w.toFixed(3)).join(', ')}]`);
+    }
+  }
+  process.exit(0);
+}
+
+// 处理 --list 命令
+if (listMode) {
+  if (jsonMode) {
+    console.log(JSON.stringify(HEXAGRAMS.map((h, i) => ({ index: i, bin: h.bin, name: h.name, pinyin: h.pinyin, en: h.en, category: h.category, weight: h.weight })), null, 2));
+  } else {
+    console.log(`\n${B(' All 64 Hexagrams')}`);
+    console.log(`${D('─'.repeat(60))}`);
+    for (let i = 0; i < 64; i++) {
+      const h = HEXAGRAMS[i];
+      console.log(` ${YELLOW(String(i).padStart(2))} ${h.bin} ${h.hex_font || '  '} ${B(h.name.padEnd(6))} ${D(h.pinyin.padEnd(20))} ${GRAY(h.en)}`);
+    }
+    console.log(`${D('─'.repeat(60))}`);
+    console.log(` Total: ${HEXAGRAMS.length} hexagrams`);
+  }
+  process.exit(0);
+}
+
+// 处理 --grid 命令
+if (gridMode) {
+  console.log(`\n${B(' 先天六十四卦方图 (8×8)')}`);
+  console.log(`${D('─'.repeat(50))}`);
+  for (let row = 0; row < 8; row++) {
+    let line = ' ';
+    for (let col = 0; col < 8; col++) {
+      const idx = row * 8 + col;
+      const h = HEXAGRAMS[idx];
+      line += `${YELLOW(h.bin.substring(0, 3))}${h.hex_font || ' '}${D(' ')}`;
+    }
+    console.log(line);
+  }
+  console.log(`${D('─'.repeat(50))}`);
+  console.log(`${D(' Row = outer 3 bits, Col = inner 3 bits')}`);
+  process.exit(0);
+}
+
+// 处理 --server 命令
+if (serverMode) {
+  const { startServer } = await import('../examples/api-server.js');
+  await startServer(serverPort);
+  process.exit(0);
+}
 
 if (positional.length > 0) {
   if (opFlag && (opFlag === 'AND' || opFlag === 'OR' || opFlag === 'XOR')) {
