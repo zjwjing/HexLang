@@ -29,9 +29,8 @@ if (unmappedTags.length > 0) {
 }
 
 console.log('\n=== 审计 2: opTemplates 完整性 ===');
-const engineHtml = readFileSync(ROOT + '/src/engine.html', 'utf-8');
-const tmpl = engineHtml.match(/const opTemplates = \{(.+?)\};/s);
-const templateKeys = tmpl ? [...tmpl[1].matchAll(/'(\w+)':\s*\{/g)].map(m => m[1]) : [];
+import { opTemplates } from '../src/templates.js';
+const templateKeys = Object.keys(opTemplates);
 const uniqueOpcodes = [...new Set(Object.values(TAG_TO_OP))].sort();
 const missingTemplates = uniqueOpcodes.filter(op => !templateKeys.includes(op));
 console.log('TAG_TO_OP 唯一 opcode 数:', uniqueOpcodes.length);

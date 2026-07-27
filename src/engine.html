@@ -143,6 +143,15 @@ footer { text-align: center; color: var(--footer); font-size: 0.78rem; margin-to
 .result-header h3 { margin-bottom: 0; }
 #opSelect { background: var(--input-bg) !important; color: var(--input-text) !important; border-color: var(--input-border) !important; }
 #opResult { background: var(--op-bg) !important; }
+.hex-cell { display:flex; flex-direction:column; align-items:center; justify-content:center; padding:6px 2px; border-radius:6px; cursor:pointer; transition:all 0.2s; border:2px solid transparent; min-height:50px; }
+.hex-cell:hover { background:var(--table-hover); transform:scale(1.05); }
+.hex-cell.active { border-color:var(--input-focus); background:var(--result-bg); }
+.hex-cell .hex-symbol { font-size:1.4rem; line-height:1; }
+.hex-cell .hex-name { font-size:0.6rem; color:var(--result-label); margin-top:2px; text-align:center; line-height:1.2; }
+.hex-cell .hex-bin { font-size:0.55rem; color:var(--input-focus); font-family:monospace; }
+.yao-line { stroke:var(--text); stroke-width:4; stroke-linecap:round; }
+.yao-line.yin { stroke-dasharray:20,8; }
+.yao-line.yang { stroke-dasharray:none; }
 </style>
 </head>
 <body>
@@ -262,6 +271,26 @@ footer { text-align: center; color: var(--footer); font-size: 0.78rem; margin-to
     </table>
   </div>
 
+  <div class="card" id="hexGridCard" style="display:none">
+    <h3>先天六十四卦方图</h3>
+    <p style="font-size:0.78rem;color:var(--subtitle-color);margin-bottom:12px">邵雍先天卦序 · 8×8 Cartesian积 · 点击查看卦象详情</p>
+    <div id="hexGrid" style="display:grid;grid-template-columns:repeat(8,1fr);gap:4px;font-size:0.7rem"></div>
+  </div>
+
+  <div class="card" id="svgHexCard" style="display:none">
+    <h3>卦象可视化</h3>
+    <div style="display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap">
+      <div>
+        <div style="font-size:0.78rem;color:var(--subtitle-color);margin-bottom:8px">当前卦象</div>
+        <svg id="svgHex" width="120" height="180" viewBox="0 0 120 180"></svg>
+      </div>
+      <div>
+        <div style="font-size:0.78rem;color:var(--subtitle-color);margin-bottom:8px">爻权重雷达图</div>
+        <svg id="radarChart" width="200" height="200" viewBox="0 0 200 200"></svg>
+      </div>
+    </div>
+  </div>
+
   <div class="card">
     <h3>转码历史</h3>
     <div class="history-list" id="historyList"><div style="color:#aaa;padding:8px;font-size:0.9rem">暂无记录</div></div>
@@ -366,6 +395,15 @@ function renderHex(hex) {
   document.getElementById('compileRS').textContent = compiled.rs;
   document.getElementById('compileGO').textContent = compiled.go;
   document.getElementById('compileCard').style.display = 'block';
+
+  // New visualizations
+  renderSvgHex(hex.bin);
+  if (hex.yao_weights) renderRadarChart(hex.yao_weights);
+  
+  // Highlight in grid
+  document.querySelectorAll('.hex-cell').forEach((cell, i) => {
+    cell.classList.toggle('active', HEXAGRAMS[i] && HEXAGRAMS[i].bin === hex.bin);
+  });
 }
 
 const opLabels = { cuo: '错卦 (NOT)', zong: '综卦 (REV)', bian: '变爻 (XOR)', AND: 'AND', OR: 'OR', XOR: 'XOR', hu: '互卦 (互)' };
@@ -567,6 +605,129 @@ document.getElementById('shareLinkBtn').onclick = () => {
     }
   }, 100);
 })();
+// ── 8×8 Hexagram Grid ──
+function renderHexGrid() {
+  const grid = document.getElementById('hexGrid');
+  if (!grid || HEXAGRAMS.length === 0) return;
+  grid.innerHTML = '';
+  for (let i = 0; i < 64; i++) {
+    const h = HEXAGRAMS[i];
+    const cell = document.createElement('div');
+    cell.className = 'hex-cell';
+    cell.innerHTML = `<div class="hex-symbol">${h.hex_font || '䷀'}</div><div class="hex-name">${h.name}</div><div class="hex-bin">${h.bin}</div>`;
+    cell.onclick = () => {
+      document.querySelectorAll('.hex-cell').forEach(c => c.classList.remove('active'));
+      cell.classList.add('active');
+      renderHex(h);
+    };
+    grid.appendChild(cell);
+  }
+  document.getElementById('hexGridCard').style.display = 'block';
+}
+
+// ── SVG Hexagram Renderer ──
+function renderSvgHex(bin) {
+  const svg = document.getElementById('svgHex');
+  if (!svg) return;
+  svg.innerHTML = '';
+  const bits = bin.split('').map(Number);
+  const yaoLabels = ['初爻', '二爻', '三爻', '四爻', '五爻', '上爻'];
+  bits.forEach((b, i) => {
+    const y = 20 + i * 25;
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    line.setAttribute('x1', '20');
+    line.setAttribute('x2', '100');
+    line.setAttribute('y1', y);
+    line.setAttribute('y2', y);
+    line.setAttribute('class', `yao-line ${b ? 'yang' : 'yin'}`);
+    svg.appendChild(line);
+    const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    label.setAttribute('x', '110');
+    label.setAttribute('y', y + 4);
+    label.setAttribute('font-size', '10');
+    label.setAttribute('fill', 'var(--result-label)');
+    label.textContent = yaoLabels[i];
+    svg.appendChild(label);
+  });
+  document.getElementById('svgHexCard').style.display = 'block';
+}
+
+// ── Yao Weight Radar Chart ──
+function renderRadarChart(yaoWeights) {
+  const svg = document.getElementById('radarChart');
+  if (!svg || !yaoWeights) return;
+  svg.innerHTML = '';
+  const cx = 100, cy = 100, r = 70;
+  const labels = ['初爻', '二爻', '三爻', '四爻', '五爻', '上爻'];
+  const angles = labels.map((_, i) => (Math.PI * 2 * i / 6) - Math.PI / 2);
+  
+  // Draw grid circles
+  [0.25, 0.5, 0.75, 1].forEach(scale => {
+    const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    circle.setAttribute('cx', cx);
+    circle.setAttribute('cy', cy);
+    circle.setAttribute('r', r * scale);
+    circle.setAttribute('fill', 'none');
+    circle.setAttribute('stroke', 'var(--border-color)');
+    circle.setAttribute('stroke-width', '0.5');
+    svg.appendChild(circle);
+  });
+  
+  // Draw axes
+  angles.forEach((angle, i) => {
+    const x = cx + r * Math.cos(angle);
+    const y = cy + r * Math.sin(angle);
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    line.setAttribute('x1', cx);
+    line.setAttribute('y1', cy);
+    line.setAttribute('x2', x);
+    line.setAttribute('y2', y);
+    line.setAttribute('stroke', 'var(--border-color)');
+    line.setAttribute('stroke-width', '0.5');
+    svg.appendChild(line);
+    
+    const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    label.setAttribute('x', cx + (r + 15) * Math.cos(angle));
+    label.setAttribute('y', cy + (r + 15) * Math.sin(angle) + 4);
+    label.setAttribute('font-size', '9');
+    label.setAttribute('fill', 'var(--result-label)');
+    label.setAttribute('text-anchor', 'middle');
+    label.textContent = labels[i];
+    svg.appendChild(label);
+  });
+  
+  // Draw data polygon
+  const points = yaoWeights.map((w, i) => {
+    const x = cx + r * w * Math.cos(angles[i]);
+    const y = cy + r * w * Math.sin(angles[i]);
+    return `${x},${y}`;
+  }).join(' ');
+  
+  const polygon = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+  polygon.setAttribute('points', points);
+  polygon.setAttribute('fill', 'rgba(74, 108, 247, 0.2)');
+  polygon.setAttribute('stroke', '#4a6cf7');
+  polygon.setAttribute('stroke-width', '2');
+  svg.appendChild(polygon);
+  
+  // Draw data points
+  yaoWeights.forEach((w, i) => {
+    const x = cx + r * w * Math.cos(angles[i]);
+    const y = cy + r * w * Math.sin(angles[i]);
+    const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    circle.setAttribute('cx', x);
+    circle.setAttribute('cy', y);
+    circle.setAttribute('r', '4');
+    circle.setAttribute('fill', '#4a6cf7');
+    svg.appendChild(circle);
+  });
+}
+
+// ── Initialize Visualizations ──
+setTimeout(() => {
+  renderHexGrid();
+}, 500);
+
 </script>
 </body>
 </html>

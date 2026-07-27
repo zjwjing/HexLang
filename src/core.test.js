@@ -136,6 +136,13 @@ describe('Hex64Engine', () => {
       assert.throws(() => engine.operate('XOR', 'hello'), /needs secondInput/);
     });
 
+    it('hu computes mutual hexagram correctly', () => {
+      const r = engine.operate('hu', 'hello');
+      const bits = engine.lookup('hello').bin.split('').map(Number);
+      const expected = [bits[1], bits[2], bits[3], bits[2], bits[3], bits[4]].join('');
+      assert.equal(r.resultBin, expected);
+    });
+
     it('unknown op throws', () => {
       assert.throws(() => engine.operate('INVALID', 'hello'), /Unknown op/);
     });
