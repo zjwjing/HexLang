@@ -242,5 +242,4 @@ export function quickEncode(input) {
   };
 }
 
-export { HEX64_TOOL };
 export default Hex64AIClient;

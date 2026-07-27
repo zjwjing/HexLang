@@ -9,12 +9,17 @@
  * API 端点：
  *   POST /api/hex64/encode     - 单次转码
  *   POST /api/hex64/batch      - 批量转码
+ *   POST /api/hex64/operate    - 易经运算
+ *   POST /api/hex64/compile    - 多语言编译
+ *   GET  /api/hex64/hexagram/:index - 查询指定卦象
+ *   GET  /api/hex64/hexagrams  - 获取所有64卦
  *   GET  /api/hex64/schema     - 获取工具 Schema
  *   GET  /health               - 健康检查
  */
 
 import { Hex64Engine } from '../src/core.js';
 import { HEXAGRAMS, TAG_TO_OP } from '../src/database.js';
+import { compileHex } from '../src/compiler.js';
 import { HEX64_TOOL } from './openai-hex64-client.js';
 
 const engine = new Hex64Engine();
@@ -162,6 +167,153 @@ function handleHealth(req, res) {
 }
 
 /**
+ * 易经运算处理
+ */
+async function handleOperate(req, res) {
+  try {
+    const { op, input, second } = await parseBody(req);
+    
+    if (!op || typeof op !== 'string') {
+      return sendJSON(res, 400, {
+        success: false,
+        error: 'op 必须是运算类型 (cuo/zong/bian/AND/OR/XOR/hu)'
+      });
+    }
+
+    if (!input || typeof input !== 'string') {
+      return sendJSON(res, 400, {
+        success: false,
+        error: 'input 必须是非空字符串'
+      });
+    }
+
+    const validOps = ['cuo', 'zong', 'bian', 'AND', 'OR', 'XOR', 'hu'];
+    if (!validOps.includes(op)) {
+      return sendJSON(res, 400, {
+        success: false,
+        error: `不支持的运算: ${op}，支持的运算: ${validOps.join(', ')}`
+      });
+    }
+
+    const result = engine.operate(op, input, second);
+    const inputHex = engine.lookup(input);
+    const resultHex = HEXAGRAMS.find(h => h.bin === result.resultBin);
+
+    sendJSON(res, 200, {
+      success: true,
+      operation: op,
+      input: {
+        name: inputHex.name,
+        binary: inputHex.bin
+      },
+      result: {
+        name: resultHex ? resultHex.name : '自定义',
+        binary: result.resultBin
+      },
+      detail: result.detail
+    });
+  } catch (error) {
+    sendJSON(res, 500, {
+      success: false,
+      error: error.message
+    });
+  }
+}
+
+/**
+ * 多语言编译处理
+ */
+async function handleCompile(req, res) {
+  try {
+    const { input, languages = ['js', 'py', 'rs', 'go'] } = await parseBody(req);
+    
+    if (!input || typeof input !== 'string') {
+      return sendJSON(res, 400, {
+        success: false,
+        error: 'input 必须是非空字符串'
+      });
+    }
+
+    const hex = engine.lookup(input);
+    const compiled = compileHex(hex);
+    
+    const result = {};
+    if (languages.includes('js')) result.js = compiled.js;
+    if (languages.includes('py')) result.py = compiled.py;
+    if (languages.includes('rs')) result.rs = compiled.rs;
+    if (languages.includes('go')) result.go = compiled.go;
+
+    sendJSON(res, 200, {
+      success: true,
+      input,
+      hexagram: {
+        name: hex.name,
+        binary: hex.bin
+      },
+      compiled: result
+    });
+  } catch (error) {
+    sendJSON(res, 500, {
+      success: false,
+      error: error.message
+    });
+  }
+}
+
+/**
+ * 查询指定卦象
+ */
+function handleGetHexagram(req, res, index) {
+  const idx = parseInt(index, 10);
+  
+  if (isNaN(idx) || idx < 0 || idx >= 64) {
+    return sendJSON(res, 400, {
+      success: false,
+      error: '索引必须是 0-63 之间的整数'
+    });
+  }
+
+  const hex = HEXAGRAMS[idx];
+  sendJSON(res, 200, {
+    success: true,
+    hexagram: {
+      index: idx,
+      bin: hex.bin,
+      name: hex.name,
+      pinyin: hex.pinyin,
+      en: hex.en,
+      category: hex.category,
+      tags: hex.tags,
+      weight: hex.weight,
+      hex_font: hex.hex_font,
+      yao_weights: hex.yao_weights
+    }
+  });
+}
+
+/**
+ * 获取所有64卦
+ */
+function handleGetHexagrams(req, res) {
+  const hexagrams = HEXAGRAMS.map((h, i) => ({
+    index: i,
+    bin: h.bin,
+    name: h.name,
+    pinyin: h.pinyin,
+    en: h.en,
+    category: h.category,
+    weight: h.weight,
+    hex_font: h.hex_font
+  }));
+
+  sendJSON(res, 200, {
+    success: true,
+    count: hexagrams.length,
+    hexagrams
+  });
+}
+
+/**
  * 路由处理
  */
 function route(req, res) {
@@ -172,6 +324,15 @@ function route(req, res) {
     handleEncode(req, res);
   } else if (req.method === 'POST' && path === '/api/hex64/batch') {
     handleBatch(req, res);
+  } else if (req.method === 'POST' && path === '/api/hex64/operate') {
+    handleOperate(req, res);
+  } else if (req.method === 'POST' && path === '/api/hex64/compile') {
+    handleCompile(req, res);
+  } else if (req.method === 'GET' && path === '/api/hex64/hexagrams') {
+    handleGetHexagrams(req, res);
+  } else if (req.method === 'GET' && path.startsWith('/api/hex64/hexagram/')) {
+    const index = path.split('/').pop();
+    handleGetHexagram(req, res, index);
   } else if (req.method === 'GET' && path === '/api/hex64/schema') {
     handleSchema(req, res);
   } else if (req.method === 'GET' && path === '/health') {
@@ -199,10 +360,14 @@ export async function startServer(port = 3456) {
       console.log(`Hex64 API 服务已启动`);
       console.log(`本地地址: http://localhost:${port}`);
       console.log(`API 端点:`);
-      console.log(`  POST /api/hex64/encode  - 单次转码`);
-      console.log(`  POST /api/hex64/batch   - 批量转码`);
-      console.log(`  GET  /api/hex64/schema  - 获取工具 Schema`);
-      console.log(`  GET  /health            - 健康检查`);
+      console.log(`  POST /api/hex64/encode       - 单次转码`);
+      console.log(`  POST /api/hex64/batch        - 批量转码`);
+      console.log(`  POST /api/hex64/operate      - 易经运算`);
+      console.log(`  POST /api/hex64/compile      - 多语言编译`);
+      console.log(`  GET  /api/hex64/hexagram/:id - 查询指定卦象`);
+      console.log(`  GET  /api/hex64/hexagrams    - 获取所有64卦`);
+      console.log(`  GET  /api/hex64/schema       - 获取工具 Schema`);
+      console.log(`  GET  /health                 - 健康检查`);
       resolve(server);
     });
   });
