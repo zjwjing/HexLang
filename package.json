@@ -29,6 +29,11 @@
   },
   "scripts": {
     "test": "node --test src/*.test.js",
+    "bench": "node benchmarks/bench-core.js --quick --table",
+    "bench:full": "node benchmarks/bench-core.js --table",
+    "bench:api": "node benchmarks/api-bench.js --quick",
+    "bench:load": "node benchmarks/load-test.js --quick",
+    "bench:regression": "node --test benchmarks/perf-regression.test.js",
     "demo": "node src/core.js"
   },
   "engines": {
