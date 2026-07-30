@@ -114,6 +114,16 @@ function usage() {
   node bin/hex64.js --list
   node bin/hex64.js --grid
   node bin/hex64.js --server [--port <port>]
+  node bin/hex64.js --repl
+
+Commands:
+  <text>           Encode text to hexagram
+  --op <op>        Perform operation (cuo/zong/bian/AND/OR/XOR/hu)
+  --lookup <idx>   Lookup hexagram by index (0-63)
+  --list           List all 64 hexagrams
+  --grid           Display 8x8 hexagram grid
+  --server         Start HTTP API server
+  --repl           Start interactive REPL mode
 
 Commands:
   <text>           Encode text to hexagram
@@ -150,6 +160,7 @@ let lookupIndex = null;
 let listMode = false;
 let gridMode = false;
 let serverMode = false;
+let replMode = false;
 let serverPort = 3456;
 
 for (let i = 0; i < args.length; i++) {
@@ -175,6 +186,8 @@ for (let i = 0; i < args.length; i++) {
     gridMode = true;
   } else if (args[i] === '--server') {
     serverMode = true;
+  } else if (args[i] === '--repl') {
+    replMode = true;
   } else if (args[i] === '--port') {
     if (i + 1 >= args.length) {
       console.error('Error: --port requires a value');
@@ -257,6 +270,13 @@ if (gridMode) {
 if (serverMode) {
   const { startServer } = await import('../examples/api-server.js');
   await startServer(serverPort);
+  process.exit(0);
+}
+
+// 处理 --repl 交互模式
+if (replMode || (positional.length === 0 && process.stdin.isTTY && !listMode && !gridMode && !serverMode && lookupIndex === null)) {
+  const { startRepl } = await import('../bin/hex64-repl.js');
+  await startRepl();
   process.exit(0);
 }
 
