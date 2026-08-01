@@ -42,6 +42,8 @@ venv/
 
 # Large model files (weight data ~33GB)
 models/qwen3-8b/
+models/Qwen/
+models/qwen3.5-9b/
 models/unsloth_Qwen3.5-9B/
 models/*.safetensors
 models/*.bin

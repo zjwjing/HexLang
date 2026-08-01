@@ -28,19 +28,30 @@
     "hex64": "./bin/hex64.js"
   },
   "scripts": {
-    "test": "node --test src/*.test.js",
+    "test": "node --test src/*.test.js electron/*.test.js",
     "bench": "node benchmarks/bench-core.js --quick --table",
     "bench:full": "node benchmarks/bench-core.js --table",
     "bench:api": "node benchmarks/api-bench.js --quick",
     "bench:load": "node benchmarks/load-test.js --quick",
     "bench:regression": "node --test benchmarks/perf-regression.test.js",
+    "electron": "electron electron/main.js",
+    "electron:smoke": "electron electron/main.js --smoke",
     "demo": "node src/core.js"
+  },
+  "devDependencies": {
+    "electron": "^43.2.0"
   },
   "engines": {
     "node": ">=18"
   },
   "engine-strict": true,
-  "keywords": ["hex64", "iching", "binary-encoding", "symbol-engine", "hexlang"],
+  "keywords": [
+    "hex64",
+    "iching",
+    "binary-encoding",
+    "symbol-engine",
+    "hexlang"
+  ],
   "license": "MIT",
   "author": "zjwjing",
   "repository": {

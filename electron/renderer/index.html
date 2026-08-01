@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:">
+<title>Hex64 通用符号引擎</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-icon">☰</div>
+      <div>
+        <div class="logo-title">Hex64</div>
+        <div class="logo-sub">通用符号引擎</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <button class="nav-item active" data-tab="encode">▣ 编码</button>
+      <button class="nav-item" data-tab="operate">⇄ 运算</button>
+      <button class="nav-item" data-tab="library">▦ 卦象库</button>
+      <button class="nav-item" data-tab="compile">⌘ 编译</button>
+      <button class="nav-item" data-tab="stats">📊 统计</button>
+      <button class="nav-item" data-tab="history">🕘 历史</button>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="theme-toggle" id="themeToggle">🌙 深色</button>
+      <div class="version">v1.2.0</div>
+    </div>
+  </aside>
+
+  <main class="content">
+    <!-- 编码 -->
+    <section class="tab-panel active" id="tab-encode">
+      <h2>文本编码</h2>
+      <p class="hint">将任意文本确定性编码为六十四卦象</p>
+      <div class="input-row">
+        <input id="encodeInput" type="text" placeholder="输入任意文本，如 timeout_error 或 太极生两仪" autofocus>
+        <button class="btn primary" id="encodeBtn">编码</button>
+      </div>
+      <div id="encodeResult" class="result-area hidden"></div>
+    </section>
+
+    <!-- 运算 -->
+    <section class="tab-panel" id="tab-operate">
+      <h2>易经运算</h2>
+      <p class="hint">错卦 · 综卦 · 变爻 · 互卦 · 逻辑运算</p>
+      <div class="input-row">
+        <select id="opSelect">
+          <option value="cuo">错卦 (cuo)</option>
+          <option value="zong">综卦 (zong)</option>
+          <option value="bian">变爻 (bian)</option>
+          <option value="hu">互卦 (hu)</option>
+          <option value="AND">AND</option>
+          <option value="OR">OR</option>
+          <option value="XOR">XOR</option>
+        </select>
+        <input id="opPrimary" type="text" placeholder="主输入">
+        <input id="opSecondary" type="text" placeholder="第二输入（可选）">
+        <button class="btn primary" id="opBtn">运算</button>
+      </div>
+      <div id="opResult" class="result-area hidden"></div>
+    </section>
+
+    <!-- 卦象库 -->
+    <section class="tab-panel" id="tab-library">
+      <h2>六十四卦象库</h2>
+      <p class="hint">先天卦序 · 点击卦象查看详情</p>
+      <div class="input-row">
+        <input id="libSearch" type="text" placeholder="搜索：卦名 / 拼音 / 标签 / 英文">
+        <input id="libIndex" type="number" min="0" max="63" placeholder="索引 0-63">
+        <button class="btn secondary" id="libGo">查询</button>
+      </div>
+      <div id="libDetail" class="result-area hidden"></div>
+      <div id="libGrid" class="grid8"></div>
+    </section>
+
+    <!-- 编译 -->
+    <section class="tab-panel" id="tab-compile">
+      <h2>多语言编译</h2>
+      <p class="hint">HexLang → JavaScript / Python / Rust / Go</p>
+      <div class="input-row">
+        <input id="compileInput" type="text" placeholder="输入文本，如 qian">
+        <button class="btn primary" id="compileBtn">编译</button>
+      </div>
+      <div id="compileResult" class="result-area hidden"></div>
+    </section>
+
+    <!-- 统计 -->
+    <section class="tab-panel" id="tab-stats">
+      <h2>数据库统计</h2>
+      <p class="hint">Hex64 数据库全局指标</p>
+      <div id="statsResult" class="result-area"></div>
+    </section>
+
+    <!-- 历史 -->
+    <section class="tab-panel" id="tab-history">
+      <h2>操作历史</h2>
+      <p class="hint">最近 50 条编码/运算记录</p>
+      <div id="historyResult" class="result-area">
+        <div class="empty">暂无记录</div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="renderer.js"></script>
+</body>
+</html>
