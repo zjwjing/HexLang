@@ -248,6 +248,24 @@ docker compose up -d redis hex64-api   # 一键启动 Redis + API（已预置 RE
 
 ---
 
+## CI/CD 流水线
+
+主流水线基于 **cnb.cool 云原生构建**（`.cnb.yml`），GitHub Actions（`.github/workflows/ci.yml`）作为镜像仓库的等价 CI。
+
+| 事件 | 流水线 | 内容 |
+|------|--------|------|
+| PR（master） | PR 质量门禁 | `npm ci` → 审计 → 单元测试 |
+| push（master） | 主分支质量门禁 | `npm ci` → 审计 → 单元测试 → 性能回归 |
+| tag（`v*`） | 发布流水线 | `npm ci` → 完整测试 → 审计 → npm 发布 |
+
+- **可复现安装**：提交 `package-lock.json`，流水线使用 `npm ci`；容器内跳过 Electron 二进制下载（`--ignore-scripts`）加速门禁。
+- **性能回归**：CI 容器 CPU 与开发机不同，`perf-regression` 在 CI 环境仅输出基准不做阈值判定（开发机本地 `npm run bench:regression` 仍完整校验）。
+- **npm 发布密钥**：在 cnb.cool 仓库「设置 → 云原生构建」配置密钥仓库（密钥名 `NPM_TOKEN`），流水线通过 `imports` 注入；未配置时自动跳过发布，不阻塞流水线。
+- **Electron 打包**（本地或 CI 手动触发）：`npm run dist:win` / `dist:mac` / `dist:linux`；国内环境设 `ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/` 加速二进制下载。
+- **发布前检查**：`npm run publish:dry` 做打包预演（dry-run），确认 `files` 清单与 bin 入口正确。
+
+---
+
 ## AI 集成方案：Qwen3-8B + Hex64
 
 ### AI 集成输出示例（v1 已验证）
@@ -532,6 +550,7 @@ Hex64 的设计并非孤立创新，而是延续了前现代离散数学的探�
 - **v1.2** ✅ HexLang 基础编译器 · CLI 工具完善 · 八经卦 ASCII 艺术
 - **v1.3** ✅ Python SDK · Qwen3-8B 集成 · HTTP API 服务
 - **v1.4** ✅ 核心闭环落地（2026.7-9）：QLoRA 训练 → feedback 闭环 → 合规防护 → 110720 条训练数据 → 文档体系（Qwen3-8B 10000 steps，loss=0.045，acc=98.65%）
+- **v1.5** ✅ CI/CD 门禁（.cnb.yml + GitHub Actions）· 性能回归护栏 · Electron 打包骨架（dist:*）
 - **v1.5** 📋 生态工具铺量（2026.10-2027.3）：VSCode 插件 → Rule Studio Alpha → 语义缓存 API → 企业版仪表盘
 - **v2.0** 📋 商业化 + 长期壁垒（2027.4-12）：企业版 License → Adapter 商店 → 商标注册 → 学术白皮书
 

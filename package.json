@@ -22,7 +22,9 @@
     "examples/",
     "bin/",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "!data/train_hex64.jsonl",
+    "!data/train_hex64_expanded.jsonl"
   ],
   "bin": {
     "hex64": "./bin/hex64.js"
@@ -36,10 +38,39 @@
     "bench:regression": "node --test benchmarks/perf-regression.test.js",
     "electron": "electron electron/main.js",
     "electron:smoke": "electron electron/main.js --smoke",
-    "demo": "node src/core.js"
+    "demo": "node src/core.js",
+    "dist": "electron-builder --dir",
+    "dist:win": "electron-builder --win",
+    "dist:mac": "electron-builder --mac",
+    "dist:linux": "electron-builder --linux",
+    "publish:dry": "npm publish --dry-run"
+  },
+  "build": {
+    "appId": "cool.cnb.hexlang",
+    "productName": "HexLang",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**",
+      "data/**",
+      "electron/**",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "target": "nsis"
+    },
+    "mac": {
+      "target": "dmg"
+    },
+    "linux": {
+      "target": "AppImage"
+    }
   },
   "devDependencies": {
-    "electron": "^43.2.0"
+    "electron": "^43.2.0",
+    "electron-builder": "^26.15.3"
   },
   "engines": {
     "node": ">=18"

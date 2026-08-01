@@ -1,0 +1,57 @@
+# HexLang CI/CD — CNB 云原生构建流水线 (docs.cnb.cool)
+#
+# 触发规则：
+#   master    push         主分支质量门禁（安装 → 审计 → 测试 → 性能回归）
+#   master    pull_request PR 质量门禁（预合并代码）
+#   v*        tag_push     发布流水线（完整测试 + npm 发布）
+#
+# 密钥：npm 发布依赖 NPM_TOKEN。在 cnb.cool 仓库「设置 → 云原生构建」配置密钥仓库
+#      后通过 imports 注入，未配置时自动跳过发布步骤（不阻塞流水线）。
+
+master:
+  pull_request:
+    - name: PR 质量门禁
+      docker:
+        image: node:22
+      stages:
+        - name: 安装依赖
+          script: npm ci --ignore-scripts
+        - name: 数据完整性审计
+          script: node bin/audit.mjs
+        - name: 单元测试
+          script: npm test
+
+  push:
+    - name: 主分支质量门禁
+      docker:
+        image: node:22
+      stages:
+        - name: 安装依赖
+          script: npm ci --ignore-scripts
+        - name: 数据完整性审计
+          script: node bin/audit.mjs
+        - name: 单元测试
+          script: npm test
+        - name: 性能回归
+          script: npm run bench:regression
+
+v*:
+  tag_push:
+    - name: 发布流水线
+      docker:
+        image: node:22
+      stages:
+        - name: 安装依赖
+          script: npm ci
+        - name: 完整测试
+          script: npm test
+        - name: 数据完整性审计
+          script: node bin/audit.mjs
+        - name: npm 发布
+          script: |
+            if [ -n "$NPM_TOKEN" ]; then
+              npm config set //registry.npmjs.org/:_authToken="$NPM_TOKEN"
+              npm publish
+            else
+              echo "NPM_TOKEN 未配置，跳过 npm 发布（在 cnb.cool 密钥仓库配置后生效）"
+            fi

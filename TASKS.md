@@ -49,6 +49,7 @@
 | 055 | Shell 自动补全（bash/zsh/ps1）| ✅ **完成** | P1 | 朵朵 | 功能扩展 | completions/ 3 shell + 安装脚本 + 10 测试 |
 | 056 | Electron 桌面应用 | ✅ **完成** | P1 | 朵朵 | 功能扩展 | electron/（6 标签页 GUI，IPC 5 处理器，smoke 通过）|
 | 057 | API 安全中间件集成 + Redis 缓存 | ✅ **完成** | P1 | 朵朵 | 功能扩展 | security.js 接入 api-server（限流/密钥/验证）+ examples/cache.js（Redis→内存降级）+ docker-compose REDIS_URL |
+| 058 | CI/CD 流水线（cnb.cool + GitHub Actions）| ✅ **完成** | P1 | 朵朵 | 工程基建 | .cnb.yml（PR/push/tag 三段流水线）+ .github/workflows/ci.yml 重写 + perf-regression CI 自适应 + package-lock 入库 + electron-builder 打包骨架 |
 ## 5090 部署路径（2026.7 新增）
 
 ```bash

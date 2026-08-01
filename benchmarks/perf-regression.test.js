@@ -25,6 +25,10 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const BASELINE_FILE = join(__dirname, '.perf-baseline.json');
 const REGRESSION_THRESHOLD = 0.20; // 20% 退化视为回归
 
+// CI 环境（容器 CPU 与开发机差异大），仅跑基准不判定回归
+const IS_CI = !!(process.env.CI || process.env.CNB || process.env.CNB_EVENT || process.env.GITHUB_ACTIONS);
+const COMPARE = !IS_CI;
+
 const args = process.argv.slice(2);
 const UPDATE_BASELINE = args.includes('--update');
 const JSON_OUT = args.includes('--json');
@@ -104,7 +108,7 @@ describe('Performance Regression', () => {
   it('lookup throughput >= baseline', () => {
     const r = runBench('lookup', (i) => engine.lookup(WORDS[i % WORDS.length]), N);
     benchmarks.push(r);
-    if (!UPDATE_BASELINE && baseline && baseline['lookup']) {
+    if (COMPARE && !UPDATE_BASELINE && baseline && baseline['lookup']) {
       const degradation = 1 - r.ops / baseline['lookup'].ops;
       assert.ok(degradation < REGRESSION_THRESHOLD,
         `lookup degraded ${(degradation * 100).toFixed(1)}% (${fmt(baseline['lookup'].ops)} → ${fmt(r.ops)} ops/s)`);
@@ -115,7 +119,7 @@ describe('Performance Regression', () => {
   it('tranceive throughput >= baseline', () => {
     const r = runBench('tranceive', (i) => engine.tranceive(WORDS[i % WORDS.length]), Math.round(N / 2));
     benchmarks.push(r);
-    if (!UPDATE_BASELINE && baseline && baseline['tranceive']) {
+    if (COMPARE && !UPDATE_BASELINE && baseline && baseline['tranceive']) {
       const degradation = 1 - r.ops / baseline['tranceive'].ops;
       assert.ok(degradation < REGRESSION_THRESHOLD,
         `tranceive degraded ${(degradation * 100).toFixed(1)}%`);
@@ -134,7 +138,7 @@ describe('Performance Regression', () => {
       }
     }, Math.round(N / 2));
     benchmarks.push(r);
-    if (!UPDATE_BASELINE && baseline && baseline['operate']) {
+    if (COMPARE && !UPDATE_BASELINE && baseline && baseline['operate']) {
       const degradation = 1 - r.ops / baseline['operate'].ops;
       assert.ok(degradation < REGRESSION_THRESHOLD,
         `operate degraded ${(degradation * 100).toFixed(1)}%`);
@@ -145,7 +149,7 @@ describe('Performance Regression', () => {
   it('compile throughput >= baseline', () => {
     const r = runBench('compile', (i) => compileHex(HEXAGRAMS[i % 64]), Math.round(N / 5));
     benchmarks.push(r);
-    if (!UPDATE_BASELINE && baseline && baseline['compile']) {
+    if (COMPARE && !UPDATE_BASELINE && baseline && baseline['compile']) {
       const degradation = 1 - r.ops / baseline['compile'].ops;
       assert.ok(degradation < REGRESSION_THRESHOLD,
         `compile degraded ${(degradation * 100).toFixed(1)}%`);
@@ -156,7 +160,7 @@ describe('Performance Regression', () => {
   it('encode-seeded throughput >= baseline', () => {
     const r = runBench('encode-seeded', (i) => engine.encodeSeeded(WORDS[i % WORDS.length], `seed-${i}`), Math.round(N / 2));
     benchmarks.push(r);
-    if (!UPDATE_BASELINE && baseline && baseline['encode-seeded']) {
+    if (COMPARE && !UPDATE_BASELINE && baseline && baseline['encode-seeded']) {
       const degradation = 1 - r.ops / baseline['encode-seeded'].ops;
       assert.ok(degradation < REGRESSION_THRESHOLD,
         `encode-seeded degraded ${(degradation * 100).toFixed(1)}%`);
@@ -167,7 +171,7 @@ describe('Performance Regression', () => {
   it('encode-fangtu throughput >= baseline', () => {
     const r = runBench('encode-fangtu', (i) => engine.encodeFangtu(WORDS[i % WORDS.length]), Math.round(N / 2));
     benchmarks.push(r);
-    if (!UPDATE_BASELINE && baseline && baseline['encode-fangtu']) {
+    if (COMPARE && !UPDATE_BASELINE && baseline && baseline['encode-fangtu']) {
       const degradation = 1 - r.ops / baseline['encode-fangtu'].ops;
       assert.ok(degradation < REGRESSION_THRESHOLD,
         `encode-fangtu degraded ${(degradation * 100).toFixed(1)}%`);
@@ -175,11 +179,11 @@ describe('Performance Regression', () => {
     console.error(`  encode-fangtu: ${fmt(r.ops)} ops/s`);
   });
 
-  // 更新或验证基线
+  // 更新或验证基线（CI 环境不写基线）
   it('save or verify baseline', () => {
-    if (UPDATE_BASELINE) {
+    if (!IS_CI && UPDATE_BASELINE) {
       saveBaseline(benchmarks);
-    } else if (!baseline) {
+    } else if (!IS_CI && !baseline) {
       saveBaseline(benchmarks);
       console.error(` ${'No prior baseline — saved current results as baseline.'}`);
     }

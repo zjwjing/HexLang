@@ -1,3 +1,4 @@
+# GitHub Actions CI（若存在 GitHub 镜像仓库时生效；主 CI 在 CNB .cnb.yml）
 name: CI
 
 on:
@@ -7,15 +8,21 @@ on:
     branches: [master]
 
 jobs:
-  test:
+  quality:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node-version: [18, 20, 22]
-
+        node-version: [20, 22]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node-version }}
-      - run: node --test src/*.test.js
+          cache: 'npm'
+      - run: npm ci --ignore-scripts
+      - name: Audit
+        run: node bin/audit.mjs
+      - name: Test
+        run: npm test
+        env:
+          CI: 'true'
