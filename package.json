@@ -28,7 +28,7 @@
     "hex64": "./bin/hex64.js"
   },
   "scripts": {
-    "test": "node --test src/*.test.js electron/*.test.js",
+    "test": "node --test src/*.test.js examples/*.test.js electron/*.test.js",
     "bench": "node benchmarks/bench-core.js --quick --table",
     "bench:full": "node benchmarks/bench-core.js --table",
     "bench:api": "node benchmarks/api-bench.js --quick",
@@ -57,5 +57,8 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/zjwjing/HexLang.git"
+  },
+  "optionalDependencies": {
+    "redis": "^5.12.1"
   }
 }

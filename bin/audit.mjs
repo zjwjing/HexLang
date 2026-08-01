@@ -112,6 +112,28 @@ console.log('\n=== 审计 8: CLI 工具 ===');
 console.log('  bin/hex64.js 存在: ' + (existsSync(ROOT + '/bin/hex64.js') ? 'YES' : 'NO'));
 console.log('  Shebang: ' + (readFileSync(ROOT + '/bin/hex64.js','utf-8').startsWith('#!/usr/bin/env node') ? 'YES' : 'NO'));
 
+console.log('\n=== 审计 9: 安全与缓存模块 ===');
+import { createSecurityMiddleware } from '../examples/security.js';
+import { MemoryCache, createCache } from '../examples/cache.js';
+const apiServerSrc = readFileSync(ROOT + '/examples/api-server.js', 'utf-8');
+const hasSecurityImport = apiServerSrc.includes("from './security.js'");
+const hasCacheImport = apiServerSrc.includes("from './cache.js'");
+console.log('  api-server 集成安全中间件: ' + (hasSecurityImport ? 'YES' : 'NO'));
+console.log('  api-server 集成缓存层: ' + (hasCacheImport ? 'YES' : 'NO'));
+const sec = createSecurityMiddleware({ apiKey: { keys: [{ id: 't', key: 'k' }], required: true }, rateLimit: { maxRequests: 2 } });
+const mockRes = { setHeader() {}, writeHead() {}, end() {} };
+const mockReq = (h) => ({ headers: h, url: 'http://x', socket: { remoteAddress: '1.1.1.1' }, connection: {} });
+const authOk = !sec.middleware(mockReq({}), mockRes).allowed;
+const authOk2 = sec.middleware(mockReq({ 'x-api-key': 'k' }), mockRes).allowed;
+const rateOk = sec.rateLimiter.check('ip-1').allowed && sec.rateLimiter.check('ip-1').allowed && !sec.rateLimiter.check('ip-1').allowed;
+console.log('  认证拒绝无效密钥: ' + (authOk ? 'OK' : 'FAIL'));
+console.log('  认证放行有效密钥: ' + (authOk2 ? 'OK' : 'FAIL'));
+console.log('  速率限制触发 429: ' + (rateOk ? 'OK' : 'FAIL'));
+const mem = await createCache({ redisUrl: null });
+await mem.set('audit', 1);
+console.log('  缓存写入/读取: ' + ((await mem.get('audit')) === 1 ? 'OK' : 'FAIL'));
+console.log('  缓存后端降级: ' + (mem instanceof MemoryCache ? 'OK' : 'FAIL'));
+
 // Summary
 console.log('\n========================================');
 console.log('  审计摘要');
@@ -123,6 +145,8 @@ if (low.length > 0) issues.push(low.length + ' 卦标签不足');
 if (!hasDarkMode) issues.push('缺少暗色模式');
 if (!hasCopyBtn) issues.push('缺少复制按钮');
 if (!hasShareUrl) issues.push('缺少分享URL');
+if (!hasSecurityImport) issues.push('api-server 未集成安全中间件');
+if (!hasCacheImport) issues.push('api-server 未集成缓存层');
 if (issues.length === 0) {
   console.log('  无问题 - 所有检查通过 [OK]');
 } else {

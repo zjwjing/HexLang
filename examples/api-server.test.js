@@ -141,4 +141,36 @@ describe('Hex64 API Server', () => {
       assert.equal(data.results.length, 3);
     });
   });
+
+  describe('缓存', () => {
+    it('重复 POST 命中缓存 (X-Cache: HIT)', async () => {
+      const input = `cached_${Date.now()}`;
+      const req = () => fetch(`${baseUrl}/api/hex64/encode`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ input })
+      });
+      const r1 = await req();
+      assert.equal(r1.status, 200);
+      assert.equal(r1.headers.get('x-cache'), 'MISS');
+      assert.equal(r1.headers.get('x-cache-backend'), 'memory');
+
+      const r2 = await req();
+      assert.equal(r2.status, 200);
+      assert.equal(r2.headers.get('x-cache'), 'HIT');
+    });
+
+    it('重复 GET hexagram 命中缓存', async () => {
+      const r1 = await fetch(`${baseUrl}/api/hex64/hexagram/5`);
+      assert.equal(r1.headers.get('x-cache'), 'MISS');
+      const r2 = await fetch(`${baseUrl}/api/hex64/hexagram/5`);
+      assert.equal(r2.headers.get('x-cache'), 'HIT');
+    });
+
+    it('错误响应不缓存', async () => {
+      const r1 = await fetch(`${baseUrl}/api/hex64/hexagram/99`);
+      assert.equal(r1.status, 400);
+      assert.equal(r1.headers.get('x-cache'), null);
+    });
+  });
 });

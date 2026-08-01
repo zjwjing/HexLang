@@ -206,6 +206,48 @@ source completions/hex64.zsh           # 临时生效
 
 ---
 
+## HTTP API 服务（安全 + 缓存）
+
+内置安全中间件（速率限制 / API 密钥 / 请求验证）与缓存层（Redis，降级内存）。
+
+```bash
+node bin/hex64.js --server --port 3456
+```
+
+| 环境变量 | 说明 | 默认 |
+|----------|------|------|
+| `REDIS_URL` | Redis 连接串，设置后启用 Redis 缓存 | 无（内存缓存） |
+| `CACHE_TTL` | 缓存过期秒数 | 60 |
+| `CACHE_ENABLED` | `false` 关闭缓存 | 开启 |
+| `AUTH_REQUIRED` | `true` 强制要求 API 密钥 | 关闭 |
+| `API_KEYS` | `id:key:name[:perm\|perm]` 逗号分隔或 JSON 数组 | 无 |
+| `RATE_LIMIT_MAX` | 窗口内最大请求数 | 100 |
+| `RATE_LIMIT_WINDOW_MS` | 速率限制窗口 | 60000 |
+
+使用 Redis 缓存 + API 密钥：
+
+```bash
+REDIS_URL=redis://localhost:6379 \
+AUTH_REQUIRED=true \
+API_KEYS=admin:my-secret:Admin:read\|write \
+node bin/hex64.js --server
+```
+
+```bash
+curl -X POST http://localhost:3456/api/hex64/encode \
+  -H 'Content-Type: application/json' \
+  -H 'x-api-key: my-secret' \
+  -d '{"input": "hello"}'
+```
+
+响应头：`X-Request-Id`（追踪）、`X-Cache: HIT/MISS`、`X-Cache-Backend: redis/memory`、`X-RateLimit-*`。Redis 故障时自动降级为内存缓存，不影响服务可用性。
+
+```bash
+docker compose up -d redis hex64-api   # 一键启动 Redis + API（已预置 REDIS_URL）
+```
+
+---
+
 ## AI 集成方案：Qwen3-8B + Hex64
 
 ### AI 集成输出示例（v1 已验证）

@@ -16,8 +16,8 @@ export class RateLimiter {
     this.message = options.message || '请求过于频繁，请稍后再试';
     this.clients = new Map();
     
-    // 定期清理过期记录
-    setInterval(() => this.cleanup(), this.windowMs);
+    // 定期清理过期记录（unref 避免阻止进程退出）
+    setInterval(() => this.cleanup(), this.windowMs).unref();
   }
   
   /**

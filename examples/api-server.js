@@ -1,11 +1,13 @@
 /**
  * Hex64 HTTP API 服务
- * 
- * 提供 RESTful API 接口，方便外部系统调用 Hex64 转码功能
- * 
+ *
+ * 提供 RESTful API 接口，方便外部系统调用 Hex64 转码功能。
+ * 内置安全中间件（速率限制 / API 密钥认证 / 请求验证）与缓存层（Redis，降级内存）。
+ *
  * 启动方式：
  *   node examples/api-server.js
- * 
+ *   node bin/hex64.js --server [--port 3456]
+ *
  * API 端点：
  *   POST /api/hex64/encode     - 单次转码
  *   POST /api/hex64/batch      - 批量转码
@@ -15,266 +17,327 @@
  *   GET  /api/hex64/hexagrams  - 获取所有64卦
  *   GET  /api/hex64/schema     - 获取工具 Schema
  *   GET  /health               - 健康检查
+ *
+ * 环境变量：
+ *   REDIS_URL             - Redis 连接串，设置后启用 Redis 缓存（缺省用内存缓存）
+ *   CACHE_TTL             - 缓存过期秒数（缺省 60）
+ *   CACHE_ENABLED         - 'false' 关闭缓存
+ *   AUTH_REQUIRED         - 'true'/'1' 强制要求 API 密钥
+ *   API_KEYS              - 密钥列表：逗号分隔 id:key:name[:perm|perm]，或 JSON 数组
+ *   RATE_LIMIT_MAX        - 窗口内最大请求数（缺省 100）
+ *   RATE_LIMIT_WINDOW_MS  - 速率限制窗口毫秒（缺省 60000）
+ *
+ * 响应头：
+ *   X-Request-Id       - 请求追踪 ID
+ *   X-Cache            - HIT / MISS（缓存启用时）
+ *   X-Cache-Backend    - redis / memory
+ *   X-RateLimit-*      - 速率限制信息
  */
 
+import crypto from 'node:crypto';
 import { Hex64Engine } from '../src/core.js';
 import { HEXAGRAMS, TAG_TO_OP } from '../src/database.js';
 import { compileHex } from '../src/compiler.js';
 import { HEX64_TOOL } from './openai-hex64-client.js';
+import { createSecurityMiddleware } from './security.js';
+import { createCache } from './cache.js';
 
 const engine = new Hex64Engine();
 
+// ─── 模块级可变配置（由 startServer 初始化）────────────────────────
+let cache = null;
+let security = null;
+let cacheEnabled = true;
+
+const REQUIRED_FIELDS = {
+  '/api/hex64/encode': ['input'],
+  '/api/hex64/batch': ['inputs'],
+  '/api/hex64/operate': ['op', 'input'],
+  '/api/hex64/compile': ['input']
+};
+
+function envTruthy(v) {
+  return v === 'true' || v === '1';
+}
+
+function envInt(v, fallback) {
+  const n = parseInt(v, 10);
+  return Number.isFinite(n) ? n : fallback;
+}
+
 /**
- * 解析 JSON 请求体
+ * 解析 API_KEYS 环境变量
+ * 支持格式：'id:key:name:perm|perm,id2:key2:name2' 或 JSON 数组
  */
+function parseApiKeys(env) {
+  if (!env) return undefined;
+  try {
+    const parsed = JSON.parse(env);
+    if (Array.isArray(parsed)) return parsed;
+  } catch { /* 不是 JSON，按 : 分隔解析 */ }
+  return env.split(',').map(part => {
+    const [id, key, name, perms] = part.split(':');
+    if (!id || !key) return null;
+    return {
+      id,
+      key,
+      name: name || id,
+      permissions: perms ? perms.split('|') : ['read']
+    };
+  }).filter(Boolean);
+}
+
+// ─── 基础工具 ────────────────────────────────────────────────────
+
 function parseBody(req) {
   return new Promise((resolve, reject) => {
     let body = '';
-    req.on('data', chunk => { body += chunk; });
+    let tooLarge = false;
+    const maxBytes = 1024 * 1024;
+    req.on('data', chunk => {
+      body += chunk;
+      if (Buffer.byteLength(body) > maxBytes) {
+        tooLarge = true;
+        req.destroy();
+      }
+    });
     req.on('end', () => {
+      if (tooLarge) {
+        reject(Object.assign(new Error('请求体过大'), { status: 413 }));
+        return;
+      }
       try {
         resolve(body ? JSON.parse(body) : {});
       } catch (e) {
-        reject(e);
+        reject(Object.assign(new Error('请求体必须是有效的 JSON'), { status: 400 }));
       }
     });
     req.on('error', reject);
   });
 }
 
-/**
- * 发送 JSON 响应
- */
 function sendJSON(res, statusCode, data) {
   res.writeHead(statusCode, { 'Content-Type': 'application/json' });
   res.end(JSON.stringify(data, null, 2));
 }
 
-/**
- * 单次转码处理
- */
-async function handleEncode(req, res) {
+function sendError(res, status, message) {
+  sendJSON(res, status, { success: false, error: message });
+}
+
+function setCorsHeaders(res) {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, x-api-key');
+  res.setHeader('Access-Control-Max-Age', '86400');
+}
+
+function cacheKey(...parts) {
+  return parts.join('|');
+}
+
+async function readCache(key) {
+  if (!cacheEnabled || !cache) return undefined;
+  const value = await cache.get(key);
+  return value === null ? undefined : value;
+}
+
+async function writeCache(key, value) {
+  if (!cacheEnabled || !cache) return;
   try {
-    const { input, include_features = true, include_compiled = false } = await parseBody(req);
-    
-    if (!input || typeof input !== 'string') {
-      return sendJSON(res, 400, {
-        success: false,
-        error: '输入必须是非空字符串'
-      });
-    }
+    await cache.set(key, value);
+  } catch { /* 缓存写入失败不影响响应 */ }
+}
 
-    const result = engine.tranceive(input);
-    
-    const response = {
-      success: true,
-      input,
-      hexagram: {
-        index: result.hexCode.index,
-        name: result.hexCode.name,
-        pinyin: result.hexCode.pinyin,
-        english: result.hexCode.en,
-        category: result.hexCode.category,
-        tags: result.hexCode.tags,
-        weight: result.hexCode.weight,
-        binary: result.hexCode.bin
-      },
-      pseudoCode: result.pseudoCode
+function respond(res, status, body, meta = {}) {
+  res.setHeader('X-Request-Id', meta.requestId || '');
+  if (cache) res.setHeader('X-Cache-Backend', cache.backend);
+  if (meta.cacheStatus) res.setHeader('X-Cache', meta.cacheStatus);
+  if (meta.noStore) res.setHeader('Cache-Control', 'no-store');
+  sendJSON(res, status, body);
+}
+
+// ─── 处理器（返回 { status, body, meta }）─────────────────────────
+
+async function handleEncode(req, res, data) {
+  const { input, include_features = true, include_compiled = false } = data;
+
+  if (!input || typeof input !== 'string') {
+    return { status: 400, body: { success: false, error: '输入必须是非空字符串' }, meta: { noStore: true } };
+  }
+
+  const key = cacheKey('encode', input, include_features, include_compiled);
+  const hit = await readCache(key);
+  if (hit !== undefined) return { status: 200, body: hit, meta: { cacheStatus: 'HIT' } };
+
+  const result = engine.tranceive(input);
+
+  const response = {
+    success: true,
+    input,
+    hexagram: {
+      index: result.hexCode.index,
+      name: result.hexCode.name,
+      pinyin: result.hexCode.pinyin,
+      english: result.hexCode.en,
+      category: result.hexCode.category,
+      tags: result.hexCode.tags,
+      weight: result.hexCode.weight,
+      binary: result.hexCode.bin
+    },
+    pseudoCode: result.pseudoCode
+  };
+
+  if (include_features) {
+    response.features = {
+      vector: result.featureVec,
+      controlSignal: result.controlSignal
     };
+  }
 
-    if (include_features) {
-      response.features = {
-        vector: result.featureVec,
-        controlSignal: result.controlSignal
+  await writeCache(key, response);
+  return { status: 200, body: response, meta: { cacheStatus: 'MISS' } };
+}
+
+async function handleBatch(req, res, data) {
+  const { inputs } = data;
+
+  if (!Array.isArray(inputs) || inputs.length === 0) {
+    return { status: 400, body: { success: false, error: 'inputs 必须是非空数组' }, meta: { noStore: true } };
+  }
+
+  const results = inputs.map(input => {
+    try {
+      const result = engine.tranceive(input);
+      return {
+        input,
+        success: true,
+        hex_name: result.hexCode.name,
+        binary: result.hexCode.bin,
+        tags: result.hexCode.tags
+      };
+    } catch (error) {
+      return {
+        input,
+        success: false,
+        error: error.message
       };
     }
+  });
 
-    sendJSON(res, 200, response);
-  } catch (error) {
-    sendJSON(res, 500, {
-      success: false,
-      error: error.message
-    });
-  }
+  return { status: 200, body: { success: true, count: results.length, results } };
 }
 
-/**
- * 批量转码处理
- */
-async function handleBatch(req, res) {
-  try {
-    const { inputs } = await parseBody(req);
-    
-    if (!Array.isArray(inputs) || inputs.length === 0) {
-      return sendJSON(res, 400, {
-        success: false,
-        error: 'inputs 必须是非空数组'
-      });
-    }
-
-    const results = inputs.map(input => {
-      try {
-        const result = engine.tranceive(input);
-        return {
-          input,
-          success: true,
-          hex_name: result.hexCode.name,
-          binary: result.hexCode.bin,
-          tags: result.hexCode.tags
-        };
-      } catch (error) {
-        return {
-          input,
-          success: false,
-          error: error.message
-        };
-      }
-    });
-
-    sendJSON(res, 200, {
-      success: true,
-      count: results.length,
-      results
-    });
-  } catch (error) {
-    sendJSON(res, 500, {
-      success: false,
-      error: error.message
-    });
-  }
-}
-
-/**
- * 获取工具 Schema
- */
 function handleSchema(req, res) {
-  sendJSON(res, 200, {
-    success: true,
-    tool: HEX64_TOOL
-  });
+  return { status: 200, body: { success: true, tool: HEX64_TOOL } };
 }
 
-/**
- * 健康检查
- */
 function handleHealth(req, res) {
-  sendJSON(res, 200, {
-    status: 'ok',
-    version: '1.2.0',
-    hexagrams: HEXAGRAMS.length,
-    tagToOp: Object.keys(TAG_TO_OP).length
-  });
+  return {
+    status: 200,
+    body: {
+      status: 'ok',
+      version: '1.2.0',
+      hexagrams: HEXAGRAMS.length,
+      tagToOp: Object.keys(TAG_TO_OP).length,
+      security: {
+        rateLimit: security ? security.rateLimiter.maxRequests : null,
+        authRequired: security ? security.apiKeyAuth.required : null
+      },
+      cache: cache ? cache.stats : null
+    },
+    meta: { noStore: true }
+  };
 }
 
-/**
- * 易经运算处理
- */
-async function handleOperate(req, res) {
-  try {
-    const { op, input, second } = await parseBody(req);
-    
-    if (!op || typeof op !== 'string') {
-      return sendJSON(res, 400, {
-        success: false,
-        error: 'op 必须是运算类型 (cuo/zong/bian/AND/OR/XOR/hu)'
-      });
-    }
+async function handleOperate(req, res, data) {
+  const { op, input, second } = data;
 
-    if (!input || typeof input !== 'string') {
-      return sendJSON(res, 400, {
-        success: false,
-        error: 'input 必须是非空字符串'
-      });
-    }
-
-    const validOps = ['cuo', 'zong', 'bian', 'AND', 'OR', 'XOR', 'hu'];
-    if (!validOps.includes(op)) {
-      return sendJSON(res, 400, {
-        success: false,
-        error: `不支持的运算: ${op}，支持的运算: ${validOps.join(', ')}`
-      });
-    }
-
-    const result = engine.operate(op, input, second);
-    const inputHex = engine.lookup(input);
-    const resultHex = HEXAGRAMS.find(h => h.bin === result.resultBin);
-
-    sendJSON(res, 200, {
-      success: true,
-      operation: op,
-      input: {
-        name: inputHex.name,
-        binary: inputHex.bin
-      },
-      result: {
-        name: resultHex ? resultHex.name : '自定义',
-        binary: result.resultBin
-      },
-      detail: result.detail
-    });
-  } catch (error) {
-    sendJSON(res, 500, {
-      success: false,
-      error: error.message
-    });
+  if (!op || typeof op !== 'string') {
+    return { status: 400, body: { success: false, error: 'op 必须是运算类型 (cuo/zong/bian/AND/OR/XOR/hu)' }, meta: { noStore: true } };
   }
-}
 
-/**
- * 多语言编译处理
- */
-async function handleCompile(req, res) {
-  try {
-    const { input, languages = ['js', 'py', 'rs', 'go'] } = await parseBody(req);
-    
-    if (!input || typeof input !== 'string') {
-      return sendJSON(res, 400, {
-        success: false,
-        error: 'input 必须是非空字符串'
-      });
-    }
-
-    const hex = engine.lookup(input);
-    const compiled = compileHex(hex);
-    
-    const result = {};
-    if (languages.includes('js')) result.js = compiled.js;
-    if (languages.includes('py')) result.py = compiled.py;
-    if (languages.includes('rs')) result.rs = compiled.rs;
-    if (languages.includes('go')) result.go = compiled.go;
-
-    sendJSON(res, 200, {
-      success: true,
-      input,
-      hexagram: {
-        name: hex.name,
-        binary: hex.bin
-      },
-      compiled: result
-    });
-  } catch (error) {
-    sendJSON(res, 500, {
-      success: false,
-      error: error.message
-    });
+  if (!input || typeof input !== 'string') {
+    return { status: 400, body: { success: false, error: 'input 必须是非空字符串' }, meta: { noStore: true } };
   }
+
+  const validOps = ['cuo', 'zong', 'bian', 'AND', 'OR', 'XOR', 'hu'];
+  if (!validOps.includes(op)) {
+    return { status: 400, body: { success: false, error: `不支持的运算: ${op}，支持的运算: ${validOps.join(', ')}` }, meta: { noStore: true } };
+  }
+
+  const key = cacheKey('operate', op, input, second ?? '');
+  const hit = await readCache(key);
+  if (hit !== undefined) return { status: 200, body: hit, meta: { cacheStatus: 'HIT' } };
+
+  const result = engine.operate(op, input, second);
+  const inputHex = engine.lookup(input);
+  const resultHex = HEXAGRAMS.find(h => h.bin === result.resultBin);
+
+  const response = {
+    success: true,
+    operation: op,
+    input: {
+      name: inputHex.name,
+      binary: inputHex.bin
+    },
+    result: {
+      name: resultHex ? resultHex.name : '自定义',
+      binary: result.resultBin
+    },
+    detail: result.detail
+  };
+
+  await writeCache(key, response);
+  return { status: 200, body: response, meta: { cacheStatus: 'MISS' } };
 }
 
-/**
- * 查询指定卦象
- */
-function handleGetHexagram(req, res, index) {
+async function handleCompile(req, res, data) {
+  const { input, languages = ['js', 'py', 'rs', 'go'] } = data;
+
+  if (!input || typeof input !== 'string') {
+    return { status: 400, body: { success: false, error: 'input 必须是非空字符串' }, meta: { noStore: true } };
+  }
+
+  const langKey = Array.isArray(languages) ? languages.sort().join(',') : String(languages);
+  const key = cacheKey('compile', input, langKey);
+  const hit = await readCache(key);
+  if (hit !== undefined) return { status: 200, body: hit, meta: { cacheStatus: 'HIT' } };
+
+  const hex = engine.lookup(input);
+  const compiled = compileHex(hex);
+
+  const result = {};
+  if (languages.includes('js')) result.js = compiled.js;
+  if (languages.includes('py')) result.py = compiled.py;
+  if (languages.includes('rs')) result.rs = compiled.rs;
+  if (languages.includes('go')) result.go = compiled.go;
+
+  const response = {
+    success: true,
+    input,
+    hexagram: {
+      name: hex.name,
+      binary: hex.bin
+    },
+    compiled: result
+  };
+
+  await writeCache(key, response);
+  return { status: 200, body: response, meta: { cacheStatus: 'MISS' } };
+}
+
+async function handleGetHexagramCached(req, res, index) {
   const idx = parseInt(index, 10);
-  
   if (isNaN(idx) || idx < 0 || idx >= 64) {
-    return sendJSON(res, 400, {
-      success: false,
-      error: '索引必须是 0-63 之间的整数'
-    });
+    return { status: 400, body: { success: false, error: '索引必须是 0-63 之间的整数' }, meta: { noStore: true } };
   }
+  const key = cacheKey('hexagram', idx);
+  const hit = await readCache(key);
+  if (hit !== undefined) return { status: 200, body: hit, meta: { cacheStatus: 'HIT' } };
 
   const hex = HEXAGRAMS[idx];
-  sendJSON(res, 200, {
+  const response = {
     success: true,
     hexagram: {
       index: idx,
@@ -288,13 +351,16 @@ function handleGetHexagram(req, res, index) {
       hex_font: hex.hex_font,
       yao_weights: hex.yao_weights
     }
-  });
+  };
+  await writeCache(key, response);
+  return { status: 200, body: response, meta: { cacheStatus: 'MISS' } };
 }
 
-/**
- * 获取所有64卦
- */
-function handleGetHexagrams(req, res) {
+async function handleGetHexagrams(req, res) {
+  const key = cacheKey('hexagrams');
+  const hit = await readCache(key);
+  if (hit !== undefined) return { status: 200, body: hit, meta: { cacheStatus: 'HIT' } };
+
   const hexagrams = HEXAGRAMS.map((h, i) => ({
     index: i,
     bin: h.bin,
@@ -306,59 +372,118 @@ function handleGetHexagrams(req, res) {
     hex_font: h.hex_font
   }));
 
-  sendJSON(res, 200, {
-    success: true,
-    count: hexagrams.length,
-    hexagrams
-  });
+  const response = { success: true, count: hexagrams.length, hexagrams };
+  await writeCache(key, response);
+  return { status: 200, body: response, meta: { cacheStatus: 'MISS' } };
 }
 
-/**
- * 路由处理
- */
-function route(req, res) {
+// ─── 路由 ────────────────────────────────────────────────────────
+
+async function route(req, res) {
   const url = new URL(req.url, `http://${req.headers.host}`);
   const path = url.pathname;
+  const requestId = crypto.randomUUID();
 
+  // CORS 预检
+  if (req.method === 'OPTIONS') {
+    setCorsHeaders(res);
+    res.writeHead(204);
+    res.end();
+    return;
+  }
+  setCorsHeaders(res);
+
+  // 解析请求体（仅 POST）
+  let body = null;
+  if (req.method === 'POST') {
+    try {
+      body = await parseBody(req);
+    } catch (err) {
+      return sendError(res, err.status || 400, err.message);
+    }
+  }
+
+  // 安全中间件：速率限制 → API 密钥认证 → 请求验证
+  if (security) {
+    const result = security.middleware(req, res, body);
+    if (!result.allowed && result.status === 429) {
+      return sendError(res, 429, result.message);
+    }
+    if (!result.allowed) {
+      return sendError(res, result.status || 401, result.message);
+    }
+  }
+
+  let result;
   if (req.method === 'POST' && path === '/api/hex64/encode') {
-    handleEncode(req, res);
+    result = await handleEncode(req, res, body);
   } else if (req.method === 'POST' && path === '/api/hex64/batch') {
-    handleBatch(req, res);
+    result = await handleBatch(req, res, body);
   } else if (req.method === 'POST' && path === '/api/hex64/operate') {
-    handleOperate(req, res);
+    result = await handleOperate(req, res, body);
   } else if (req.method === 'POST' && path === '/api/hex64/compile') {
-    handleCompile(req, res);
+    result = await handleCompile(req, res, body);
   } else if (req.method === 'GET' && path === '/api/hex64/hexagrams') {
-    handleGetHexagrams(req, res);
+    result = await handleGetHexagrams(req, res);
   } else if (req.method === 'GET' && path.startsWith('/api/hex64/hexagram/')) {
     const index = path.split('/').pop();
-    handleGetHexagram(req, res, index);
+    result = await handleGetHexagramCached(req, res, index);
   } else if (req.method === 'GET' && path === '/api/hex64/schema') {
-    handleSchema(req, res);
+    result = handleSchema(req, res);
   } else if (req.method === 'GET' && path === '/health') {
-    handleHealth(req, res);
+    result = handleHealth(req, res);
   } else {
-    sendJSON(res, 404, {
-      success: false,
-      error: '接口不存在'
-    });
+    return sendError(res, 404, '接口不存在');
   }
+
+  respond(res, result.status, result.body, { ...result.meta, requestId });
 }
+
+// ─── 启动 ────────────────────────────────────────────────────────
 
 /**
  * 启动 API 服务器
  * @param {number} port - 端口号
+ * @param {object} options - 覆盖环境变量配置（测试用）
  * @returns {Promise<import('http').Server>}
  */
-export async function startServer(port = 3456) {
+export async function startServer(port = 3456, options = {}) {
   const http = await import('node:http');
-  
+
+  cacheEnabled = options.cacheEnabled !== undefined
+    ? options.cacheEnabled
+    : process.env.CACHE_ENABLED !== 'false';
+
+  cache = options.cache ?? await createCache({
+    redisUrl: options.redisUrl ?? process.env.REDIS_URL,
+    ttl: (options.cacheTtl ?? envInt(process.env.CACHE_TTL, 60)) * 1000
+  });
+
+  security = createSecurityMiddleware({
+    rateLimit: {
+      windowMs: options.rateLimitWindowMs ?? envInt(process.env.RATE_LIMIT_WINDOW_MS, 60000),
+      maxRequests: options.rateLimitMax ?? envInt(process.env.RATE_LIMIT_MAX, 100)
+    },
+    apiKey: {
+      keys: options.apiKeys ?? parseApiKeys(process.env.API_KEYS),
+      required: options.authRequired ?? envTruthy(process.env.AUTH_REQUIRED)
+    },
+    validator: {
+      requiredFields: REQUIRED_FIELDS,
+      maxBodySize: 1024 * 1024
+    }
+  });
+
   const server = http.createServer(route);
-  
+
   return new Promise((resolve) => {
     server.listen(port, () => {
+      const addr = server.address();
+      const actualPort = addr.port;
       console.log(`Hex64 API 服务已启动`);
-      console.log(`本地地址: http://localhost:${port}`);
+      console.log(`本地地址: http://localhost:${actualPort}`);
+      console.log(`安全: 速率限制 ${security.rateLimiter.maxRequests}/${security.rateLimiter.windowMs}ms · API密钥 ${security.apiKeyAuth.required ? '必需' : '可选'}`);
+      console.log(`缓存: ${cacheEnabled ? cache.backend : '已关闭'}${cache ? ` (TTL ${Math.round(cache.defaultTtl / 1000)}s)` : ''}`);
       console.log(`API 端点:`);
       console.log(`  POST /api/hex64/encode       - 单次转码`);
       console.log(`  POST /api/hex64/batch        - 批量转码`);
