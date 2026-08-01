@@ -177,6 +177,33 @@ console.log(result.pseudoCode);   // HEX(天水需) { WAIT; REQUIRE; EXPECT; DEL
 console.log(result.controlSignal);// ["OFF","ON","OFF","ON","ON","OFF"]
 ```
 
+### CLI 自动补全
+
+为 `hex64` 命令提供 Tab 键补全，支持 bash / zsh / PowerShell 三种 Shell。
+
+```bash
+# bash
+source completions/hex64.bash          # 临时生效
+./completions/install.sh bash          # 永久安装（写入 ~/.bashrc）
+
+# zsh
+source completions/hex64.zsh           # 临时生效
+./completions/install.sh zsh           # 永久安装（写入 ~/.zshrc）
+```
+
+```powershell
+# PowerShell
+. .\completions\hex64.ps1              # 临时生效
+.\completions\install.ps1              # 永久安装（写入 $PROFILE）
+```
+
+补全支持：
+- 12 个子命令（`encode` `lookup` `operate` `list` `grid` ...）
+- 10 个 flags（`--op` `--json` `--lookup` `--server` `--repl` ...）
+- `--op` 参数值（`cuo` `zong` `bian` `AND` `OR` `XOR` `hu`）
+- `--lookup` 索引范围（0-63）、`--port` 常用端口
+- 64 卦拼音名（如 `qian` `kun` `zhen` ...）作为输入文本补全
+
 ---
 
 ## AI 集成方案：Qwen3-8B + Hex64
