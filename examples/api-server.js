@@ -16,6 +16,11 @@
  *   GET  /api/hex64/hexagram/:index - 查询指定卦象
  *   GET  /api/hex64/hexagrams  - 获取所有64卦
  *   GET  /api/hex64/schema     - 获取工具 Schema
+ *   GET  /api/semantic/lookup    - 语义缓存查询（?input= 或 POST body）
+ *   POST /api/semantic/store     - 语义缓存写入（按 input 或 fingerprint）
+ *   GET  /api/semantic/entries   - 语义缓存条目列表
+ *   DELETE /api/semantic/entries/:fingerprint - 删除语义缓存条目
+ *   GET  /api/semantic/stats     - 语义缓存统计
  *   GET  /health               - 健康检查
  *
  * 环境变量：
@@ -41,19 +46,22 @@ import { compileHex } from '../src/compiler.js';
 import { HEX64_TOOL } from './openai-hex64-client.js';
 import { createSecurityMiddleware } from './security.js';
 import { createCache } from './cache.js';
+import { SemanticCache } from './semantic-cache.js';
 
 const engine = new Hex64Engine();
 
 // ─── 模块级可变配置（由 startServer 初始化）────────────────────────
 let cache = null;
 let security = null;
+let semantic = null;
 let cacheEnabled = true;
 
 const REQUIRED_FIELDS = {
   '/api/hex64/encode': ['input'],
   '/api/hex64/batch': ['inputs'],
   '/api/hex64/operate': ['op', 'input'],
-  '/api/hex64/compile': ['input']
+  '/api/hex64/compile': ['input'],
+  '/api/semantic/store': ['interpretation']
 };
 
 function envTruthy(v) {
@@ -127,7 +135,7 @@ function sendError(res, status, message) {
 
 function setCorsHeaders(res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, DELETE, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type, x-api-key');
   res.setHeader('Access-Control-Max-Age', '86400');
 }
@@ -244,7 +252,8 @@ function handleHealth(req, res) {
         rateLimit: security ? security.rateLimiter.maxRequests : null,
         authRequired: security ? security.apiKeyAuth.required : null
       },
-      cache: cache ? cache.stats : null
+      cache: cache ? cache.stats : null,
+      semantic: semantic ? semantic.stats : null
     },
     meta: { noStore: true }
   };
@@ -377,6 +386,80 @@ async function handleGetHexagrams(req, res) {
   return { status: 200, body: response, meta: { cacheStatus: 'MISS' } };
 }
 
+// ─── 语义缓存 ─────────────────────────────────────────────────────
+
+async function handleSemanticLookup(req, res, data, searchParams) {
+  const input = data?.input ?? searchParams.get('input');
+  if (!input || typeof input !== 'string') {
+    return { status: 400, body: { success: false, error: 'input 必须是非空字符串' }, meta: { noStore: true } };
+  }
+
+  const result = await semantic.lookup(input);
+  const body = {
+    success: true,
+    hit: result.hit,
+    input: result.input,
+    fingerprint: result.fingerprint,
+    hexCode: result.hexCode,
+    featureVec: result.featureVec,
+    interpretation: result.interpretation,
+    cacheBackend: semantic.backend
+  };
+  return { status: 200, body, meta: { cacheStatus: result.hit ? 'HIT' : 'MISS' } };
+}
+
+async function handleSemanticStore(req, res, data) {
+  const { input, fingerprint, interpretation } = data;
+
+  let ttl;
+  if (data.ttl !== undefined) {
+    const t = parseInt(data.ttl, 10);
+    if (Number.isFinite(t) && t > 0) ttl = t * 1000;
+  }
+
+  let result;
+  try {
+    if (fingerprint) {
+      result = await semantic.store(String(fingerprint), interpretation, { ttl });
+    } else if (input) {
+      result = await semantic.storeByInput(String(input), interpretation, { ttl });
+    } else {
+      return { status: 400, body: { success: false, error: '必须提供 input 或 fingerprint' }, meta: { noStore: true } };
+    }
+  } catch (err) {
+    return { status: 400, body: { success: false, error: err.message }, meta: { noStore: true } };
+  }
+
+  const body = {
+    success: true,
+    fingerprint: result.fingerprint,
+    stored: true,
+    backend: semantic.backend
+  };
+  return { status: 200, body };
+}
+
+async function handleSemanticEntries(req, res) {
+  const entries = await semantic.entries();
+  return {
+    status: 200,
+    body: { success: true, count: entries.length, entries, stats: semantic.stats },
+    meta: { noStore: true }
+  };
+}
+
+async function handleSemanticStats(req, res) {
+  return { status: 200, body: { success: true, ...semantic.stats }, meta: { noStore: true } };
+}
+
+async function handleSemanticDelete(req, res, fingerprint) {
+  const ok = await semantic.delete(fingerprint);
+  if (!ok) {
+    return { status: 404, body: { success: false, error: '条目不存在' }, meta: { noStore: true } };
+  }
+  return { status: 200, body: { success: true, fingerprint, deleted: true }, meta: { noStore: true } };
+}
+
 // ─── 路由 ────────────────────────────────────────────────────────
 
 async function route(req, res) {
@@ -430,6 +513,17 @@ async function route(req, res) {
     result = await handleGetHexagramCached(req, res, index);
   } else if (req.method === 'GET' && path === '/api/hex64/schema') {
     result = handleSchema(req, res);
+  } else if (req.method === 'GET' && path === '/api/semantic/stats') {
+    result = await handleSemanticStats(req, res);
+  } else if (req.method === 'GET' && path === '/api/semantic/entries') {
+    result = await handleSemanticEntries(req, res);
+  } else if ((req.method === 'GET' || req.method === 'POST') && path === '/api/semantic/lookup') {
+    result = await handleSemanticLookup(req, res, body, url.searchParams);
+  } else if (req.method === 'POST' && path === '/api/semantic/store') {
+    result = await handleSemanticStore(req, res, body);
+  } else if (req.method === 'DELETE' && path.startsWith('/api/semantic/entries/')) {
+    const fingerprint = decodeURIComponent(path.split('/').pop());
+    result = await handleSemanticDelete(req, res, fingerprint);
   } else if (req.method === 'GET' && path === '/health') {
     result = handleHealth(req, res);
   } else {
@@ -458,6 +552,8 @@ export async function startServer(port = 3456, options = {}) {
     redisUrl: options.redisUrl ?? process.env.REDIS_URL,
     ttl: (options.cacheTtl ?? envInt(process.env.CACHE_TTL, 60)) * 1000
   });
+
+  semantic = options.semantic ?? new SemanticCache({ cache });
 
   security = createSecurityMiddleware({
     rateLimit: {
@@ -492,6 +588,11 @@ export async function startServer(port = 3456, options = {}) {
       console.log(`  GET  /api/hex64/hexagram/:id - 查询指定卦象`);
       console.log(`  GET  /api/hex64/hexagrams    - 获取所有64卦`);
       console.log(`  GET  /api/hex64/schema       - 获取工具 Schema`);
+      console.log(`  GET  /api/semantic/lookup    - 语义缓存查询 (?input=)`);
+      console.log(`  POST /api/semantic/store     - 语义缓存写入`);
+      console.log(`  GET  /api/semantic/entries   - 语义缓存条目`);
+      console.log(`  DELETE /api/semantic/entries/:fp - 删除条目`);
+      console.log(`  GET  /api/semantic/stats     - 语义缓存统计`);
       console.log(`  GET  /health                 - 健康检查`);
       resolve(server);
     });

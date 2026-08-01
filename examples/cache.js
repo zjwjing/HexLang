@@ -75,6 +75,10 @@ export class MemoryCache {
     return this.map.delete(key);
   }
 
+  async keys() {
+    return [...this.map.keys()];
+  }
+
   async clear() {
     this.map.clear();
   }
@@ -144,6 +148,23 @@ export class RedisCache {
       this._errors++;
       return false;
     }
+  }
+
+  async keys() {
+    const keys = [];
+    try {
+      if (typeof this.client.scanIterator === 'function') {
+        for await (const k of this.client.scanIterator({ MATCH: this.keyPrefix + '*', COUNT: 200 })) {
+          keys.push(k);
+        }
+      } else {
+        keys.push(...(await this.client.keys(this.keyPrefix + '*')));
+      }
+    } catch (err) {
+      this._errors++;
+    }
+    // 与 get/set/delete 一致，返回去掉后端前缀的逻辑键
+    return keys.map(k => k.startsWith(this.keyPrefix) ? k.slice(this.keyPrefix.length) : k);
   }
 
   async clear() {

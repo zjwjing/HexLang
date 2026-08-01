@@ -63,7 +63,11 @@ function fakeRedisClient() {
     async get(k) { return store.has(k) ? store.get(k) : null; },
     async set(k, v, { EX }) { store.set(k, v); if (EX) setTimeout(() => store.delete(k), EX * 1000).unref(); return 'OK'; },
     async del(k) { return store.delete(k) ? 1 : 0; },
-    async flushDb() { store.clear(); return 'OK'; }
+    async flushDb() { store.clear(); return 'OK'; },
+    async keys(match) {
+      const prefix = match.replace(/\*/g, '');
+      return [...store.keys()].filter(k => k.startsWith(prefix));
+    }
   };
 }
 
@@ -101,6 +105,21 @@ describe('RedisCache', () => {
     assert.equal(await cache.get('a'), null);
     await cache.clear();
     assert.equal(await cache.get('b'), null);
+  });
+
+  it('keys enumerates logical keys (backend prefix stripped)', async () => {
+    const client = fakeRedisClient();
+    const cache = new RedisCache({ client, keyPrefix: 'hex64:' });
+    await cache.set('a', 1);
+    await cache.set('b', 2);
+    const keys = await cache.keys();
+    assert.deepEqual(keys.sort(), ['a', 'b']);
+  });
+
+  it('keys tolerates missing client methods (returns [])', async () => {
+    const cache = new RedisCache({ client: {} });
+    assert.deepEqual(await cache.keys(), []);
+    assert.ok(cache.stats.errors >= 1);
   });
 });
 

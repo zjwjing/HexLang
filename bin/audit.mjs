@@ -134,6 +134,21 @@ await mem.set('audit', 1);
 console.log('  缓存写入/读取: ' + ((await mem.get('audit')) === 1 ? 'OK' : 'FAIL'));
 console.log('  缓存后端降级: ' + (mem instanceof MemoryCache ? 'OK' : 'FAIL'));
 
+console.log('\n=== 审计 10: 语义缓存模块 ===');
+import { SemanticCache, semanticFingerprint } from '../examples/semantic-cache.js';
+const hasSemanticImport = apiServerSrc.includes("from './semantic-cache.js'");
+const hasSemanticLookupRoute = apiServerSrc.includes('/api/semantic/lookup');
+const hasSemanticStoreRoute = apiServerSrc.includes('/api/semantic/store');
+console.log('  api-server 集成语义缓存模块: ' + (hasSemanticImport ? 'YES' : 'NO'));
+console.log('  语义查询端点 /api/semantic/lookup: ' + (hasSemanticLookupRoute ? 'YES' : 'NO'));
+console.log('  语义写入端点 /api/semantic/store: ' + (hasSemanticStoreRoute ? 'YES' : 'NO'));
+const semCache = new SemanticCache({ cache: new MemoryCache({ ttl: 60_000 }) });
+const semFp = semanticFingerprint({ bin: '010001', yaoWeights: [0.2, 0.4, 0.1, 0.1, 0.2, 0.3] });
+await semCache.store(semFp, '解释');
+const semHit = await semCache.lookupFingerprint(semFp);
+console.log('  语义写入/查询: ' + (semHit.hit ? 'OK' : 'FAIL'));
+console.log('  指纹格式 (bin|weights): ' + (semFp === '010001|0.2,0.4,0.1,0.1,0.2,0.3' ? 'OK' : 'FAIL'));
+
 // Summary
 console.log('\n========================================');
 console.log('  审计摘要');
@@ -147,6 +162,7 @@ if (!hasCopyBtn) issues.push('缺少复制按钮');
 if (!hasShareUrl) issues.push('缺少分享URL');
 if (!hasSecurityImport) issues.push('api-server 未集成安全中间件');
 if (!hasCacheImport) issues.push('api-server 未集成缓存层');
+if (!hasSemanticImport) issues.push('api-server 未集成语义缓存模块');
 if (issues.length === 0) {
   console.log('  无问题 - 所有检查通过 [OK]');
 } else {

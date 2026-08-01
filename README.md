@@ -248,6 +248,35 @@ docker compose up -d redis hex64-api   # 一键启动 Redis + API（已预置 RE
 
 ---
 
+## 语义缓存 API
+
+确定性编码（同指纹共享解释）与 LLM 语义解释结合：同一语义指纹（`卦序二进制|爻权重`，与 `data/semantic_cache.json` 格式一致）只计算一次，命中直接返回缓存解释，避免重复调用 LLM。存储后端复用缓存层（Redis → 内存降级）。
+
+| 端点 | 说明 |
+|------|------|
+| `GET/POST /api/semantic/lookup` | 语义缓存查询：`?input=` 或 body `{ input }`，返回 `{ hit, fingerprint, hexCode, interpretation }` |
+| `POST /api/semantic/store` | 写入：`{ input \| fingerprint, interpretation, ttl? }`（ttl 秒） |
+| `GET /api/semantic/entries` | 枚举全部语义条目（含统计） |
+| `DELETE /api/semantic/entries/:fingerprint` | 删除指定条目 |
+| `GET /api/semantic/stats` | 命中/未命中/存储统计与命中率 |
+
+典型流程（LLM 生成解释后回填，后续命中免调用）：
+
+```bash
+# 未命中 → 返回指纹
+curl 'http://localhost:3456/api/semantic/lookup?input=CPU%20overload%2095%25'
+#  LLM 生成解释后回填
+curl -X POST http://localhost:3456/api/semantic/store \
+  -H 'Content-Type: application/json' \
+  -d '{"input":"CPU overload 95%","interpretation":"订阅/监听/代理 → 触发告警","ttl":3600}'
+# 命中 → interpretation 直接返回，X-Cache: HIT
+curl 'http://localhost:3456/api/semantic/lookup?input=CPU%20overload%2095%25'
+```
+
+`/health` 同步暴露 `semantic` 统计；语义端点同样受安全中间件（限流/密钥/验证）保护。
+
+---
+
 ## CI/CD 流水线
 
 主流水线基于 **cnb.cool 云原生构建**（`.cnb.yml`），GitHub Actions（`.github/workflows/ci.yml`）作为镜像仓库的等价 CI。
@@ -550,7 +579,7 @@ Hex64 的设计并非孤立创新，而是延续了前现代离散数学的探�
 - **v1.2** ✅ HexLang 基础编译器 · CLI 工具完善 · 八经卦 ASCII 艺术
 - **v1.3** ✅ Python SDK · Qwen3-8B 集成 · HTTP API 服务
 - **v1.4** ✅ 核心闭环落地（2026.7-9）：QLoRA 训练 → feedback 闭环 → 合规防护 → 110720 条训练数据 → 文档体系（Qwen3-8B 10000 steps，loss=0.045，acc=98.65%）
-- **v1.5** ✅ CI/CD 门禁（.cnb.yml + GitHub Actions）· 性能回归护栏 · Electron 打包骨架（dist:*）
+- **v1.5** ✅ CI/CD 门禁（.cnb.yml + GitHub Actions）· 性能回归护栏 · Electron 打包骨架（dist:*）· 语义缓存 API（/api/semantic/*）
 - **v1.5** 📋 生态工具铺量（2026.10-2027.3）：VSCode 插件 → Rule Studio Alpha → 语义缓存 API → 企业版仪表盘
 - **v2.0** 📋 商业化 + 长期壁垒（2027.4-12）：企业版 License → Adapter 商店 → 商标注册 → 学术白皮书
 
