@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rule Studio Alpha — Hex64 规则编排器</title>
+<style>
+:root {
+  --bg: #f5f7fa; --text: #333; --card-bg: #fff; --card-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  --heading: #1a1a2e; --input-border: #d0d5dd; --input-focus: #4a6cf7;
+  --input-bg: #fff; --input-text: #333; --result-bg: #f8f9fa; --result-label: #888;
+  --result-value: #1a1a2e; --btn-primary-bg: #4a6cf7; --btn-primary-text: #fff;
+  --btn-primary-hover: #3b5de7; --btn-secondary-bg: #e9ecef; --btn-secondary-text: #333;
+  --btn-secondary-hover: #d0d5dd; --subtitle-color: #666; --version-tag: #999;
+  --tagline-color: #888; --border-color: #eee; --table-hover: #f0f2f5; --footer: #aaa;
+  --chip-bg: #eef1ff; --chip-text: #4a6cf7; --pass-bg: #d3f9d8; --pass-text: #2b8a3e;
+  --fail-bg: #ffe3e3; --fail-text: #c92a2a; --code-bg: #1a1a2e; --code-text: #e4e4e4;
+  --priority-high: #ff922b; --priority-critical: #e03131; --priority-medium: #4a6cf7; --priority-low: #94a3b8;
+}
+[data-theme="dark"] {
+  --bg: #0f0f1a; --text: #e0e0e0; --card-bg: #1a1a2e; --card-shadow: 0 1px 4px rgba(0,0,0,0.3);
+  --heading: #e0e0e0; --input-border: #3a3a4e; --input-focus: #6b8cff; --input-bg: #2a2a3e;
+  --input-text: #e0e0e0; --result-bg: #2a2a3e; --result-label: #999; --result-value: #e0e0e0;
+  --btn-primary-bg: #6b8cff; --btn-primary-text: #fff; --btn-primary-hover: #5a7aee;
+  --btn-secondary-bg: #2a2a3e; --btn-secondary-text: #e0e0e0; --btn-secondary-hover: #3a3a4e;
+  --subtitle-color: #999; --version-tag: #666; --tagline-color: #777; --border-color: #2a2a3e;
+  --table-hover: #2a2a3e; --footer: #666; --chip-bg: #232544; --chip-text: #8ba4ff;
+  --pass-bg: #1a3a2e; --pass-text: #69db8e; --fail-bg: #3a1a1a; --fail-text: #ff8787;
+  --code-bg: #0a0a16; --code-text: #d0d0e0;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding: 20px; transition: background .3s, color .3s; }
+.container { max-width: 1200px; margin: 0 auto; }
+h1 { text-align: center; color: var(--heading); margin-bottom: 4px; font-size: 1.7rem; }
+.subtitle { text-align: center; color: var(--subtitle-color); font-size: .9rem; }
+.tagline { text-align: center; color: var(--tagline-color); font-size: .8rem; margin-bottom: 18px; letter-spacing: .3px; }
+.card { background: var(--card-bg); border-radius: 12px; padding: 18px; margin-bottom: 16px; box-shadow: var(--card-shadow); animation: fadeSlideIn .35s ease both; }
+@keyframes fadeSlideIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.card h3 { color: var(--heading); margin-bottom: 12px; font-size: 1rem; border-left: 3px solid var(--input-focus); padding-left: 10px; }
+.studio-grid { display: grid; grid-template-columns: 340px 1fr; gap: 16px; align-items: start; }
+.bottom-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+@media (max-width: 900px) { .studio-grid, .bottom-grid { grid-template-columns: 1fr; } }
+input[type=text], textarea, select { width: 100%; padding: 8px 12px; border: 1px solid var(--input-border); border-radius: 8px; font-size: .92rem; outline: none; background: var(--input-bg); color: var(--input-text); font-family: inherit; }
+input[type=text]:focus, textarea:focus, select:focus { border-color: var(--input-focus); box-shadow: 0 0 0 3px rgba(74,108,247,.15); }
+textarea { resize: vertical; font-family: 'SF Mono', 'Fira Code', Consolas, monospace; font-size: .85rem; }
+.btn { background: var(--btn-primary-bg); color: var(--btn-primary-text); border: none; padding: 8px 18px; border-radius: 8px; font-size: .9rem; cursor: pointer; transition: background .2s; }
+.btn:hover { background: var(--btn-primary-hover); }
+.btn-secondary { background: var(--btn-secondary-bg); color: var(--btn-secondary-text); }
+.btn-secondary:hover { background: var(--btn-secondary-hover); }
+.btn-sm { padding: 4px 10px; font-size: .8rem; }
+.btn-danger { background: var(--fail-bg); color: var(--fail-text); }
+.btn-danger:hover { filter: brightness(.96); }
+
+.rule-list { max-height: 380px; overflow-y: auto; }
+.rule-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--border-color); border-radius: 10px; margin-bottom: 8px; cursor: pointer; transition: background .15s, border-color .15s; }
+.rule-item:hover { background: var(--table-hover); }
+.rule-item.active { border-color: var(--input-focus); box-shadow: 0 0 0 2px rgba(74,108,247,.15); }
+.rule-badge { font-family: 'SF Mono', 'Fira Code', monospace; font-size: .72rem; font-weight: 600; padding: 4px 8px; border-radius: 6px; background: var(--chip-bg); color: var(--chip-text); white-space: nowrap; }
+.rule-meta { flex: 1; min-width: 0; }
+.rule-meta .name { font-weight: 600; font-size: .9rem; color: var(--result-value); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rule-meta .prio { font-size: .72rem; margin-top: 2px; }
+.prio-high { color: var(--priority-high); } .prio-critical { color: var(--priority-critical); }
+.prio-medium { color: var(--priority-medium); } .prio-low { color: var(--priority-low); }
+.rule-actions { display: flex; flex-direction: column; gap: 4px; }
+.toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+
+.palette { display: flex; flex-wrap: wrap; gap: 8px; }
+.palette-chip { padding: 6px 12px; border-radius: 999px; background: var(--chip-bg); color: var(--chip-text); font-size: .8rem; font-family: 'SF Mono', 'Fira Code', monospace; cursor: grab; user-select: none; }
+.palette-chip:active { cursor: grabbing; }
+.drop-hint { border: 1.5px dashed var(--input-border); border-radius: 10px; padding: 10px; text-align: center; color: var(--result-label); font-size: .8rem; margin-top: 8px; transition: background .15s; }
+.drop-hint.dragover { background: var(--chip-bg); border-color: var(--input-focus); }
+
+.builder-row { display: grid; grid-template-columns: 1fr 110px 110px 46px 34px; gap: 8px; align-items: center; margin-bottom: 8px; padding: 8px; border: 1px solid var(--border-color); border-radius: 10px; background: var(--card-bg); cursor: grab; }
+.builder-row:active { cursor: grabbing; }
+.builder-row.dragging { opacity: .45; }
+.builder-row.dragover-top { box-shadow: 0 -2px 0 0 var(--input-focus); }
+.builder-row.dragover-bottom { box-shadow: 0 2px 0 0 var(--input-focus); }
+.builder-row .cond-idx { color: var(--result-label); font-size: .75rem; text-align: center; }
+.builder-row select { padding: 6px 8px; }
+.builder-row input { padding: 6px 8px; }
+.grip { cursor: grab; color: var(--result-label); text-align: center; font-size: .85rem; }
+.form-label { font-size: .78rem; color: var(--result-label); margin: 10px 0 4px; }
+
+.hex-summary { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.hex-code { font-family: 'SF Mono', 'Fira Code', monospace; font-size: 1.3rem; font-weight: 700; color: var(--input-focus); }
+.hex-name { font-size: 1.1rem; font-weight: 600; color: var(--result-value); }
+.hex-meta { color: var(--result-label); font-size: .82rem; }
+.hex-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.tag-chip { padding: 3px 10px; border-radius: 999px; background: var(--chip-bg); color: var(--chip-text); font-size: .75rem; }
+.sig { font-family: 'SF Mono', 'Fira Code', monospace; font-size: .75rem; color: var(--result-label); background: var(--result-bg); border-radius: 6px; padding: 6px 10px; margin-top: 8px; word-break: break-all; }
+.vec-bars { display: flex; gap: 4px; align-items: flex-end; height: 70px; margin-top: 12px; }
+.vec-bar { flex: 1; background: #d0d5dd; border-radius: 3px 3px 0 0; position: relative; min-height: 4px; transition: height .3s; }
+.vec-bar.on { background: #4a6cf7; }
+.vec-bar .vl { position: absolute; bottom: -16px; left: 50%; transform: translateX(-50%); font-size: .65rem; color: var(--result-label); }
+.vec-bar .vv { position: absolute; top: -16px; left: 50%; transform: translateX(-50%); font-size: .65rem; font-weight: 600; color: var(--input-focus); }
+[data-theme="dark"] .vec-bar { background: #3a3a4e; }
+[data-theme="dark"] .vec-bar.on { background: #6b8cff; }
+.svg-wrap { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.svg-wrap .svg-cap { font-size: .72rem; color: var(--result-label); }
+
+.test-input { font-family: 'SF Mono', 'Fira Code', monospace; font-size: .85rem; min-height: 64px; }
+.match-row { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--border-color); border-radius: 10px; margin-bottom: 8px; }
+.match-row.matched { border-color: var(--pass-text); background: var(--pass-bg); }
+.match-status { font-weight: 700; font-size: .9rem; min-width: 44px; text-align: center; }
+.match-status.pass { color: var(--pass-text); } .match-status.fail { color: var(--fail-text); }
+.cond-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.cond-chip { font-size: .72rem; padding: 2px 8px; border-radius: 999px; font-family: 'SF Mono', 'Fira Code', monospace; }
+.cond-chip.ok { background: var(--pass-bg); color: var(--pass-text); }
+.cond-chip.no { background: var(--fail-bg); color: var(--fail-text); }
+
+.code-tabs { display: flex; gap: 6px; margin-bottom: 8px; }
+.tab-btn { padding: 5px 14px; border-radius: 8px; border: 1px solid var(--input-border); background: var(--card-bg); color: var(--input-text); cursor: pointer; font-size: .8rem; }
+.tab-btn.active { background: var(--btn-primary-bg); color: var(--btn-primary-text); border-color: var(--btn-primary-bg); }
+pre.code { background: var(--code-bg); color: var(--code-text); border-radius: 10px; padding: 14px; font-size: .8rem; overflow-x: auto; font-family: 'SF Mono', 'Fira Code', Consolas, monospace; line-height: 1.5; min-height: 120px; }
+.export-json { min-height: 160px; }
+.footer { text-align: center; color: var(--footer); font-size: .78rem; margin-top: 8px; }
+#statusBar { text-align: center; color: var(--result-label); font-size: .8rem; margin-top: 4px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Rule Studio Alpha</h1>
+  <div class="subtitle">Hex64 规则可视化编排器 · 拖拽式 if-then 构建 · 实时卦象编码验证</div>
+  <div class="tagline">规则签名 → 确定性卦象编码，用于规则溯源与可视化 · 无玄学含义</div>
+
+  <div class="studio-grid">
+    <div>
+      <div class="card">
+        <h3>规则列表</h3>
+        <div class="toolbar">
+          <button class="btn btn-sm" id="addRuleBtn">＋ 新建规则</button>
+          <button class="btn btn-secondary btn-sm" id="reloadBtn">↻ 重新加载</button>
+        </div>
+        <div class="rule-list" id="ruleList"></div>
+      </div>
+      <div class="card">
+        <h3>指标面板（拖拽到条件区）</h3>
+        <div class="palette" id="metricPalette"></div>
+        <div class="drop-hint" id="dropHint">拖拽指标到下方条件区 → 添加条件</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <h3>规则编排器</h3>
+        <div class="form-label">规则名称</div>
+        <input type="text" id="ruleName" placeholder="如：CPU + 内存双高告警">
+        <div class="form-label">优先级</div>
+        <select id="rulePriority">
+          <option value="critical">critical</option>
+          <option value="high">high</option>
+          <option value="medium" selected>medium</option>
+          <option value="low">low</option>
+        </select>
+        <div class="form-label">条件（AND，可拖拽排序；<b>+ 添加</b> 或从指标面板拖入）</div>
+        <div id="condList"></div>
+        <div style="display:flex; gap:8px; margin-top:8px;">
+          <button class="btn btn-secondary btn-sm" id="addCondBtn">＋ 添加条件</button>
+        </div>
+        <div class="form-label">动作（action）</div>
+        <input type="text" id="ruleAction" placeholder="如：触发告警，通知运维团队">
+      </div>
+
+      <div class="card" id="validateCard">
+        <h3>实时卦象编码验证</h3>
+        <div class="hex-summary">
+          <svg id="svgHex" width="130" height="170" viewBox="0 0 130 170" style="background:var(--result-bg); border-radius:10px;"></svg>
+          <div>
+            <div class="hex-code" id="vBin">------</div>
+            <div class="hex-name" id="vName">—</div>
+            <div class="hex-meta" id="vMeta">—</div>
+            <div class="hex-meta" id="vIndex">—</div>
+            <div class="hex-tags" id="vTags"></div>
+            <div class="sig" id="vSig">—</div>
+          </div>
+        </div>
+        <div class="vec-bars" id="vBars"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-grid">
+    <div class="card">
+      <h3>规则测试</h3>
+      <div class="form-label">测试输入（<code>metric=value</code> 空格分隔）</div>
+      <textarea class="test-input" id="testInput" placeholder="cpu_usage=92 mem_usage=80 error_rate=0.5 network_latency=150"></textarea>
+      <div style="margin-top:8px;"><button class="btn btn-sm" id="runTestBtn">▶ 执行规则匹配</button></div>
+      <div id="testResults" style="margin-top:12px;"></div>
+    </div>
+
+    <div class="card">
+      <h3>导出</h3>
+      <div class="form-label">当前规则 → rule_config.json 格式</div>
+      <textarea class="export-json" id="exportJson" readonly></textarea>
+      <div class="toolbar" style="margin-top:8px;">
+        <button class="btn btn-secondary btn-sm" id="copyRuleBtn">复制当前规则</button>
+        <button class="btn btn-secondary btn-sm" id="downloadRuleBtn">下载当前规则</button>
+        <button class="btn btn-sm" id="downloadAllBtn">下载全部 rules.json</button>
+      </div>
+      <div class="form-label">当前规则 → 多语言代码（基于卦象标签映射）</div>
+      <div class="code-tabs" id="codeTabs">
+        <button class="tab-btn active" data-lang="js">JS</button>
+        <button class="tab-btn" data-lang="py">PY</button>
+        <button class="tab-btn" data-lang="rs">RS</button>
+        <button class="tab-btn" data-lang="go">GO</button>
+      </div>
+      <pre class="code" id="codeOut">选择规则后自动生成…</pre>
+    </div>
+  </div>
+
+  <div id="statusBar"></div>
+  <div class="footer">Rule Studio Alpha · 确定性编码规则引擎（rule_config.json 驱动）· 通过 HTTP 服务打开：<code>python -m http.server 8080</code> → <code>src/rule-studio.html</code></div>
+</div>
+
+<script type="module">
+import { ruleSignature, encodeRule, parseCondition, evaluateRule, matchRules, compileRule, parseTestInput, normalizeRules, buildRuleConfig } from './rule-engine.js';
+import { compileHex } from './compiler.js';
+
+const FALLBACK_CONFIG = {
+  description: "Hex64 规则引擎示例配置 — 运维告警场景",
+  version: "1.0.0",
+  note: "每条规则自动生成确定性卦象编码，用于规则溯源和可视化",
+  rules: [
+    { id: "R001", name: "CPU + 内存双高告警", conditions: ["cpu_usage > 80%", "mem_usage > 75%"], action: "触发告警，通知运维团队", priority: "high" },
+    { id: "R002", name: "错误率升高排查", conditions: ["error_rate > 1%", "uptime_days > 30"], action: "启动故障排查流程", priority: "high" },
+    { id: "R003", name: "网络延迟切换", conditions: ["network_latency > 100ms"], action: "切换备用链路", priority: "medium" },
+    { id: "R004", name: "磁盘 IO 告警", conditions: ["disk_io > 90%", "disk_free < 10%"], action: "清理临时文件，扩容存储", priority: "high" },
+    { id: "R005", name: "服务降级", conditions: ["cpu_usage > 95%", "error_rate > 5%", "network_latency > 200ms"], action: "触发服务降级，返回缓存数据", priority: "critical" },
+    { id: "R006", name: "自动恢复", conditions: ["cpu_usage < 50%", "error_rate < 0.1%"], action: "恢复正常模式，关闭降级", priority: "low" }
+  ]
+};
+
+const METRICS = ['cpu_usage', 'mem_usage', 'error_rate', 'network_latency', 'disk_io', 'disk_free', 'uptime_days', 'connection_count'];
+const OPS = ['>', '>=', '<', '<=', '==', '!='];
+const yaoLabels = ['初爻', '二爻', '三爻', '四爻', '五爻', '上爻'];
+
+let config = FALLBACK_CONFIG;
+let rules = [];
+let selectedId = null;
+let codeLang = 'js';
+let draggedCond = null;
+
+const $ = id => document.getElementById(id);
+
+// ── 数据加载 ──────────────────────────────────────────────────────
+async function loadConfig() {
+  try {
+    const res = await fetch('./rule_config.json', { cache: 'no-store' });
+    if (res.ok) config = await res.json();
+  } catch { /* file:// 或未配置时使用内嵌默认 */ }
+  rules = normalizeRules(config).rules;
+  if (!selectedId || !rules.find(r => r.id === selectedId)) selectedId = rules[0]?.id;
+  renderRuleList();
+  renderPalette();
+  if (selectedId) loadIntoBuilder(selectedId);
+  status(`已加载 ${rules.length} 条规则（${config.description || ''}）`);
+}
+
+function status(msg) { $('statusBar').textContent = msg; }
+
+// ── 规则列表 ──────────────────────────────────────────────────────
+function renderRuleList() {
+  const el = $('ruleList');
+  el.innerHTML = '';
+  rules.forEach(rule => {
+    const enc = encodeRule(rule);
+    const item = document.createElement('div');
+    item.className = 'rule-item' + (rule.id === selectedId ? ' active' : '');
+    item.innerHTML = `
+      <span class="rule-badge">${enc.bin}</span>
+      <div class="rule-meta">
+        <div class="name">${esc(rule.name)}</div>
+        <div class="prio prio-${rule.priority}">${esc(rule.priority)} · ${enc.name} · ${rule.conditions.length} 条件</div>
+      </div>
+      <div class="rule-actions">
+        <button class="btn btn-sm btn-danger" data-del="${esc(rule.id)}">删</button>
+      </div>`;
+    item.addEventListener('click', e => {
+      if (e.target.dataset.del) { deleteRule(rule.id); return; }
+      loadIntoBuilder(rule.id);
+    });
+    el.appendChild(item);
+  });
+}
+
+function renderPalette() {
+  const el = $('metricPalette');
+  el.innerHTML = '';
+  METRICS.forEach(m => {
+    const chip = document.createElement('span');
+    chip.className = 'palette-chip';
+    chip.textContent = m;
+    chip.draggable = true;
+    chip.addEventListener('dragstart', e => { e.dataTransfer.setData('text/plain', m); });
+    el.appendChild(chip);
+  });
+  $('dropHint').addEventListener('dragover', e => { e.preventDefault(); $('dropHint').classList.add('dragover'); });
+  $('dropHint').addEventListener('dragleave', () => $('dropHint').classList.remove('dragover'));
+  $('dropHint').addEventListener('drop', e => {
+    e.preventDefault();
+    $('dropHint').classList.remove('dragover');
+    const m = e.dataTransfer.getData('text/plain');
+    if (m) addCondition(m + ' > 0');
+  });
+}
+
+// ── 编排器 ────────────────────────────────────────────────────────
+function currentRule() {
+  const rule = rules.find(r => r.id === selectedId);
+  if (!rule) return null;
+  const conds = [...$('condList').querySelectorAll('.builder-row')].map(row =>
+    `${row.dataset.metric} ${row.dataset.op} ${row.dataset.threshold}${row.dataset.unit}`);
+  return {
+    ...rule,
+    name: $('ruleName').value.trim() || rule.name,
+    priority: $('rulePriority').value,
+    conditions: conds,
+    action: $('ruleAction').value.trim() || rule.action
+  };
+}
+
+function loadIntoBuilder(id) {
+  const rule = rules.find(r => r.id === id);
+  if (!rule) return;
+  selectedId = id;
+  $('ruleName').value = rule.name;
+  $('rulePriority').value = rule.priority || 'medium';
+  $('ruleAction').value = rule.action || '';
+  renderConditions(rule.conditions);
+  renderRuleList();
+  revalidate();
+}
+
+function renderConditions(conds) {
+  const el = $('condList');
+  el.innerHTML = '';
+  conds.forEach((c, i) => el.appendChild(buildCondRow(i, c)));
+  refreshDragOrder();
+}
+
+function buildCondRow(idx, cond) {
+  const p = parseCondition(cond);
+  const row = document.createElement('div');
+  row.className = 'builder-row';
+  row.draggable = true;
+  row.dataset.idx = idx;
+  row.dataset.metric = p?.metric || cond;
+  row.dataset.op = p?.op || '>';
+  row.dataset.threshold = p?.threshold ?? '0';
+  row.dataset.unit = p?.unit || '';
+  row.innerHTML = `
+    <span class="grip">⠿</span>
+    <input type="text" value="${esc(p?.metric || cond)}" data-f="metric" placeholder="metric">
+    <select data-f="op">${OPS.map(o => `<option ${o === row.dataset.op ? 'selected' : ''}>${o}</option>`).join('')}</select>
+    <div style="display:flex; align-items:center; gap:4px;">
+      <input type="text" style="min-width:0;" value="${row.dataset.threshold}" data-f="threshold" placeholder="0">
+      <span style="color:var(--result-label); font-size:.8rem;">${row.dataset.unit || ''}</span>
+    </div>
+    <button class="btn btn-sm btn-danger" data-remove="1">✕</button>`;
+  row.addEventListener('input', e => {
+    const f = e.target.dataset.f;
+    if (!f) return;
+    row.dataset[f] = e.target.value.trim();
+    revalidate();
+  });
+  row.querySelector('[data-remove]').addEventListener('click', () => {
+    row.remove();
+    reindex();
+    revalidate();
+  });
+  return row;
+}
+
+function addCondition(raw) {
+  const el = $('condList');
+  el.appendChild(buildCondRow(el.children.length, raw));
+  reindex();
+  revalidate();
+}
+
+function reindex() {
+  [...$('condList').children].forEach((row, i) => row.dataset.idx = i);
+}
+
+function refreshDragOrder() {
+  const rows = [...$('condList').children];
+  rows.forEach(row => {
+    row.addEventListener('dragstart', () => { draggedCond = row; row.classList.add('dragging'); });
+    row.addEventListener('dragend', () => { row.classList.remove('dragging'); draggedCond = null; });
+    row.addEventListener('dragover', e => {
+      e.preventDefault();
+      const rect = row.getBoundingClientRect();
+      row.classList.toggle('dragover-top', e.clientY < rect.top + rect.height / 2);
+      row.classList.toggle('dragover-bottom', e.clientY >= rect.top + rect.height / 2);
+    });
+    row.addEventListener('dragleave', () => row.classList.remove('dragover-top', 'dragover-bottom'));
+    row.addEventListener('drop', e => {
+      e.preventDefault();
+      row.classList.remove('dragover-top', 'dragover-bottom');
+      if (!draggedCond || draggedCond === row) return;
+      const el = $('condList');
+      const before = row.compareDocumentPosition(draggedCond) & Node.DOCUMENT_POSITION_PRECEDING;
+      if (before) el.insertBefore(row, draggedCond); else el.insertBefore(draggedCond, row);
+      reindex();
+      revalidate();
+    });
+  });
+}
+
+// ── 实时验证 ──────────────────────────────────────────────────────
+let revalidateTimer = null;
+function revalidate() {
+  clearTimeout(revalidateTimer);
+  revalidateTimer = setTimeout(() => {
+    const rule = currentRule();
+    if (!rule) return;
+    const enc = encodeRule(rule);
+    $('vBin').textContent = `${enc.bin} · ${enc.name}`;
+    $('vName').textContent = enc.name;
+    $('vMeta').textContent = `${enc.pinyin} · ${enc.english} · ${enc.category}`;
+    $('vIndex').textContent = `索引 ${enc.index} | 权重 ${enc.weight.toFixed(2)} | 规则签名哈希 ${enc.hash}`;
+    $('vTags').innerHTML = enc.tags.map(t => `<span class="tag-chip">${esc(t)}</span>`).join('');
+    $('vSig').textContent = enc.signature;
+    renderSvgHex(enc.bin);
+    renderBars(enc.yaoWeights);
+    renderCode();
+    $('exportJson').value = currentRuleJSON();
+    renderRuleList();
+    status(`实时验证: ${rule.name} → ${enc.bin} ${enc.name}`);
+  }, 120);
+}
+
+function renderSvgHex(bin) {
+  const svg = $('svgHex');
+  svg.innerHTML = '';
+  const bits = bin.split('').map(Number);
+  bits.forEach((b, i) => {
+    const y = 18 + i * 24;
+    if (b) {
+      const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      line.setAttribute('x1', '12'); line.setAttribute('x2', '88'); line.setAttribute('y1', y); line.setAttribute('y2', y);
+      line.setAttribute('stroke', '#4a6cf7'); line.setAttribute('stroke-width', '6'); line.setAttribute('stroke-linecap', 'round');
+      svg.appendChild(line);
+    } else {
+      const half = 38;
+      [[12, 12 + half], [62, 62 + half]].forEach(([x1, x2]) => {
+        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        line.setAttribute('x1', x1); line.setAttribute('x2', x2); line.setAttribute('y1', y); line.setAttribute('y2', y);
+        line.setAttribute('stroke', '#4a6cf7'); line.setAttribute('stroke-width', '6'); line.setAttribute('stroke-linecap', 'round');
+        svg.appendChild(line);
+      });
+    }
+    const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    label.setAttribute('x', '98'); label.setAttribute('y', y + 4);
+    label.setAttribute('font-size', '10'); label.setAttribute('fill', '#888');
+    label.textContent = yaoLabels[i];
+    svg.appendChild(label);
+  });
+}
+
+function renderBars(weights) {
+  const el = $('vBars');
+  el.innerHTML = '';
+  const vec = weights || [0, 0, 0, 0, 0, 0];
+  const max = Math.max(...vec, 0.0001);
+  vec.forEach((w, i) => {
+    const bar = document.createElement('div');
+    bar.className = 'vec-bar';
+    bar.style.height = Math.max((w / max) * 100, 4) + '%';
+    bar.innerHTML = `<div class="vv">${w.toFixed(2)}</div><div class="vl">爻${i + 1}</div>`;
+    el.appendChild(bar);
+  });
+}
+
+// ── 测试 ──────────────────────────────────────────────────────────
+function runTest() {
+  const values = parseTestInput($('testInput').value);
+  const results = matchRules(rules, values);
+  const el = $('testResults');
+  el.innerHTML = '';
+  const metricCount = Object.keys(values).length;
+  if (metricCount === 0) {
+    el.innerHTML = `<div class="drop-hint">请输入测试指标，如 <code>cpu_usage=92 mem_usage=80</code></div>`;
+    status('测试: 缺少指标');
+    return;
+  }
+  const matched = results.filter(r => r.matched);
+  results.forEach(r => {
+    const row = document.createElement('div');
+    row.className = 'match-row' + (r.matched ? ' matched' : '');
+    row.innerHTML = `
+      <div class="match-status ${r.matched ? 'pass' : 'fail'}">${r.matched ? '✓' : '✗'}</div>
+      <div style="flex:1; min-width:0;">
+        <div style="font-weight:600; color:var(--result-value);">${esc(r.rule.name)}
+          <span style="color:var(--result-label); font-size:.8rem; font-weight:400;"> (${r.passed}/${r.total})</span>
+        </div>
+        <div class="hex-meta" style="margin-top:2px;"><span class="rule-badge">${esc(r.hexagram.bin)}</span> ${esc(r.hexagram.name)} · ${esc(r.rule.priority)}</div>
+        <div class="cond-chips">
+          ${r.results.map(c => `<span class="cond-chip ${c.passed ? 'ok' : 'no'}">${esc(c.condition)} → ${c.passed ? '满足' : '不满足'}</span>`).join('')}
+        </div>
+      </div>`;
+    el.appendChild(row);
+  });
+  status(`测试: 解析 ${metricCount} 个指标，命中 ${matched.length}/${rules.length} 条规则`);
+}
+
+// ── 导出 ──────────────────────────────────────────────────────────
+function currentRuleJSON() {
+  const rule = currentRule();
+  const cleaned = { id: rule.id, name: rule.name, conditions: rule.conditions, action: rule.action, priority: rule.priority };
+  return JSON.stringify(cleaned, null, 2);
+}
+
+function renderCode() {
+  const rule = currentRule();
+  if (!rule) return;
+  const { compiled } = compileRule(rule);
+  $('codeOut').textContent = compiled[codeLang] || '';
+}
+
+function download(filename, content) {
+  const blob = new Blob([content], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+// ── 增删规则 ──────────────────────────────────────────────────────
+function addRule() {
+  const id = `R${String(rules.length + 1).padStart(3, '0')}`;
+  const rule = { id, name: '新规则', conditions: ['cpu_usage > 80%'], action: '', priority: 'medium' };
+  rules.push(rule);
+  selectedId = id;
+  loadIntoBuilder(id);
+  status(`已新建 ${id}`);
+}
+
+function deleteRule(id) {
+  rules = rules.filter(r => r.id !== id);
+  if (selectedId === id) selectedId = rules[0]?.id || null;
+  if (selectedId) loadIntoBuilder(selectedId);
+  else { $('ruleList').innerHTML = ''; $('condList').innerHTML = ''; }
+  status(`已删除 ${id}`);
+}
+
+// ── 工具 ──────────────────────────────────────────────────────────
+function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+
+(function initDarkMode() {
+  const saved = localStorage.getItem('hex64-theme');
+  if (saved) document.documentElement.dataset.theme = saved;
+  const btn = document.createElement('button');
+  btn.className = 'btn btn-secondary btn-sm';
+  btn.textContent = document.documentElement.dataset.theme === 'dark' ? '☀ 亮色' : '🌙 暗色';
+  btn.style.cssText = 'position:fixed; top:14px; right:14px; z-index:10;';
+  btn.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem('hex64-theme', next);
+    btn.textContent = next === 'dark' ? '☀ 亮色' : '🌙 暗色';
+  });
+  document.body.appendChild(btn);
+})();
+
+// ── 事件绑定 ──────────────────────────────────────────────────────
+$('addRuleBtn').addEventListener('click', addRule);
+$('reloadBtn').addEventListener('click', loadConfig);
+$('addCondBtn').addEventListener('click', () => addCondition('cpu_usage > 80%'));
+$('runTestBtn').addEventListener('click', runTest);
+$('ruleName').addEventListener('input', revalidate);
+$('rulePriority').addEventListener('change', revalidate);
+$('ruleAction').addEventListener('input', revalidate);
+$('copyRuleBtn').addEventListener('click', () => {
+  navigator.clipboard?.writeText(currentRuleJSON());
+  status('当前规则 JSON 已复制');
+});
+$('downloadRuleBtn').addEventListener('click', () => {
+  const rule = currentRule();
+  download(`${rule.id}.rule.json`, currentRuleJSON());
+  status('当前规则已下载');
+});
+$('downloadAllBtn').addEventListener('click', () => {
+  download('rule_config.json', JSON.stringify(buildRuleConfig(rules.map(r => ({
+    id: r.id, name: r.name, conditions: r.conditions, action: r.action, priority: r.priority
+  })), { description: config.description, version: config.version, note: config.note }), null, 2));
+  status('rules.json 已下载');
+});
+$('codeTabs').addEventListener('click', e => {
+  const btn = e.target.closest('.tab-btn');
+  if (!btn) return;
+  [...$('codeTabs').children].forEach(b => b.classList.toggle('active', b === btn));
+  codeLang = btn.dataset.lang;
+  renderCode();
+});
+$('testInput').addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') runTest(); });
+
+loadConfig();
+</script>
+</body>
+</html>

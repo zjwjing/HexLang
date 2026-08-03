@@ -277,6 +277,29 @@ curl 'http://localhost:3456/api/semantic/lookup?input=CPU%20overload%2095%25'
 
 ---
 
+## Rule Studio Alpha（规则编排器）
+
+拖拽式规则编排 + 实时卦象编码验证的可视化工作台，由 `src/rule_config.json` 驱动，规则引擎与 Node 侧完全同构（`src/rule-engine.js`）。
+
+```bash
+python -m http.server 8080   # 打开 http://localhost:8080/src/rule-studio.html
+```
+
+| 功能 | 说明 |
+|------|------|
+| 规则列表 | 载入 `rule_config.json` 全部规则，每条实时显示卦象编码与优先级徽标 |
+| 指标拖拽面板 | 8 个运维指标 chips 拖入编排器自动生成条件行 |
+| 条件编排 | 条件行拖拽排序 / 增删，AND 语义，metric/op/threshold/unit 分段编辑 |
+| 实时验证 | 输入即更新六爻 SVG、爻权重柱状图、标签 chips、规则签名哈希（与 core.js 完全一致） |
+| 规则测试 | `metric=value` 空格分隔，执行 `matchRules` 渲染命中/未命中与逐条件结果 |
+| 导出 | 当前规则/全部规则 → rule_config.json 格式；JS/PY/RS/GO 四语言模板生成 |
+
+**确定性编码**：`encodeRule(rule)` 对规则签名（`name|conditions&..|action`）做 djb2 hash % 64，与 `Hex64Engine.lookup(签名)` 结果完全一致——同一规则在任何语言/端侧都编码为同一卦象，用于规则溯源与可视化。
+
+**浏览器安全**：`rule-engine.js` 仅依赖 `database.js` + `compiler.js`，无 Node 内置模块，Node 测试与浏览器直接复用同一实现（含 `src/rule-engine.test.js` 的跨模块确定性校验）。
+
+---
+
 ## CI/CD 流水线
 
 主流水线基于 **cnb.cool 云原生构建**（`.cnb.yml`），GitHub Actions（`.github/workflows/ci.yml`）作为镜像仓库的等价 CI。
@@ -579,7 +602,7 @@ Hex64 的设计并非孤立创新，而是延续了前现代离散数学的探�
 - **v1.2** ✅ HexLang 基础编译器 · CLI 工具完善 · 八经卦 ASCII 艺术
 - **v1.3** ✅ Python SDK · Qwen3-8B 集成 · HTTP API 服务
 - **v1.4** ✅ 核心闭环落地（2026.7-9）：QLoRA 训练 → feedback 闭环 → 合规防护 → 110720 条训练数据 → 文档体系（Qwen3-8B 10000 steps，loss=0.045，acc=98.65%）
-- **v1.5** ✅ CI/CD 门禁（.cnb.yml + GitHub Actions）· 性能回归护栏 · Electron 打包骨架（dist:*）· 语义缓存 API（/api/semantic/*）
+- **v1.5** ✅ CI/CD 门禁（.cnb.yml + GitHub Actions）· 性能回归护栏 · Electron 打包骨架（dist:*）· 语义缓存 API（/api/semantic/*）· Rule Studio Alpha（规则编排器）· 审计 11/11
 - **v1.5** 📋 生态工具铺量（2026.10-2027.3）：VSCode 插件 → Rule Studio Alpha → 语义缓存 API → 企业版仪表盘
 - **v2.0** 📋 商业化 + 长期壁垒（2027.4-12）：企业版 License → Adapter 商店 → 商标注册 → 学术白皮书
 

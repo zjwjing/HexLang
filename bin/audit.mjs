@@ -149,6 +149,45 @@ const semHit = await semCache.lookupFingerprint(semFp);
 console.log('  语义写入/查询: ' + (semHit.hit ? 'OK' : 'FAIL'));
 console.log('  指纹格式 (bin|weights): ' + (semFp === '010001|0.2,0.4,0.1,0.1,0.2,0.3' ? 'OK' : 'FAIL'));
 
+console.log('\n=== 审计 11: Rule Engine 确定性 + Studio 集成 ===');
+import { ruleSignature, encodeRule, parseCondition, evaluateRule, matchRules, compileRule, parseTestInput, normalizeRules, buildRuleConfig } from '../src/rule-engine.js';
+const rcFile = ROOT + '/src/rule_config.json';
+const rc = existsSync(rcFile) ? JSON.parse(readFileSync(rcFile, 'utf-8')) : null;
+const studioSrc = readFileSync(ROOT + '/src/rule-studio.html', 'utf-8');
+const reSrc = readFileSync(ROOT + '/src/rule-engine.js', 'utf-8');
+const coreSrc = readFileSync(ROOT + '/src/core.js', 'utf-8');
+const djb2InCore = coreSrc.match(/djb2|hashCode|charCodeAt\(i\)\s*\*?\s*31|>>> 0/g)?.length > 0;
+console.log('  rule_config.json 存在且可解析: ' + (rc ? 'YES' : 'NO'));
+const parsedConds = rc ? rc.rules.every(r => r.conditions.every(c => parseCondition(c))) : false;
+console.log('  rule_config.json 全部条件可解析: ' + (parsedConds ? 'YES' : 'NO'));
+const normCount = rc ? normalizeRules(rc).rules.length : 0;
+console.log('  normalizeRules 补齐 id/priority: ' + (normCount === rc?.rules.length ? 'OK' : 'FAIL'));
+const sample = rc ? rc.rules[0] : null;
+let detOk = false, crossOk = false;
+if (sample) {
+  const enc = encodeRule(sample);
+  const cross = new Hex64Engine().lookup(ruleSignature(sample));
+  detOk = !!enc && typeof enc.bin === 'string' && enc.bin.length === 6 && Array.isArray(enc.yaoWeights) && enc.yaoWeights.length === 6;
+  crossOk = cross && cross.bin === enc.bin;
+}
+console.log('  encodeRule 输出结构完整 (bin/yaoWeights): ' + (detOk ? 'OK' : 'FAIL'));
+console.log('  跨模块确定性 (encodeRule === Hex64Engine.lookup): ' + (crossOk ? 'OK' : 'FAIL'));
+const comp = sample ? compileRule(sample) : { compiled: {} };
+const langsOk = ['js', 'py', 'rs', 'go'].every(l => typeof comp.compiled?.[l] === 'string' && comp.compiled[l].length > 0);
+console.log('  compileRule 输出 JS/PY/RS/GO: ' + (langsOk ? 'OK' : 'FAIL'));
+const valuesOk = parseTestInput('cpu_usage=92 mem_usage=80')['cpu_usage'] === 92;
+console.log('  parseTestInput 解析数值: ' + (valuesOk ? 'OK' : 'FAIL'));
+const matchOk = rc ? matchRules(rc.rules, { cpu_usage: 92, mem_usage: 80 }).filter(r => r.matched).length >= 1 : false;
+console.log('  matchRules 命中 cpu_usage=92: ' + (matchOk ? 'OK' : 'FAIL'));
+console.log('  studio 导入 rule-engine: ' + (studioSrc.includes("from './rule-engine.js'") ? 'YES' : 'NO'));
+console.log('  studio 导入 compiler: ' + (studioSrc.includes("from './compiler.js'") ? 'YES' : 'NO'));
+console.log('  studio fetch rule_config.json: ' + (studioSrc.includes("./rule_config.json") ? 'YES' : 'NO'));
+console.log('  studio 拖拽排序: ' + (studioSrc.includes('draggable') ? 'YES' : 'NO'));
+console.log('  studio 暗色模式: ' + (studioSrc.includes('hex64-theme') ? 'YES' : 'NO'));
+console.log('  studio 六爻 SVG 渲染: ' + (studioSrc.includes('svgHex') ? 'YES' : 'NO'));
+console.log('  rule-engine 无 core.js 依赖 (浏览器安全): ' + (!reSrc.includes("from './core.js'") && !reSrc.includes('from "./core.js"') ? 'YES' : 'NO'));
+console.log('  rule-engine 导出: ' + ['ruleSignature','encodeRule','parseCondition','evaluateRule','matchRules','compileRule','parseTestInput','normalizeRules','buildRuleConfig'].filter(k => reSrc.includes(k)).length + '/9');
+
 // Summary
 console.log('\n========================================');
 console.log('  审计摘要');
@@ -163,6 +202,14 @@ if (!hasShareUrl) issues.push('缺少分享URL');
 if (!hasSecurityImport) issues.push('api-server 未集成安全中间件');
 if (!hasCacheImport) issues.push('api-server 未集成缓存层');
 if (!hasSemanticImport) issues.push('api-server 未集成语义缓存模块');
+if (!rc) issues.push('rule_config.json 缺失');
+else {
+  if (!parsedConds) issues.push('rule_config.json 存在无法解析的条件');
+  if (!detOk) issues.push('encodeRule 输出结构不完整');
+  if (!crossOk) issues.push('rule-engine 与 core.js 卦象编码不一致');
+  if (!langsOk) issues.push('compileRule 缺少语言模板');
+  if (!studioSrc.includes("from './rule-engine.js'")) issues.push('rule-studio 未导入 rule-engine');
+}
 if (issues.length === 0) {
   console.log('  无问题 - 所有检查通过 [OK]');
 } else {

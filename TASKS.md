@@ -51,6 +51,7 @@
 | 057 | API 安全中间件集成 + Redis 缓存 | ✅ **完成** | P1 | 朵朵 | 功能扩展 | security.js 接入 api-server（限流/密钥/验证）+ examples/cache.js（Redis→内存降级）+ docker-compose REDIS_URL |
 | 058 | CI/CD 流水线（cnb.cool + GitHub Actions）| ✅ **完成** | P1 | 朵朵 | 工程基建 | .cnb.yml（PR/push/tag 三段流水线）+ .github/workflows/ci.yml 重写 + perf-regression CI 自适应 + package-lock 入库 + electron-builder 打包骨架 |
 | 059 | 语义缓存 API | ✅ **完成** | P1 | 朵朵 | 功能扩展 | examples/semantic-cache.js（SemanticCache + 指纹 bin\|weights）+ /api/semantic/{lookup,store,entries,stats} + DELETE + 审计 10 + 27 测试 |
+| 060 | Rule Studio Alpha（规则编排器）| ✅ **完成** | P1 | 朵朵 | 功能扩展 | src/rule-engine.js（浏览器安全，与 core.js djb2 一致）+ rule-studio.html（拖拽/实时验证/测试/导出 4 语言）+ rule_config.json 驱动 + 审计 11 + 21 测试 + Electron 浏览器验证 |
 ## 5090 部署路径（2026.7 新增）
 
 ```bash
