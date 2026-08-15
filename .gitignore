@@ -24,6 +24,10 @@ Thumbs.db
 claude-code-haha/
 claude-code-data/
 
+# tool metadata
+.arts/
+.codegraph/
+
 # build
 dist/
 *.tsbuildinfo
