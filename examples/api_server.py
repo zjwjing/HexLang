@@ -31,6 +31,16 @@ from src.core.encoder import Hex64Encoder
 # 全局编码器实例
 encoder = Hex64Encoder()
 
+# 语义缓存 (fingerprint → {input, interpretation, ts})
+_semantic_cache = {}
+
+def semantic_fingerprint(input_str):
+    """计算语义指纹: bin|yaoWeights"""
+    result = encoder.encode(input_str)
+    idx = result['index']
+    yao = HEXAGRAMS[idx].get('yao_weights', [])
+    return f"{result['binary']}|{yao}"
+
 # 加载64卦数据
 import json as json_module
 data_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data', 'hex64_full.json')
@@ -52,7 +62,7 @@ class Hex64APIHandler(BaseHTTPRequestHandler):
         self.send_response(status_code)
         self.send_header('Content-Type', 'application/json; charset=utf-8')
         self.send_header('Access-Control-Allow-Origin', '*')
-        self.send_header('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
+        self.send_header('Access-Control-Allow-Methods', 'GET, POST, DELETE, OPTIONS')
         self.send_header('Access-Control-Allow-Headers', 'Content-Type')
         self.end_headers()
         self.wfile.write(json.dumps(data, ensure_ascii=False, indent=2).encode('utf-8'))
@@ -71,7 +81,7 @@ class Hex64APIHandler(BaseHTTPRequestHandler):
         """处理 CORS 预检请求"""
         self.send_response(204)
         self.send_header('Access-Control-Allow-Origin', '*')
-        self.send_header('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
+        self.send_header('Access-Control-Allow-Methods', 'GET, POST, DELETE, OPTIONS')
         self.send_header('Access-Control-Allow-Headers', 'Content-Type')
         self.end_headers()
     
@@ -79,6 +89,7 @@ class Hex64APIHandler(BaseHTTPRequestHandler):
         """处理 GET 请求"""
         parsed = urlparse(self.path)
         path = parsed.path
+        query = parse_qs(parsed.query)
         
         if path == '/health':
             self.handle_health()
@@ -89,6 +100,12 @@ class Hex64APIHandler(BaseHTTPRequestHandler):
             self.handle_get_hexagram(index)
         elif path == '/api/hex64/schema':
             self.handle_schema()
+        elif path == '/api/semantic/lookup':
+            self.handle_semantic_lookup(query)
+        elif path == '/api/semantic/entries':
+            self.handle_semantic_entries()
+        elif path == '/api/semantic/stats':
+            self.handle_semantic_stats()
         else:
             self.send_json(404, {'success': False, 'error': '接口不存在'})
     
@@ -105,6 +122,21 @@ class Hex64APIHandler(BaseHTTPRequestHandler):
             self.handle_operate()
         elif path == '/api/hex64/compile':
             self.handle_compile()
+        elif path == '/api/semantic/store':
+            self.handle_semantic_store()
+        elif path == '/api/semantic/lookup':
+            self.handle_semantic_lookup({})
+        else:
+            self.send_json(404, {'success': False, 'error': '接口不存在'})
+    
+    def do_DELETE(self):
+        """处理 DELETE 请求"""
+        parsed = urlparse(self.path)
+        path = parsed.path
+        
+        if path.startswith('/api/semantic/entries/'):
+            fp = path.split('/')[-1]
+            self.handle_semantic_delete(fp)
         else:
             self.send_json(404, {'success': False, 'error': '接口不存在'})
     
@@ -396,6 +428,60 @@ class Hex64APIHandler(BaseHTTPRequestHandler):
             }
         }
         self.send_json(200, {'success': True, 'tool': schema})
+    
+    def handle_semantic_lookup(self, query):
+        """语义缓存查询"""
+        try:
+            if query and 'input' in query:
+                input_str = query['input'][0]
+            else:
+                data = self.parse_body()
+                input_str = data.get('input', '')
+            if not input_str:
+                return self.send_json(400, {'success': False, 'error': 'input 必填'})
+            fp = semantic_fingerprint(input_str)
+            entry = _semantic_cache.get(fp)
+            if entry:
+                self.send_json(200, {'success': True, 'hit': True, 'fingerprint': fp, 'interpretation': entry['interpretation']})
+            else:
+                self.send_json(200, {'success': True, 'hit': False, 'fingerprint': fp})
+        except Exception as e:
+            self.send_json(500, {'success': False, 'error': str(e)})
+    
+    def handle_semantic_store(self):
+        """语义缓存写入"""
+        try:
+            data = self.parse_body()
+            input_str = data.get('input', '')
+            interpretation = data.get('interpretation', '')
+            fp = data.get('fingerprint')
+            if not interpretation:
+                return self.send_json(400, {'success': False, 'error': 'interpretation 必填'})
+            if not fp and input_str:
+                fp = semantic_fingerprint(input_str)
+            if not fp:
+                return self.send_json(400, {'success': False, 'error': '需要 input 或 fingerprint'})
+            _semantic_cache[fp] = {'input': input_str, 'interpretation': interpretation, 'ts': __import__('time').time()}
+            self.send_json(200, {'success': True, 'fingerprint': fp})
+        except Exception as e:
+            self.send_json(500, {'success': False, 'error': str(e)})
+    
+    def handle_semantic_entries(self):
+        """语义缓存条目列表"""
+        entries = [{'fingerprint': fp, 'input': e['input'], 'interpretation': e['interpretation']} for fp, e in _semantic_cache.items()]
+        self.send_json(200, {'success': True, 'count': len(entries), 'entries': entries})
+    
+    def handle_semantic_delete(self, fp):
+        """删除语义缓存条目"""
+        if fp in _semantic_cache:
+            del _semantic_cache[fp]
+            self.send_json(200, {'success': True})
+        else:
+            self.send_json(404, {'success': False, 'error': '条目不存在'})
+    
+    def handle_semantic_stats(self):
+        """语义缓存统计"""
+        self.send_json(200, {'success': True, 'total': len(_semantic_cache)})
 
 
 def run_server(port=3456):
@@ -411,6 +497,11 @@ def run_server(port=3456):
     print(f'  GET  /api/hex64/hexagram/:id - 查询指定卦象')
     print(f'  GET  /api/hex64/hexagrams    - 获取所有64卦')
     print(f'  GET  /api/hex64/schema       - 获取工具 Schema')
+    print(f'  GET  /api/semantic/lookup    - 语义缓存查询 (?input=)')
+    print(f'  POST /api/semantic/store     - 语义缓存写入')
+    print(f'  GET  /api/semantic/entries   - 语义缓存条目')
+    print(f'  DELETE /api/semantic/entries/:fp - 删除条目')
+    print(f'  GET  /api/semantic/stats     - 语义缓存统计')
     print(f'  GET  /health                 - 健康检查')
     print(f'\n按 Ctrl+C 停止服务器')
     

@@ -186,7 +186,7 @@ function handleMessage(ws, message) {
  * @param {number} port - 端口号
  * @returns {Promise<import('http').Server>}
  */
-export async function startWebSocketServer(port = 3457) {
+export async function startWebSocketServer(port = 3458) {
   const http = await import('node:http');
   
   const server = http.createServer((req, res) => {

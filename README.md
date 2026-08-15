@@ -35,57 +35,60 @@ HexLang/
 ├── README.md               # 本文件
 ├── CONTRIBUTING.md         # 协作规范
 ├── CODEOWNERS              # 模块负责人
-├── TASKS.md                # 任务看板
 ├── LICENSE                 # MIT 开源协议
 ├── package.json            # Node.js 包定义
 ├── requirements.txt        # Python 依赖
-├── models/                 # AI 模型目录
-│   └── README.md           # 模型版本说明
+├── requirements-5090.txt   # RTX 5090 专用依赖
+├── .env.example            # 环境变量模板
+├── .gitattributes          # Git LFS 配置
 ├── data/
 │   ├── hex64_full.json     # 全量64卦结构化数据
 │   ├── hexagrams.json      # 备用数据（已同步）
 │   ├── feedback.json       # 用户反馈记录
 │   ├── rules.json          # 归纳规则
-│   └── train_hex64.json    # 训练数据
+│   └── train_hex64.jsonl   # 训练数据 (JSONL)
 ├── src/
-│   ├── core.js             # Node.js 核心引擎
+│   ├── core.js             # Node.js 核心引擎 (Hex64Engine)
+│   ├── core.test.js        # 核心引擎测试
 │   ├── database.js         # 64卦数据库加载器
-│   ├── engine.html         # 浏览器演示 + HexLang编译器
+│   ├── compiler.js         # 多语言编译器 (JS/PY/RS/GO)
+│   ├── templates.js        # 卦象运算模板
+│   ├── rule-engine.js      # 规则引擎（确定性卦象编码）
+│   ├── rule-studio.html    # 规则工作室 (拖拽式可视化)
+│   ├── taixuan.js          # 太玄编码器 (3^4=81首)
+│   ├── yuanhui.js          # 元会运世编码器
 │   ├── ai-integration.js   # AI 集成模块（JS）
-│   ├── ai-integration.test.js # AI 集成测试
+│   ├── engine.html         # 浏览器演示 + HexLang编译器
 │   ├── cli.py              # Python CLI 入口
 │   ├── core/               # Python 核心模块
-│   │   ├── __init__.py
-│   │   ├── encoder.py      # Hex64 编码器（爻权重 + 互卦 + 方图/爻辰/禹步）
+│   │   ├── encoder.py      # Hex64 编码器
 │   │   ├── feedback.py     # 反馈管理
 │   │   └── calibrate.py    # 校准脚本
-│   └── models/             # AI 模型模块
-│       ├── __init__.py
-│       └── qwen_loader.py  # Qwen3-8B 模型加载器
-├── src/training/           # 🆕 LoRA 训练模块
-│   ├── train_lora.py       # 原生 PEFT 微调（RTX 5060 Ti 16GB 优化）
-│   ├── prepare_data.py     # 训练数据准备
-│   ├── feedback_manager.py # 反馈闭环管理
-│   └── train_lora_5090_fp8.py # RTX 5090 FP8 训练脚本
-├── adapters/               # 🆕 LoRA 适配器
-│   └── hex64-qwen3-8b-final/
-│       └── checkpoint-10000/ # v1 训练完成：loss=0.045, acc=98.65%
-├── scripts/                # 🆕 工具脚本
-│   ├── verify_env.py       # 环境校验
-│   ├── post_process_adapter.py # Adapter 后处理
-│   └── monitor_training.py # 训练监控
-├── rules/                  # 规则归纳模块
-│   ├── __init__.py
-│   └── induce_rules.py     # 规则归纳引擎
-├── examples/               # 使用示例
-│   ├── basic-usage.js      # JS 基础用法
-│   ├── engine-api.js       # JS 高级 API
-│   ├── logo-demo.js        # ASCII 艺术展示
-│   ├── api-server.js       # HTTP API 服务
-│   ├── api-client-demo.js  # API 客户端示例
+│   ├── models/
+│   │   └── qwen_loader.py  # Qwen3 模型加载器 + 语义缓存
+│   └── training/           # LoRA 训练模块
+│       ├── train_lora.py   # 原生 PEFT 微调
+│       └── prepare_data.py # 训练数据准备
+├── bin/                    # 可执行入口
+│   ├── hex64.js            # CLI + REPL 入口
+│   ├── chat-server.mjs     # AI 对话服务器 (端口 3457)
+│   ├── chat-page.html      # 对话服务器前端页面
+│   ├── mcp-server.mjs      # MCP 工具服务器
+│   ├── audit.mjs           # 项目审计脚本
+│   └── normalize.mjs       # 数据规范化脚本
+├── examples/               # 使用示例 + API 服务
+│   ├── api-server.js       # Node.js HTTP API (端口 3456)
+│   ├── api_server.py       # Python HTTP API (端口 3456)
+│   ├── ws-server.js        # WebSocket 服务器 (端口 3458)
+│   ├── security.js         # 安全中间件 (限流/密钥/验证)
+│   ├── cache.js            # 缓存层 (Memory + Redis)
+│   ├── semantic-cache.js   # 语义缓存 (指纹 + 命中)
 │   ├── openai-hex64-client.js # OpenAI 兼容客户端
 │   └── qwen-hex64-integration.py # Qwen 集成示例
-└── train_lora.py           # LoRA 微调脚本
+├── vscode-ext/             # VSCode 扩展
+├── docs/                   # 设计文档
+└── adapters/               # LoRA 适配器
+    └── hex64-qwen3-8b-final/
 ```
 
 ## 核心架构
