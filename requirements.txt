@@ -15,10 +15,7 @@ datasets>=2.14.0    # HuggingFace Datasets
 bitsandbytes>=0.43.0 # INT4 量化
 
 ## RTX 5090 FP8 专用（Blackwell 架构）
-# 需要 CUDA 12.8 + triton 3.2+ + Unsloth >=0.22
-unsloth>=0.22       # Blackwell + Qwen3.5 优化
-transformer-engine[pytorch]  # FP8 Tensor Core
-triton>=3.2.0       # Blackwell 必须（别用 2.x）
+# 见 requirements-5090.txt
 
 ## 规则归纳（可选）
 pandas>=1.5.0

@@ -173,7 +173,11 @@ function json(res, code, data) {
 }
 
 function html(res, code, content) {
-  res.writeHead(code, { 'Content-Type': 'text/html; charset=utf-8' });
+  res.writeHead(code, {
+    'Content-Type': 'text/html; charset=utf-8',
+    'X-Content-Type-Options': 'nosniff',
+    'X-Frame-Options': 'DENY',
+  });
   res.end(content);
 }
 
@@ -316,7 +320,7 @@ const statBadge = document.getElementById('statBadge');
 const topicTitle = document.getElementById('topicTitle');
 
 function lsGet(k, def) { try { return JSON.parse(localStorage.getItem(k)) || def; } catch { return def; } }
-function lsSet(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
+function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) { if (e.name === 'QuotaExceededError') console.warn('localStorage 已满，跳过写入:', k); else throw e; } }
 
 let topics = lsGet(TOPICS_KEY, []);
 let activeId = lsGet(ACTIVE_KEY, null);
@@ -345,6 +349,7 @@ function mdToHtml(s) {
 }
 
 let streamId = null; // id of the streaming assistant msg
+let currentAbort = null; // AbortController for in-flight chat request
 
 function addStreamStart() {
   const id = 'msg-'+genId(); streamId = id;
@@ -354,7 +359,18 @@ function addStreamStart() {
 
 function updateStreamText(text) {
   const m = msgs.find(m => m._id === streamId);
-  if (m) { m.text = text; renderChat(); }
+  if (m) {
+    m.text = text;
+    const lastMsg = chat.lastElementChild;
+    if (lastMsg && lastMsg.classList.contains('assistant')) {
+      const body = lastMsg.querySelector('.body');
+      if (body) {
+        body.innerHTML = mdToHtml(text) + '<span class="stream-dot" style="display:inline-block;width:6px;height:14px;background:var(--accent);margin-left:2px;animation:blink 0.8s infinite"></span>';
+        return;
+      }
+    }
+    renderChat();
+  }
 }
 
 function finalizeStream(replyHex, ragCount) {
@@ -369,7 +385,9 @@ function hexCard(h) {
 
 function saveTopics() { lsSet(TOPICS_KEY, topics); }
 
-function saveMsgs() { if (activeId) lsSet('hex64_topic_'+activeId, msgs); }
+let _saveMsgsTimer;
+function saveMsgs() { if (activeId) { clearTimeout(_saveMsgsTimer); _saveMsgsTimer = setTimeout(() => lsSet('hex64_topic_'+activeId, msgs), 300); } }
+function flushMsgs() { if (_saveMsgsTimer) { clearTimeout(_saveMsgsTimer); _saveMsgsTimer = null; } if (activeId) lsSet('hex64_topic_'+activeId, msgs); }
 
 function loadMsgs(id) {
   msgs = id ? lsGet('hex64_topic_'+id, []) : [];
@@ -493,10 +511,12 @@ async function send() {
     const userMsg = addMsg('user', text, null);
     sending = true;
 
+    currentAbort = new AbortController();
     const resp = await fetch('/api/chat', {
       method: 'POST',
       headers: {'Content-Type':'application/json'},
       body: JSON.stringify({ message: text, history, stream: true, rag: ragEnabled }),
+      signal: currentAbort.signal,
     });
     if (!resp.ok) {
       const err = await resp.json().catch(()=>({error:resp.statusText}));
@@ -531,6 +551,7 @@ async function send() {
       }
     }
   } catch (e) {
+    if (e.name === 'AbortError') return;
     if (streamId) {
       const idx = msgs.findIndex(m => m._id === streamId);
       if (idx >= 0) { msgs.splice(idx, 1); streamId = null; saveMsgs(); renderChat(); }
@@ -538,6 +559,7 @@ async function send() {
     addMsg('assistant', '⚠️ 错误: ' + e.message, null);
   } finally {
     sending = false;
+    currentAbort = null;
     sendBtn.disabled = false;
     input.focus();
   }
@@ -577,7 +599,8 @@ topicList.addEventListener('dblclick', function(e) {
   }
 });
 
-searchInput.addEventListener('input', renderTopicList);
+let _searchTimer;
+searchInput.addEventListener('input', () => { clearTimeout(_searchTimer); _searchTimer = setTimeout(renderTopicList, 200); });
 
 document.getElementById('menuBtn').addEventListener('click', function() {
   sidebar.classList.toggle('open');
@@ -608,6 +631,8 @@ updateBanner();
 fetch('/api/stats').then(r=>r.json()).then(d=>{
   if(d.success) statBadge.textContent = '训练 ' + d.total + ' 条' + (d.today ? ' (今日 +' + d.today + ')' : '');
 }).catch(()=>{});
+
+window.addEventListener('beforeunload', () => { flushMsgs(); if (currentAbort) currentAbort.abort(); });
 </script>
 </body>
 </html>`;
@@ -664,10 +689,17 @@ async function handleChat(req, res) {
         'Connection': 'keep-alive',
         'Access-Control-Allow-Origin': ALLOWED_ORIGIN,
       });
+      const ac = new AbortController();
+      req.on('close', () => ac.abort());
       let full = '';
-      for await (const chunk of streamAI(messages)) {
-        full += chunk;
-        res.write(`data: ${JSON.stringify({ type: 'chunk', text: chunk })}\n\n`);
+      try {
+        for await (const chunk of streamAI(messages, { signal: ac.signal })) {
+          full += chunk;
+          res.write(`data: ${JSON.stringify({ type: 'chunk', text: chunk })}\n\n`);
+        }
+      } catch (e) {
+        if (ac.signal.aborted) return res.end();
+        throw e;
       }
       const replyHex = encode(full);
       logTurn(message, full, hex).catch(() => {});

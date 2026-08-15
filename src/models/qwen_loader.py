@@ -52,6 +52,9 @@ class SemanticCache:
         self.cache_path = cache_path
         self.max_size = max_size
         self.cache = self._load()
+        self._put_count = 0
+        import atexit
+        atexit.register(self._save)
 
     def _load(self) -> Dict:
         if os.path.exists(self.cache_path):
@@ -88,7 +91,9 @@ class SemanticCache:
         if len(self.cache) > self.max_size:
             oldest = list(self.cache.keys())[0]
             del self.cache[oldest]
-        self._save()
+        self._put_count += 1
+        if self._put_count % 10 == 0:
+            self._save()
 
 
 class QwenLoader:

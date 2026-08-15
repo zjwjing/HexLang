@@ -1,0 +1,6 @@
+# HexLang RTX 5090 FP8 专用依赖
+# 需要 CUDA 12.8 + triton 3.2+ + Unsloth >=0.22
+
+unsloth>=0.22       # Blackwell + Qwen3.5 优化
+transformer-engine[pytorch]  # FP8 Tensor Core
+triton>=3.2.0       # Blackwell 必须（别用 2.x）
