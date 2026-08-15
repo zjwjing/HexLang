@@ -2,6 +2,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { URL } from 'node:url';
+import { Hex64Engine } from '../src/core.js';
 
 // ─── Load .env file if present ───
 const envPath = path.resolve(import.meta.dirname, '..', '.env');
@@ -12,88 +13,34 @@ if (fs.existsSync(envPath)) {
   }
 }
 
-// ─── Hex64 Engine (inlined, compact) ───
-const HEX = [
-  {b:"000000",n:"坤为地",p:"kūn wéi dì",e:"The Receptive",en:"Responding",c:"稳定/承载",t:["承载","包容","柔顺","被动","存储","稳定"],w:.25,g:"䷁",yw:[.1,.11,.09,.09,.11,.1]},
-  {b:"000001",n:"山地剥",p:"shān dì bō",e:"Splitting Apart",en:"Decaying",c:"变化/衰退",t:["剥落","衰退","更替","淘汰","清理","重置"],w:.4,g:"䷖",yw:[.08,.12,.11,.1,.12,.08]},
-  {b:"000010",n:"水地比",p:"shuǐ dì bǐ",e:"Union",en:"Alliance",c:"关系/协作",t:["亲和","团结","归属","协作","关系"],w:.5,g:"䷇",yw:[.09,.1,.11,.11,.1,.09]},
-  {b:"000011",n:"风地观",p:"fēng dì guān",e:"Contemplation",en:"Observing",c:"观察/分析",t:["观察","审视","前瞻","分析"],w:.45,g:"䷓",yw:[.08,.1,.12,.12,.1,.08]},
-  {b:"000100",n:"雷地豫",p:"léi dì yù",e:"Enthusiasm",en:"Readiness",c:"准备/预备",t:["愉悦","预备","响应","激发"],w:.55,g:"䷏",yw:[.1,.12,.08,.08,.1,.12]},
-  {b:"000101",n:"天地否",p:"tiān dì pǐ",e:"Standstill",en:"Blocked",c:"阻塞/停滞",t:["阻塞","停滞","不通","封闭","等待"],w:.15,g:"䷋",yw:[.07,.1,.13,.13,.1,.07]},
-  {b:"000110",n:"火地晋",p:"huǒ dì jìn",e:"Progress",en:"Advancing",c:"成长/上升",t:["晋升","前进","光明","上升"],w:.6,g:"䷢",yw:[.09,.11,.1,.1,.11,.09]},
-  {b:"000111",n:"泽地萃",p:"zé dì cuì",e:"Gathering Together",en:"Gathering",c:"积累/储备",t:["汇聚","聚集","群体","丰盛"],w:.55,g:"䷬",yw:[.1,.11,.09,.09,.11,.1]},
-  {b:"001000",n:"地山谦",p:"dì shān qiān",e:"Modesty",en:"Humble",c:"韬晦/隐忍",t:["谦虚","低调","隐忍","韬晦"],w:.35,g:"䷎",yw:[.08,.1,.12,.12,.1,.08]},
-  {b:"001001",n:"艮为山",p:"gèn wéi shān",e:"Keeping Still",en:"Stillness",c:"停止/等待",t:["静止","停止","稳固","等待"],w:.2,g:"䷳",yw:[.07,.09,.14,.14,.09,.07]},
-  {b:"001010",n:"水山蹇",p:"shuǐ shān jiǎn",e:"Obstruction",en:"Hardship",c:"风险/困难",t:["困难","险阻","跋涉","阻碍"],w:.25,g:"䷦",yw:[.08,.1,.12,.12,.1,.08]},
-  {b:"001011",n:"风山渐",p:"fēng shān jiàn",e:"Development",en:"Gradual",c:"成长/渐进",t:["渐进","积累","发展","渐进"],w:.5,g:"䷴",yw:[.09,.11,.1,.1,.11,.09]},
-  {b:"001100",n:"雷山小过",p:"léi shān xiǎo guò",e:"Small Excess",en:"Small Exceeding",c:"过度/极端",t:["小过","过度","谨慎","微调"],w:.35,g:"䷽",yw:[.08,.1,.12,.12,.1,.08]},
-  {b:"001101",n:"天山遁",p:"tiān shān dùn",e:"Retreat",en:"Withdrawing",c:"撤退/退出",t:["退避","隐退","退出","撤退","撤退"],w:.2,g:"䷠",yw:[.07,.09,.14,.14,.09,.07]},
-  {b:"001110",n:"火山旅",p:"huǒ shān lǚ",e:"The Wanderer",en:"Traveling",c:"移动/临时",t:["旅行","流动","临时","不安"],w:.3,g:"䷷",yw:[.08,.1,.12,.12,.1,.08]},
-  {b:"001111",n:"泽山咸",p:"zé shān xián",e:"Influence",en:"Mutual",c:"关系/互动",t:["感应","互动","吸引","影响"],w:.55,g:"䷞",yw:[.09,.12,.09,.09,.12,.09]},
-  {b:"010000",n:"地火明夷",p:"dì huǒ míng yí",e:"Darkening of the Light",en:"Concealing",c:"韬晦/隐忍",t:["韬晦","隐忍","暗藏","待机"],w:.3,g:"䷣",yw:[.08,.1,.12,.12,.1,.08]},
-  {b:"010001",n:"山火贲",p:"shān huǒ bì",e:"Grace",en:"Adorning",c:"装饰/美化",t:["装饰","美化","文饰","外在"],w:.35,g:"䷕",yw:[.09,.1,.11,.11,.1,.09]},
-  {b:"010010",n:"水火既济",p:"shuǐ huǒ jì jì",e:"After Completion",en:"Completed",c:"完成/成功",t:["完成","成功","圆满","达成"],w:.7,g:"䷾",yw:[.11,.12,.07,.07,.12,.11]},
-  {b:"010011",n:"风火家人",p:"fēng huǒ jiā rén",e:"The Family",en:"Household",c:"内部/归属",t:["家庭","内部","归属","亲密"],w:.5,g:"䷤",yw:[.09,.11,.1,.1,.11,.09]},
-  {b:"010100",n:"雷火丰",p:"léi huǒ fēng",e:"Abundance",en:"Fullness",c:"丰盛/丰富",t:["丰盛","充盈","盛况","繁荣"],w:.65,g:"䷶",yw:[.1,.12,.08,.08,.12,.1]},
-  {b:"010101",n:"天火同人",p:"tiān huǒ tóng rén",e:"Fellowship",en:"Community",c:"团结/协作",t:["同心","协作","团结","共识"],w:.6,g:"䷌",yw:[.09,.11,.1,.1,.11,.09]},
-  {b:"010110",n:"离为火",p:"lí wéi huǒ",e:"The Clinging",en:"Radiance",c:"光明/文明",t:["光明","文明","依附","照耀"],w:.55,g:"䷝",yw:[.09,.1,.11,.11,.1,.09]},
-  {b:"010111",n:"泽火革",p:"zé huǒ gé",e:"Revolution",en:"Reforming",c:"变革/创新",t:["变革","革新","改变","除旧"],w:.5,g:"䷰",yw:[.08,.11,.11,.11,.11,.08]},
-  {b:"011000",n:"地泽临",p:"dì zé lín",e:"Approach",en:"Approaching",c:"面临/监督",t:["面临","亲临","督导","治理"],w:.45,g:"䷒",yw:[.09,.1,.11,.11,.1,.09]},
-  {b:"011001",n:"山泽损",p:"shān zé sǔn",e:"Decrease",en:"Reducing",c:"减损/减少",t:["减损","减少","节制","牺牲"],w:.25,g:"䷨",yw:[.08,.1,.12,.12,.1,.08]},
-  {b:"011010",n:"水泽节",p:"shuǐ zé jié",e:"Limitation",en:"Moderating",c:"节制/控制",t:["节制","控制","调节","适度"],w:.4,g:"䷻",yw:[.09,.1,.11,.11,.1,.09]},
-  {b:"011011",n:"风泽中孚",p:"fēng zé zhōng fú",e:"Inner Truth",en:"Sincerity",c:"诚信/信任",t:["诚信","信任","真实","内心"],w:.5,g:"䷼",yw:[.1,.11,.09,.09,.11,.1]},
-  {b:"011100",n:"雷泽归妹",p:"léi zé guī mèi",e:"The Marrying Maiden",en:"Returning",c:"回归/归宿",t:["回归","归宿","归属","结合"],w:.45,g:"䷵",yw:[.09,.11,.1,.1,.11,.09]},
-  {b:"011101",n:"天泽履",p:"tiān zé lǚ",e:"Treading",en:"Proceeding",c:"执行/实践",t:["履行","实践","执行","谨慎"],w:.5,g:"䷉",yw:[.09,.1,.11,.11,.1,.09]},
-  {b:"011110",n:"火泽睽",p:"huǒ zé kuí",e:"Divergence",en:"Opposition",c:"分歧/背离",t:["背离","分歧","对立","差异"],w:.3,g:"䷥",yw:[.08,.1,.12,.12,.1,.08]},
-  {b:"011111",n:"兑为泽",p:"duì wéi zé",e:"The Joyous",en:"Joy",c:"喜悦/交流",t:["喜悦","交流","沟通","开放"],w:.55,g:"䷹",yw:[.1,.12,.08,.08,.12,.1]},
-  {b:"100000",n:"地雷复",p:"dì léi fù",e:"Return",en:"Turning Back",c:"恢复/回归",t:["复归","循环","回归","更新"],w:.45,g:"䷗",yw:[.09,.11,.1,.1,.11,.09]},
-  {b:"100001",n:"山雷颐",p:"shān léi yí",e:"Nourishment",en:"Sustaining",c:"滋养/维护",t:["滋养","修养","维护","保健"],w:.45,g:"䷚",yw:[.09,.1,.11,.11,.1,.09]},
-  {b:"100010",n:"水雷屯",p:"shuǐ léi zhūn",e:"Initial Difficulty",en:"Beginning",c:"创建/初始",t:["初创","艰难","萌芽","破土"],w:.35,g:"䷂",yw:[.08,.11,.11,.11,.11,.08]},
-  {b:"100011",n:"风雷益",p:"fēng léi yì",e:"Increase",en:"Gaining",c:"增益/增长",t:["增益","增长","壮大","促进"],w:.6,g:"䷩",yw:[.1,.12,.08,.08,.12,.1]},
-  {b:"100100",n:"震为雷",p:"zhèn wéi léi",e:"The Arousing",en:"Shock",c:"激发/启动",t:["震动","激发","启动","惊醒"],w:.5,g:"䷲",yw:[.09,.11,.1,.1,.11,.09]},
-  {b:"100101",n:"天雷无妄",p:"tiān léi wú wàng",e:"Innocence",en:"Unexpected",c:"本真/意外",t:["本真","意外","自然","无妄"],w:.4,g:"䷘",yw:[.08,.1,.12,.12,.1,.08]},
-  {b:"100110",n:"火雷噬嗑",p:"huǒ léi shì kè",e:"Biting Through",en:"Biting",c:"治理/裁决",t:["裁决","断案","治理","决断"],w:.45,g:"䷔",yw:[.09,.11,.1,.1,.11,.09]},
-  {b:"100111",n:"泽雷随",p:"zé léi suí",e:"Following",en:"Following",c:"跟随/适应",t:["跟随","顺应","适应","随从"],w:.5,g:"䷐",yw:[.09,.1,.11,.11,.1,.09]},
-  {b:"101000",n:"地水师",p:"dì shuǐ shī",e:"The Army",en:"Leading",c:"执行/领导",t:["军队","领导","统筹","指挥"],w:.5,g:"䷆",yw:[.09,.11,.1,.1,.11,.09]},
-  {b:"101001",n:"山水蒙",p:"shān shuǐ méng",e:"Youthful Folly",en:"Learning",c:"学习/启蒙",t:["启蒙","蒙昧","求知","教育"],w:.35,g:"䷃",yw:[.08,.1,.12,.12,.1,.08]},
-  {b:"101010",n:"坎为水",p:"kǎn wéi shuǐ",e:"The Abysmal",en:"Danger",c:"风险/危险",t:["险陷","深渊","危险","试探"],w:.2,g:"䷜",yw:[.07,.09,.14,.14,.09,.07]},
-  {b:"101011",n:"风水涣",p:"fēng shuǐ huàn",e:"Dispersion",en:"Scattering",c:"分散/扩散",t:["涣散","散开","扩散","流动"],w:.35,g:"䷺",yw:[.08,.1,.12,.12,.1,.08]},
-  {b:"101100",n:"雷水解",p:"léi shuǐ xiè",e:"Deliverance",en:"Resolving",c:"解除/恢复",t:["解除","舒缓","危机","解脱"],w:.45,g:"䷧",yw:[.09,.11,.1,.1,.11,.09]},
-  {b:"101101",n:"天水讼",p:"tiān shuǐ sòng",e:"Conflict",en:"Contention",c:"冲突/争议",t:["冲突","诉讼","争议","争辩"],w:.3,g:"䷅",yw:[.08,.1,.12,.12,.1,.08]},
-  {b:"101110",n:"火水未济",p:"huǒ shuǐ wèi jì",e:"Before Completion",en:"Unfinished",c:"未完成/进行",t:["未济","未完成","继续","过渡"],w:.35,g:"䷿",yw:[.08,.1,.12,.12,.1,.08]},
-  {b:"101111",n:"泽水困",p:"zé shuǐ kùn",e:"Oppression",en:"Exhausted",c:"风险/困境",t:["困顿","困境","窘迫","忍耐"],w:.2,g:"䷮",yw:[.07,.09,.14,.14,.09,.07]},
-  {b:"110000",n:"地风升",p:"dì fēng shēng",e:"Pushing Upward",en:"Ascending",c:"成长/上升",t:["上升","晋升","成长","升腾"],w:.55,g:"䷭",yw:[.09,.11,.1,.1,.11,.09]},
-  {b:"110001",n:"山风蛊",p:"shān fēng gǔ",e:"Work on Decay",en:"Reforming",c:"整治/革新",t:["整治","革新","整顿","治理"],w:.4,g:"䷑",yw:[.08,.1,.12,.12,.1,.08]},
-  {b:"110010",n:"水风井",p:"shuǐ fēng jǐng",e:"The Well",en:"Nourishing",c:"资源/供给",t:["资源","供给","源泉","滋养"],w:.55,g:"䷯",yw:[.1,.11,.09,.09,.11,.1]},
-  {b:"110011",n:"巽为风",p:"xùn wéi fēng",e:"The Gentle",en:"Penetrating",c:"渗透/扩散",t:["渗透","谦逊","渐进","无孔不入"],w:.45,g:"䷸",yw:[.09,.1,.11,.11,.1,.09]},
-  {b:"110100",n:"雷风恒",p:"léi fēng héng",e:"Duration",en:"Constancy",c:"稳定/持久",t:["恒久","持久","坚持","稳定"],w:.45,g:"䷟",yw:[.09,.1,.11,.11,.1,.09]},
-  {b:"110101",n:"天风姤",p:"tiān fēng gòu",e:"Coming to Meet",en:"Encounter",c:"相遇/连接",t:["相遇","邂逅","连接","接触"],w:.4,g:"䷫",yw:[.08,.1,.12,.12,.1,.08]},
-  {b:"110110",n:"火风鼎",p:"huǒ fēng dǐng",e:"The Cauldron",en:"Establishing",c:"创建/创新",t:["鼎立","创新","设立","革新"],w:.55,g:"䷱",yw:[.09,.11,.1,.1,.11,.09]},
-  {b:"110111",n:"泽风大过",p:"zé fēng dà guò",e:"Great Excess",en:"Exceeding",c:"过度/极端",t:["大过","过度","颠覆","非常"],w:.25,g:"䷛",yw:[.07,.09,.14,.14,.09,.07]},
-  {b:"111000",n:"地天泰",p:"dì tiān tài",e:"Peace",en:"Flowing",c:"通泰/顺畅",t:["通泰","顺畅","和谐","安泰"],w:.7,g:"䷊",yw:[.11,.13,.06,.06,.13,.11]},
-  {b:"111001",n:"山天大畜",p:"shān tiān dà chù",e:"Great Accumulation",en:"Accumulating",c:"积累/渐进",t:["积蓄","储备","积累","厚积"],w:.55,g:"䷙",yw:[.09,.11,.1,.1,.11,.09]},
-  {b:"111010",n:"水天需",p:"shuǐ tiān xū",e:"Waiting",en:"Needing",c:"等待/需求",t:["等待","需求","时机","预期"],w:.3,g:"䷄",yw:[.08,.1,.12,.12,.1,.08]},
-  {b:"111011",n:"风天小畜",p:"fēng tiān xiǎo chù",e:"Small Accumulation",en:"Storing",c:"积累/储备",t:["小蓄","储备","积蓄","节制"],w:.5,g:"䷈",yw:[.09,.11,.1,.1,.11,.09]},
-  {b:"111100",n:"雷天大壮",p:"léi tiān dà zhuàng",e:"Great Power",en:"Great Strength",c:"力量/强大",t:["强壮","强大","力量","盛壮"],w:.65,g:"䷡",yw:[.1,.12,.08,.08,.12,.1]},
-  {b:"111101",n:"乾为天",p:"qián wéi tiān",e:"The Creative",en:"Creating",c:"创建/初始",t:["创造","刚健","主动","强大","初始"],w:.85,g:"䷀",yw:[.15,.16,.14,.14,.16,.15]},
-  {b:"111110",n:"火天大有",p:"huǒ tiān dà yǒu",e:"Great Possession",en:"Abundance",c:"丰富/富足",t:["大有","丰饶","富足","成就"],w:.7,g:"䷍",yw:[.11,.12,.07,.07,.12,.11]},
-  {b:"111111",n:"泽天夬",p:"zé tiān guài",e:"Breakthrough",en:"Deciding",c:"决断/决策",t:["决断","果断","决策","最终"],w:.6,g:"䷪",yw:[.1,.11,.09,.09,.11,.1]},
-];
 
-function djb2(s) { let h = 5381; for (let i = 0; i < s.length; i++) h = (h << 5) + h + s.charCodeAt(i); return h >>> 0; }
+// ─── Hex64 Engine (via core.js) ───
+const engine = new Hex64Engine();
 function encode(input) {
-  const h = djb2(input); const idx = h % 64; const e = HEX[idx];
-  return { index: idx, hash: h, bin: e.b, hexFont: e.g, name: e.n, pinyin: e.p, en: e.e, english: e.en, category: e.c, tags: e.t, weight: e.w, yaoWeights: e.yw };
+  const hex = engine.lookup(input);
+  const e = engine.db[hex.index];
+  return { index: hex.index, hash: hex.hash, bin: hex.bin, hexFont: e?.hex_font || '', name: hex.name, pinyin: hex.pinyin, en: hex.en, english: e?.english || '', category: hex.category, tags: hex.tags, weight: hex.weight, yaoWeights: e?.yao_weights || [0,0,0,0,0,0] };
 }
 
 // ─── Training data logger ───
 const TRAIN_DIR = path.resolve('data/training');
 if (!fs.existsSync(TRAIN_DIR)) fs.mkdirSync(TRAIN_DIR, { recursive: true });
-const logFile = path.join(TRAIN_DIR, `chat-${new Date().toISOString().slice(0,10)}.jsonl`);
-function logTurn(userMsg, aiMsg, hex) {
+function getLogFile() {
+  return path.join(TRAIN_DIR, `chat-${new Date().toISOString().slice(0,10)}.jsonl`);
+}
+async function logTurn(userMsg, aiMsg, hex) {
   const entry = { ts: Date.now(), user: userMsg, ai: aiMsg, hexagram: { index: hex.index, bin: hex.bin, name: hex.name, en: hex.en, category: hex.category, tags: hex.tags, weight: hex.weight } };
-  fs.appendFileSync(logFile, JSON.stringify(entry) + '\n');
-  _ragIndex = null; // invalidate cache so next retrieval picks up the new turn
+  await fs.promises.appendFile(getLogFile(), JSON.stringify(entry) + '\n');
+  if (_ragIndex) {
+    const text = [userMsg, aiMsg].filter(Boolean).join('\n');
+    if (text.trim()) {
+      const doc = { text: text.slice(0, 600), tf: freqMap(tokenize(text)) };
+      _ragIndex.docs.push(doc);
+      _ragIndex.N = _ragIndex.docs.length;
+      for (const t of doc.tf.keys()) _ragIndex.df.set(t, (_ragIndex.df.get(t) || 0) + 1);
+      _ragIndex.avgdl = _ragIndex.docs.reduce((s, d) => s + d.text.length, 0) / _ragIndex.N;
+    }
+  }
 }
 
 // ─── RAG: retrieve relevant past turns from training data (BM25, no deps) ───
@@ -168,12 +115,13 @@ function retrieveContext(query, k = 3) {
 const AI_API_URL = process.env.AI_API_URL;
 const AI_API_KEY = process.env.AI_API_KEY;
 const AI_MODEL = process.env.AI_MODEL;
+const AI_MAX_TOKENS = parseInt(process.env.AI_MAX_TOKENS || '4096', 10);
 
 async function getAIResponse(messages, { signal } = {}) {
   const resp = await fetch(`${AI_API_URL}/chat/completions`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${AI_API_KEY}` },
-    body: JSON.stringify({ model: AI_MODEL, messages, stream: false, max_tokens: 4096 }),
+    body: JSON.stringify({ model: AI_MODEL, messages, stream: false, max_tokens: AI_MAX_TOKENS }),
     signal,
   });
   if (!resp.ok) {
@@ -188,7 +136,7 @@ async function* streamAI(messages, { signal } = {}) {
   const resp = await fetch(`${AI_API_URL}/chat/completions`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${AI_API_KEY}` },
-    body: JSON.stringify({ model: AI_MODEL, messages, stream: true, max_tokens: 4096 }),
+    body: JSON.stringify({ model: AI_MODEL, messages, stream: true, max_tokens: AI_MAX_TOKENS }),
     signal,
   });
   if (!resp.ok) throw new Error(`API ${resp.status}`);
@@ -213,10 +161,11 @@ async function* streamAI(messages, { signal } = {}) {
 }
 
 // ─── HTTP server ───
+const ALLOWED_ORIGIN = process.env.ALLOWED_ORIGINS || '*';
 function json(res, code, data) {
   res.writeHead(code, {
     'Content-Type': 'application/json',
-    'Access-Control-Allow-Origin': '*',
+    'Access-Control-Allow-Origin': ALLOWED_ORIGIN,
     'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type',
   });
@@ -713,7 +662,7 @@ async function handleChat(req, res) {
         'Content-Type': 'text/event-stream',
         'Cache-Control': 'no-cache',
         'Connection': 'keep-alive',
-        'Access-Control-Allow-Origin': '*',
+        'Access-Control-Allow-Origin': ALLOWED_ORIGIN,
       });
       let full = '';
       for await (const chunk of streamAI(messages)) {
@@ -721,13 +670,13 @@ async function handleChat(req, res) {
         res.write(`data: ${JSON.stringify({ type: 'chunk', text: chunk })}\n\n`);
       }
       const replyHex = encode(full);
-      logTurn(message, full, hex);
+      logTurn(message, full, hex).catch(() => {});
       res.write(`data: ${JSON.stringify({ type: 'done', hex, replyHex, ragCount: ctx.length })}\n\n`);
       res.end();
     } else {
       const reply = await getAIResponse(messages);
       const replyHex = encode(reply);
-      logTurn(message, reply, hex);
+      logTurn(message, reply, hex).catch(() => {});
       json(res, 200, { success: true, reply, hex, replyHex, ragCount: ctx.length });
     }
   } catch (e) {
@@ -742,7 +691,12 @@ async function handleChat(req, res) {
 
 async function handleExport(req, res) {
   try {
-    const data = fs.existsSync(logFile) ? fs.readFileSync(logFile, 'utf8').trim().split('\n').filter(Boolean).map(l => JSON.parse(l)) : [];
+    const exportKey = process.env.TRAINING_DATA_KEY;
+    if (exportKey) {
+      const provided = req.headers['authorization']?.replace('Bearer ', '');
+      if (provided !== exportKey) return json(res, 401, { error: 'unauthorized' });
+    }
+    const data = fs.existsSync(getLogFile()) ? fs.readFileSync(getLogFile(), 'utf8').trim().split('\n').filter(Boolean).map(l => JSON.parse(l)) : [];
     json(res, 200, { success: true, data, count: data.length });
   } catch (e) {
     json(res, 500, { success: false, error: e.message });
@@ -751,7 +705,7 @@ async function handleExport(req, res) {
 
 async function handleStats(req, res) {
   try {
-    const content = fs.existsSync(logFile) ? fs.readFileSync(logFile, 'utf8').trim() : '';
+    const content = fs.existsSync(getLogFile()) ? fs.readFileSync(getLogFile(), 'utf8').trim() : '';
     const lines = content ? content.split('\n').filter(Boolean) : [];
     const todayCount = lines.filter(l => {
       try { return JSON.parse(l).ts > Date.now() - 86400000; } catch { return false; }
@@ -785,9 +739,9 @@ if (!AI_API_URL || !AI_API_KEY || !AI_MODEL) {
 }
 
 const port = parseInt(process.env.PORT || '3457', 10);
-const host = '127.0.0.1';
+const host = process.env.HOST || '127.0.0.1';
 http.createServer(route).listen(port, host, () => {
   console.log(`Hex64 Chat Server · http://${host}:${port} (localhost only)`);
-  console.log(`  训练数据 → ${logFile}`);
+  console.log(`  训练数据 → ${getLogFile()}`);
   console.log(`  AI: ${AI_MODEL} @ ${AI_API_URL}`);
 });

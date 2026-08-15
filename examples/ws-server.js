@@ -15,6 +15,7 @@
  *   { "type": "unsubscribe", "channel": "hexagram:*" }
  */
 
+import crypto from 'node:crypto';
 import { Hex64Engine } from '../src/core.js';
 import { HEXAGRAMS, TAG_TO_OP } from '../src/database.js';
 import { compileHex } from '../src/compiler.js';
@@ -213,7 +214,22 @@ export async function startWebSocketServer(port = 3457) {
     
     clients.add(socket);
     console.log(`客户端已连接 (当前 ${clients.size} 个连接)`);
-    
+
+    // 创建 ws 对象（必须在 data 事件回调之前定义，避免 TDZ）
+    const ws = {
+      send: (data) => {
+        try {
+          const frame = createWebSocketFrame(data);
+          socket.write(frame);
+        } catch (e) {
+          console.error('发送消息失败:', e.message);
+        }
+      },
+      close: () => {
+        socket.end();
+      }
+    };
+
     socket.on('data', (data) => {
       const message = parseWebSocketFrame(data);
       if (message) {
@@ -230,21 +246,6 @@ export async function startWebSocketServer(port = 3457) {
       console.error('WebSocket 错误:', err.message);
       clients.delete(socket);
     });
-    
-    // 创建 ws 对象
-    const ws = {
-      send: (data) => {
-        try {
-          const frame = createWebSocketFrame(data);
-          socket.write(frame);
-        } catch (e) {
-          console.error('发送消息失败:', e.message);
-        }
-      },
-      close: () => {
-        socket.end();
-      }
-    };
   });
   
   return new Promise((resolve) => {
@@ -266,7 +267,7 @@ export async function startWebSocketServer(port = 3457) {
  * 生成 WebSocket Accept Key
  */
 function generateAcceptKey(key) {
-  const crypto = await import('node:crypto');
+
   const hash = crypto.createHash('sha1');
   hash.update(key + '258EAFA5-E914-47DA-95CA-5AB5DC11C5C0');
   return hash.digest('base64');

@@ -5,8 +5,8 @@ import { argv } from 'node:process';
 function hash(input) {
   if (typeof input !== 'string') input = String(input);
   let h = 5381;
-  for (let i = 0; i < input.length; i++) {
-    h = (h << 5) + h + input.charCodeAt(i);
+  for (const char of input) {
+    h = (h << 5) + h + char.codePointAt(0);
   }
   return h >>> 0;
 }
@@ -201,39 +201,47 @@ export class Hex64Engine {
     let resultBits;
 
     // lookup second input once, outside the per-bit map
-    const secondBits = secondInput
-      ? this.lookup(secondInput).bin.split('').map(Number)
-      : null;
+    const secondHex = secondInput ? this.lookup(secondInput) : null;
+    const secondBits = secondHex ? secondHex.bin.split('').map(Number) : null;
 
+    let detail;
     switch (op) {
       case 'cuo':
         resultBits = bits.map(b => b ^ 1);
+        detail = '每位取反（错卦）';
         break;
       case 'zong':
         resultBits = [...bits].reverse();
+        detail = '爻序反转（综卦）';
         break;
       case 'bian':
         if (secondBits) {
           resultBits = bits.map((b, i) => b ^ secondBits[i]);
+          detail = `与「${secondHex.name}」按位异或（变卦）`;
         } else {
           resultBits = bits.map(b => b ^ 1);
+          detail = '每位取反（无第二输入，默认全变）';
         }
         break;
       case 'AND':
         if (!secondBits) throw new Error('AND needs secondInput');
         resultBits = bits.map((b, i) => b & secondBits[i]);
+        detail = `与「${secondHex.name}」按位与`;
         break;
       case 'OR':
         if (!secondBits) throw new Error('OR needs secondInput');
         resultBits = bits.map((b, i) => b | secondBits[i]);
+        detail = `与「${secondHex.name}」按位或`;
         break;
       case 'XOR':
         if (!secondBits) throw new Error('XOR needs secondInput');
         resultBits = bits.map((b, i) => b ^ secondBits[i]);
+        detail = `与「${secondHex.name}」按位异或`;
         break;
       case 'hu':
         // 互卦：取二三四五爻，二三四为下卦、三四五为上卦
         resultBits = [bits[1], bits[2], bits[3], bits[2], bits[3], bits[4]];
+        detail = '取二三四五爻，二三四为下卦、三四五为上卦（互卦）';
         break;
       default:
         throw new Error(`Unknown op: ${op}`);
@@ -248,6 +256,7 @@ export class Hex64Engine {
       input: hex,
       result: resultHex || { bin: resultBin, name: '自定义卦', tags: [], weight: 0 },
       resultBin,
+      detail,
     };
   }
 }

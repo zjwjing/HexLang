@@ -62,12 +62,14 @@ class Hex64APIHandler(BaseHTTPRequestHandler):
         content_length = int(self.headers.get('Content-Length', 0))
         if content_length == 0:
             return {}
+        if content_length > 1048576:
+            raise ValueError('请求体超过 1MB 限制')
         body = self.rfile.read(content_length)
         return json.loads(body.decode('utf-8'))
     
     def do_OPTIONS(self):
         """处理 CORS 预检请求"""
-        self.send_response(200)
+        self.send_response(204)
         self.send_header('Access-Control-Allow-Origin', '*')
         self.send_header('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
         self.send_header('Access-Control-Allow-Headers', 'Content-Type')
@@ -136,9 +138,9 @@ class Hex64APIHandler(BaseHTTPRequestHandler):
                 'input': input_str,
                 'hexagram': {
                     'index': result['index'],
-                    'name': result['name'],
+                    'name': result['hex_name'],
                     'pinyin': result['pinyin'],
-                    'english': result.get('en', ''),
+                    'english': result.get('english', ''),
                     'category': result['category'],
                     'tags': result['tags'],
                     'weight': result['weight'],
@@ -176,7 +178,7 @@ class Hex64APIHandler(BaseHTTPRequestHandler):
                     results.append({
                         'input': input_str,
                         'success': True,
-                        'hex_name': result['name'],
+                        'hex_name': result['hex_name'],
                         'binary': result['binary'],
                         'tags': result['tags']
                     })
@@ -230,7 +232,7 @@ class Hex64APIHandler(BaseHTTPRequestHandler):
                 if second:
                     second_result = encoder.encode(second)
                     result_bin = ''.join(str(int(a) ^ int(b)) for a, b in zip(input_bin, second_result['binary']))
-                    detail = f'与「{second_result["name"]}」按位异或'
+                    detail = f'与「{second_result["hex_name"]}」按位异或'
                 else:
                     result_bin = ''.join('1' if b == '0' else '0' for b in input_bin)
                     detail = '每位取反（无第二输入）'
@@ -243,13 +245,13 @@ class Hex64APIHandler(BaseHTTPRequestHandler):
                 second_result = encoder.encode(second)
                 if op == 'AND':
                     result_bin = ''.join(str(int(a) & int(b)) for a, b in zip(input_bin, second_result['binary']))
-                    detail = f'与「{second_result["name"]}」按位与'
+                    detail = f'与「{second_result["hex_name"]}」按位与'
                 elif op == 'OR':
                     result_bin = ''.join(str(int(a) | int(b)) for a, b in zip(input_bin, second_result['binary']))
-                    detail = f'与「{second_result["name"]}」按位或'
+                    detail = f'与「{second_result["hex_name"]}」按位或'
                 else:
                     result_bin = ''.join(str(int(a) ^ int(b)) for a, b in zip(input_bin, second_result['binary']))
-                    detail = f'与「{second_result["name"]}」按位异或'
+                    detail = f'与「{second_result["hex_name"]}」按位异或'
             elif op == 'hu':
                 bits = [int(b) for b in input_bin]
                 result_bin = ''.join(str(bits[i]) for i in [1, 2, 3, 2, 3, 4])
@@ -266,7 +268,7 @@ class Hex64APIHandler(BaseHTTPRequestHandler):
                 'success': True,
                 'operation': op,
                 'input': {
-                    'name': input_result['name'],
+                    'name': input_result['hex_name'],
                     'binary': input_bin
                 },
                 'result': {
@@ -297,23 +299,23 @@ class Hex64APIHandler(BaseHTTPRequestHandler):
             
             compiled = {}
             if 'js' in languages:
-                compiled['js'] = f"// HexLang → JS · {result['name']} ({result['binary']})\n" + \
-                    '\n'.join(f"  {op.lower()}('{result['name']}');" for op in ops)
+                compiled['js'] = f"// HexLang → JS · {result['hex_name']} ({result['binary']})\n" + \
+                    '\n'.join(f"  {op.lower()}('{result['hex_name']}');" for op in ops)
             if 'py' in languages:
-                compiled['py'] = f"# HexLang → PY · {result['name']} ({result['binary']})\n" + \
-                    '\n'.join(f"  {op.lower()}('{result['name']}')" for op in ops)
+                compiled['py'] = f"# HexLang → PY · {result['hex_name']} ({result['binary']})\n" + \
+                    '\n'.join(f"  {op.lower()}('{result['hex_name']}')" for op in ops)
             if 'rs' in languages:
-                compiled['rs'] = f"// HexLang → RS · {result['name']} ({result['binary']})\n" + \
-                    '\n'.join(f"  system::{op.lower()}(\"{result['name']}\");" for op in ops)
+                compiled['rs'] = f"// HexLang → RS · {result['hex_name']} ({result['binary']})\n" + \
+                    '\n'.join(f"  system::{op.lower()}(\"{result['hex_name']}\");" for op in ops)
             if 'go' in languages:
-                compiled['go'] = f"// HexLang → GO · {result['name']} ({result['binary']})\n" + \
-                    '\n'.join(f"  system.{op.capitalize()}(\"{result['name']}\")" for op in ops)
+                compiled['go'] = f"// HexLang → GO · {result['hex_name']} ({result['binary']})\n" + \
+                    '\n'.join(f"  system.{op.capitalize()}(\"{result['hex_name']}\")" for op in ops)
             
             self.send_json(200, {
                 'success': True,
                 'input': input_str,
                 'hexagram': {
-                    'name': result['name'],
+                    'name': result['hex_name'],
                     'binary': result['binary']
                 },
                 'compiled': compiled

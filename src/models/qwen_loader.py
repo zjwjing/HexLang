@@ -191,7 +191,8 @@ class QwenLoader:
                 f"未在 {base_dir} 中找到 Qwen3 模型\n"
                 "请下载模型后重试：modelscope download --model Qwen/Qwen3.5-9B --local_dir models/qwen3.5-9b"
             )
-        
+
+        candidates.sort()
         return candidates[0]
     
     def _load_model(self):

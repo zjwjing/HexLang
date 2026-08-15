@@ -43,6 +43,9 @@ __pycache__/
 venv/
 .env
 
+# training data (runtime generated, contains user conversations)
+data/training/
+
 # Large model files (weight data ~33GB)
 models/qwen3-8b/
 models/Qwen/

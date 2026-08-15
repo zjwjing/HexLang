@@ -213,6 +213,9 @@ async function handleBatch(req, res, data) {
   if (!Array.isArray(inputs) || inputs.length === 0) {
     return { status: 400, body: { success: false, error: 'inputs 必须是非空数组' }, meta: { noStore: true } };
   }
+  if (inputs.length > 1000) {
+    return { status: 400, body: { success: false, error: 'inputs 数组长度超过 1000 限制' }, meta: { noStore: true } };
+  }
 
   const results = inputs.map(input => {
     try {
