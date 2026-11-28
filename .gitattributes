@@ -1,3 +1,26 @@
+# Auto-detect text files and normalize to LF
+* text=auto
+
+# Explicitly set LF for source files
+*.js text eol=lf
+*.py text eol=lf
+*.json text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.ts text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.sh text eol=lf
+*.mjs text eol=lf
+
+# Binary files - never normalize
+*.png binary
+*.jpg binary
+*.ico binary
+*.pt binary
+*.pth binary
+
 # Git LFS - large model and data files
 *.safetensors filter=lfs diff=lfs merge=lfs -text
 *.bin filter=lfs diff=lfs merge=lfs -text

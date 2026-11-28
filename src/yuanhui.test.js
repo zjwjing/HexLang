@@ -60,5 +60,18 @@ describe('YuanHuiEncoder', () => {
       const r = encoder.encode(1000000);
       assert.equal(r.mode, 'yuanhui');
     });
+
+    it('different timestamps produce different results', () => {
+      const a = encoder.encode(0);
+      const b = encoder.encode(999999999);
+      const allSame = a.yuan === b.yuan && a.hui === b.hui && a.yun === b.yun && a.shi === b.shi;
+      assert.ok(!allSame);
+    });
+
+    it('defaults to current time when no arg', () => {
+      const r = encoder.encode();
+      assert.ok(typeof r.timestamp === 'number');
+      assert.ok(r.timestamp > 0);
+    });
   });
 });
