@@ -27,7 +27,7 @@ describe('Hex64 Python API Server', () => {
     const port = await findFreePort();
     baseUrl = `http://localhost:${port}`;
 
-    proc = spawn('python', [serverPath, '--port', String(port)], {
+    proc = spawn('python', ['-u', serverPath, '--port', String(port)], {
       cwd: path.resolve(__dirname, '..'),
       stdio: ['pipe', 'pipe', 'pipe'],
     });

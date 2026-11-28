@@ -78,6 +78,12 @@ class TestHex64Encoder(unittest.TestCase):
         self.assertIn('inter_hex', result)
         self.assertIn('is_present', result['inter_hex'])
 
+    def test_inter_hex_invalid_input_raises_value_error(self):
+        """非法爻位输入应显式抛 ValueError（python -O 下不被剥离）"""
+        for bits in ([1, 0, 1], [1, 0, 1, 0, 1, 2], '101010', None):
+            with self.assertRaises(ValueError):
+                self.encoder._compute_inter_hex(bits)
+
     def test_combined_feature_length(self):
         """组合特征应为 12 维（本卦 6 + 互卦 6）"""
         result = self.encoder.encode("test")

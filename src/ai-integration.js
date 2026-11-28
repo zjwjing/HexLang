@@ -11,7 +11,7 @@
  */
 
 import { Hex64Engine } from '../src/core.js';
-import { HEXAGRAMS, TAG_TO_OP } from '../src/database.js';
+import { TAG_TO_OP } from '../src/database.js';
 
 /**
  * Hex64 AI 工具类
@@ -140,22 +140,27 @@ export class Hex64AITool {
   _generateCompiledCode(result) {
     const { hexCode, pseudoCode } = result;
     const name = hexCode.name;
+    const tags = hexCode.tags || [];
     
     return {
-      javascript: `// HexLang → JS  ·  ${name}  (${hexCode.bin})\n  ${this._generateFunctionCalls(name, 'js')}`,
-      python: `# HexLang → PY  ·  ${name}  (${hexCode.bin})\n  ${this._generateFunctionCalls(name, 'py')}`,
-      rust: `// HexLang → RS  ·  ${name}  (${hexCode.bin})\n  ${this._generateFunctionCalls(name, 'rs')}`,
-      go: `// HexLang → GO  ·  ${name}  (${hexCode.bin})\n  ${this._generateFunctionCalls(name, 'go')}`
+      javascript: `// HexLang → JS  ·  ${name}  (${hexCode.bin})\n  ${this._generateFunctionCalls(name, tags, 'js')}`,
+      python: `# HexLang → PY  ·  ${name}  (${hexCode.bin})\n  ${this._generateFunctionCalls(name, tags, 'py')}`,
+      rust: `// HexLang → RS  ·  ${name}  (${hexCode.bin})\n  ${this._generateFunctionCalls(name, tags, 'rs')}`,
+      go: `// HexLang → GO  ·  ${name}  (${hexCode.bin})\n  ${this._generateFunctionCalls(name, tags, 'go')}`
     };
   }
 
   /**
-   * 生成函数调用（简化版）
+   * 生成函数调用（依据当前卦的真实 tags，过滤为合法标识符）
    */
-  _generateFunctionCalls(name, lang) {
-    const tags = HEXAGRAMS[0].tags; // 简化：使用示例标签
-    const calls = tags.slice(0, 3).map(tag => {
-      const op = TAG_TO_OP[tag] || tag.toUpperCase();
+  _generateFunctionCalls(name, tags, lang) {
+    const ops = [...new Set(
+      (tags || [])
+        .map(tag => TAG_TO_OP[tag] || String(tag).toUpperCase())
+        .filter(op => /^[A-Za-z_][A-Za-z0-9_]*$/.test(op))
+    )];
+    if (ops.length === 0) return `    // 卦象 ${name} 无可映射操作码`;
+    const calls = ops.slice(0, 3).map(op => {
       switch(lang) {
         case 'js': return `    ${op.toLowerCase()}('${name}');`;
         case 'py': return `    ${op.toLowerCase()}('${name}')`;
@@ -234,7 +239,7 @@ export function createHex64Assistant(options = {}) {
 
       return llmClient.chat({
         messages,
-        tools: hexTool.getTools(),
+        tools: [hexTool.getSchema()],
         max_tokens: maxTokens,
         temperature
       });

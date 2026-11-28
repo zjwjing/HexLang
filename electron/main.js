@@ -2,6 +2,7 @@ import { app, BrowserWindow, ipcMain, shell } from 'electron';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { DesktopCore } from './desktop-core.js';
+import { isSafeExternalUrl } from './url-guard.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const core = new DesktopCore();
@@ -31,7 +32,17 @@ ipcMain.handle('hex64:stats', () => core.stats());
 
 ipcMain.handle('hex64:history', () => core.getHistory());
 
-ipcMain.handle('hex64:open-external', (_e, url) => shell.openExternal(url));
+// 只把协议白名单内的链接交给系统浏览器，拦截 file:// / smb:// / javascript: 等
+function openSafeExternal(url) {
+  if (!isSafeExternalUrl(url)) {
+    console.warn('[Hex64] 已拦截不安全的外部链接:', String(url).slice(0, 120));
+    return false;
+  }
+  shell.openExternal(url);
+  return true;
+}
+
+ipcMain.handle('hex64:open-external', (_e, url) => openSafeExternal(url));
 
 // ─── 窗口 ─────────────────────────────────────────────────────────
 function createWindow() {
@@ -55,7 +66,7 @@ function createWindow() {
 
   // 允许在 renderer 中打开外部链接（默认外置浏览器）
   win.webContents.setWindowOpenHandler(({ url }) => {
-    shell.openExternal(url);
+    openSafeExternal(url);
     return { action: 'deny' };
   });
 

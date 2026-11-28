@@ -1,6 +1,9 @@
 # deps
 node_modules/
 
+# local agent memory (not part of the distribution)
+.workbuddy/
+
 # OS
 .DS_Store
 Thumbs.db

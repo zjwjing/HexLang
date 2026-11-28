@@ -12,17 +12,24 @@ function hash(input) {
 }
 
 export class Hex64Engine {
-  constructor(database = HEXAGRAMS) {
+  constructor(database = HEXAGRAMS, options = {}) {
     this.db = database;
     // O(1) bin -> entry index, built once
     this.binIndex = new Map(database.map((e, i) => [e.bin, i]));
+    // Optional memoization for hot lookup path (bounded, LRU-lite eviction)
+    this.cacheSize = options.cacheSize ?? 0;
+    this._memo = new Map();
   }
 
   lookup(input) {
+    const key = typeof input === 'string' ? input : String(input);
+    if (this.cacheSize > 0 && this._memo.has(key)) {
+      return { ...this._memo.get(key) };
+    }
     const h = hash(input);
     const idx = h % 64;
     const entry = this.db[idx];
-    return {
+    const result = {
       index: idx,
       hash: h,
       bin: entry?.bin ?? '000000',
@@ -33,6 +40,14 @@ export class Hex64Engine {
       tags: entry?.tags ?? [],
       weight: entry?.weight ?? 0,
     };
+    if (this.cacheSize > 0) {
+      if (this._memo.size >= this.cacheSize) {
+        this._memo.delete(this._memo.keys().next().value); // evict oldest
+      }
+      this._memo.set(key, result);
+      return { ...result }; // never hand out the cached object itself
+    }
+    return result;
   }
 
   featureVector(input) {
@@ -258,6 +273,98 @@ export class Hex64Engine {
       resultBin,
       detail,
     };
+  }
+
+  // =====================================================================
+  // 计算能力扩展 (v1.3) — 以下均为新增方法，不改既有行为
+  // =====================================================================
+
+  /**
+   * 汉明距离：两个输入对应卦象的二进制差异位数 (0-6)。
+   * 用于相似度比较、异常检测、聚类前置计算。
+   */
+  distance(a, b) {
+    const bitsA = this.featureVector(a);
+    const bitsB = this.featureVector(b);
+    let d = 0;
+    for (let i = 0; i < 6; i++) if (bitsA[i] !== bitsB[i]) d++;
+    return d;
+  }
+
+  /**
+   * 点积：两个 6 维二值特征向量的内积 (0-6)。
+   */
+  dotProduct(a, b) {
+    const va = this.featureVector(a);
+    const vb = this.featureVector(b);
+    let dot = 0;
+    for (let i = 0; i < 6; i++) dot += va[i] * vb[i];
+    return dot;
+  }
+
+  /**
+   * 余弦相似度：6 维特征向量夹角余弦 (-1..1，二值向量恒在 0..1)。
+   * 两向量均为全 0 时返回 0（避免除零）。
+   */
+  similarity(a, b) {
+    const va = this.featureVector(a);
+    const vb = this.featureVector(b);
+    let dot = 0, normA = 0, normB = 0;
+    for (let i = 0; i < 6; i++) {
+      dot += va[i] * vb[i];
+      normA += va[i] * va[i];
+      normB += vb[i] * vb[i];
+    }
+    const denom = Math.sqrt(normA) * Math.sqrt(normB);
+    if (denom === 0) return 0;
+    // clamp to [0,1] to absorb floating-point drift (e.g. 1.0000000000000002)
+    const score = dot / denom;
+    return score > 1 ? 1 : score < 0 ? 0 : score;
+  }
+
+  /**
+   * 批量查询：一次遍历多个输入，返回 lookup 结果数组。
+   * 开启 cacheSize 时对重复输入可显著提速。
+   */
+  batchLookup(inputs) {
+    if (!Array.isArray(inputs)) throw new TypeError('inputs must be an array');
+    return inputs.map(input => this.lookup(input));
+  }
+
+  /**
+   * 批量运算：对多个输入执行同一 op，返回 resultBin 数组。
+   */
+  batchOperate(op, inputs, secondInput) {
+    if (!Array.isArray(inputs)) throw new TypeError('inputs must be an array');
+    return inputs.map(input => this.operate(op, input, secondInput).resultBin);
+  }
+
+  /**
+   * 批量距离：计算基准输入与一组输入的汉明距离。
+   */
+  batchDistance(base, inputs) {
+    if (!Array.isArray(inputs)) throw new TypeError('inputs must be an array');
+    return inputs.map(input => this.distance(base, input));
+  }
+
+  /**
+   * 卦象分布直方图：统计一组输入落在 64 卦的频次。
+   * 返回 { total, bins: { [index]: count }, top: [{index,name,count}] }。
+   */
+  distribution(inputs) {
+    if (!Array.isArray(inputs)) throw new TypeError('inputs must be an array');
+    const counts = new Map();
+    for (const input of inputs) {
+      const idx = this.lookup(input).index;
+      counts.set(idx, (counts.get(idx) || 0) + 1);
+    }
+    const bins = {};
+    for (const [idx, count] of counts) bins[idx] = count;
+    const top = [...counts.entries()]
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 10)
+      .map(([idx, count]) => ({ index: idx, name: this.db[idx]?.name ?? '未知', count }));
+    return { total: inputs.length, bins, top };
   }
 }
 

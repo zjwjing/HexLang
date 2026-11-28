@@ -137,9 +137,11 @@ class Hex64Encoder:
         Returns:
             互卦信息字典
         """
-        # 防御性编程：确保输入合法
-        assert len(bits) == 6, f"互卦计算需要6位二进制，实际传入 {len(bits)} 位"
-        assert all(b in (0, 1) for b in bits), f"爻位值必须为0或1，实际传入 {bits}"
+        # 防御性校验：显式异常在 python -O 下不会被剥离
+        if not isinstance(bits, (list, tuple)) or len(bits) != 6:
+            raise ValueError(f"互卦计算需要6位二进制，实际传入 {len(bits) if hasattr(bits, '__len__') else bits}")
+        if not all(b in (0, 1) for b in bits):
+            raise ValueError(f"爻位值必须为0或1，实际传入 {bits}")
 
         # 互卦二进制：下卦（二三四）+ 上卦（三四五）
         inter_bits = [bits[1], bits[2], bits[3], bits[2], bits[3], bits[4]]

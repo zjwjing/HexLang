@@ -213,7 +213,7 @@ process.stdin.on('data', chunk => {
             tools: {},
             resources: {},
           },
-          serverInfo: { name: 'hex64-mcp', version: '1.2.0' },
+          serverInfo: { name: 'hex64-mcp', version: '1.2.4' },
         });
         continue;
       }

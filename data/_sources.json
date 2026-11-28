@@ -41,6 +41,15 @@
       "fields": ["symbol", "base64_char", "decimal_value"],
       "attribution_required": false,
       "attribution_text": "Base64 mapping from qntm.org (public domain)"
+    },
+    "yijing_reference.json": {
+      "origin": "Zenodo record 23971953 (Chen, Yanfan) + HexLang derived trigram metadata",
+      "url": "https://zenodo.org/records/23971953",
+      "license": "CC0-1.0 (hexagram/line data) + MIT (trigram metadata)",
+      "description": "Structural YiJing reference: 8 trigrams, 64 hexagrams, 384 lines with najia/six-relatives/shi-ying, five-element attributes, eight-palace. No divination content.",
+      "fields": ["trigrams", "hexagrams", "lines", "orders", "meta.sources"],
+      "attribution_required": false,
+      "attribution_text": "Structural data from Zenodo 10.5281/zenodo.23971953 (CC0-1.0); see data/yijing_reference.json meta.sources"
     }
   },
   "hex_tags_registry": {

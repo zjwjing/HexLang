@@ -1,6 +1,6 @@
 # HexLang Security & Compliance
 
-> **Version: 1.0.0 | Last Updated: 2026-07-09**
+> **Version: 1.1.0 | Last Updated: 2026-11-28**
 
 ---
 
@@ -209,6 +209,23 @@ LoRA adapters (`adapters/hex64-v1/`) are trained on local data only. No user dat
 - All JS code is vanilla, no external npm dependencies for core
 - Model weights downloaded from ModelScope (verified HuggingFace mirror)
 
+### 6.4 Dependency Audit (2026-11-28)
+
+默认 npm 镜像（npmmirror）不支持 advisories 端点，`npm audit` 会失效。改用官方 registry 的专用脚本：
+
+| 命令 | 结果 |
+|------|------|
+| `npm run audit:prod` | **0 漏洞**（生产依赖干净） |
+| `npm run audit:deps` | **0 漏洞**（已修复，原 6 moderate 全部清除） |
+
+修复方式（2026-11-28 已完成）：
+
+- 用 `overrides` 将 `minimatch@^9` / `minimatch@^10` 精确钉到已修复的 `11.0.9`，不影响仍依赖旧函数式 API 的 `glob`、`filelist`、`dir-compare`、`@electron/asar`。
+- electron-builder 升到 `26.18.0`（未降级）。
+- 运行时声明抬到 **Node ≥20**；注意 Electron 43 自身的开发/构建环境要求 **Node ≥22.12**，发布打包请使用 22.12+。
+
+默认 npm 镜像（npmmirror）仍不支持 advisories 端点，审计必须用上述官方 registry 脚本。
+
 ---
 
 ## 7. Compliance Checklist
@@ -233,6 +250,31 @@ If you discover a security issue:
 2. Email: [security@hexlang.dev](mailto:security@hexlang.dev) *(placeholder)*
 3. Include steps to reproduce and potential impact
 4. Expect response within 7 business days
+
+---
+
+## 9. Runtime Hardening (2026-11-28)
+
+本轮针对全面审计中的 S1–S4 / Q1 项完成加固（实现与测试均已落地）：
+
+| 项 | 加固措施 | 验证 |
+|----|----------|------|
+| **S1 Electron 外链** | 新增 `electron/url-guard.js`，仅允许 `http:` / `https:` 且需有合法 host；IPC `hex64:open-external` 与 `setWindowOpenHandler` 统一走白名单，拦截 `file://` / `smb://` / `javascript:` 等协议 | `electron/url-guard.test.js` 5 项 |
+| **S2 API 暴露面** | 默认绑定 `127.0.0.1`；非本地绑定强制 `AUTH_REQUIRED=true` + `API_KEYS`，否则拒绝启动；`ALLOWED_ORIGINS` 可配置，非本地默认仅同源；Docker compose 同步改为强制密钥 | `examples/security-hardening.test.js` 7 项 |
+| **S3 密钥比较** | SHA-256 摘要 + `crypto.timingSafeEqual`，遍历全部密钥不提前退出；`?api_key=` 默认禁用（`ALLOW_QUERY_API_KEY=true` 才启用） | 同上 |
+| **S4 训练数据导出** | `bin/chat-server.mjs` 的 `TRAINING_DATA_KEY` 同样改为恒定时间比较 | 语法与既有测试回归 |
+| **Q1 Python 校验** | `_compute_inter_hex()` 的 `assert` 改为显式 `ValueError`，`python -O` 下不再被剥离 | 20 项 Python 测试 + `-O` 实测 |
+
+部署要求：**任何对局域网/公网暴露的 API 都必须配置 `AUTH_REQUIRED=true` 和 `API_KEYS`**，并显式设置 `ALLOWED_ORIGINS`；本项目默认面向本地使用，密钥不要放在 URL 查询参数中。
+
+### 9.1 cnb.cool 凭据轮换
+
+`cnb` CLI 只提供登录/状态查询，**没有令牌创建或吊销命令**；轮换必须在网页端完成：
+
+1. 打开 https://cnb.cool/-/profile/tokens （或头像 → 设置 → 访问令牌），新建令牌并只勾选所需最小权限。
+2. 在列表中找到已泄露/旧令牌并吊销。
+3. 同步更新本地与自动化配置：`CNB_ACCESS_TOKEN` / `CNB_TOKEN` 环境变量、Git 凭据管理器中 `cnb.cool` 条目、CI 的 secret 变量。
+4. 本地仓库 `origin` 已改为不含凭据的 `https://cnb.cool/zjwjing/HexLang.git`，无需再改 URL。
 
 ---
 

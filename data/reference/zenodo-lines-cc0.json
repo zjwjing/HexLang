@@ -1,0 +1,3861 @@
+{
+ "meta": {
+  "name": "I Ching hexagram dataset",
+  "version": "1.0.0",
+  "updated": "2026-11-05",
+  "source": "https://thehexagrams.com/iching-data/",
+  "license": "CC0-1.0",
+  "records": {
+   "hexagrams": 64,
+   "lines": 384
+  },
+  "notes": [
+   "binary is six characters, bottom line first; 1 = yang, 0 = yin.",
+   "shi_yao / ying_yao are 1-based line positions (1 = bottom).",
+   "six_relative is computed with the palace element as \"self\"; see /how-it-works/.",
+   "Six Gods (六神) are omitted: they depend on the day stem of the casting day."
+  ]
+ },
+ "lines": [
+  {
+   "king_wen": 1,
+   "position": 1,
+   "yin_yang": "yang",
+   "gan_zhi": "甲子",
+   "branch_element": "水",
+   "six_relative": "子孙",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 1,
+   "position": 2,
+   "yin_yang": "yang",
+   "gan_zhi": "甲寅",
+   "branch_element": "木",
+   "six_relative": "妻财",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 1,
+   "position": 3,
+   "yin_yang": "yang",
+   "gan_zhi": "甲辰",
+   "branch_element": "土",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": true
+  },
+  {
+   "king_wen": 1,
+   "position": 4,
+   "yin_yang": "yang",
+   "gan_zhi": "壬午",
+   "branch_element": "火",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 1,
+   "position": 5,
+   "yin_yang": "yang",
+   "gan_zhi": "壬申",
+   "branch_element": "金",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 1,
+   "position": 6,
+   "yin_yang": "yang",
+   "gan_zhi": "壬戌",
+   "branch_element": "土",
+   "six_relative": "父母",
+   "is_shi": true,
+   "is_ying": false
+  },
+  {
+   "king_wen": 2,
+   "position": 1,
+   "yin_yang": "yin",
+   "gan_zhi": "乙未",
+   "branch_element": "土",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 2,
+   "position": 2,
+   "yin_yang": "yin",
+   "gan_zhi": "乙巳",
+   "branch_element": "火",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 2,
+   "position": 3,
+   "yin_yang": "yin",
+   "gan_zhi": "乙卯",
+   "branch_element": "木",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": true
+  },
+  {
+   "king_wen": 2,
+   "position": 4,
+   "yin_yang": "yin",
+   "gan_zhi": "癸丑",
+   "branch_element": "土",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 2,
+   "position": 5,
+   "yin_yang": "yin",
+   "gan_zhi": "癸亥",
+   "branch_element": "水",
+   "six_relative": "妻财",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 2,
+   "position": 6,
+   "yin_yang": "yin",
+   "gan_zhi": "癸酉",
+   "branch_element": "金",
+   "six_relative": "子孙",
+   "is_shi": true,
+   "is_ying": false
+  },
+  {
+   "king_wen": 3,
+   "position": 1,
+   "yin_yang": "yang",
+   "gan_zhi": "庚子",
+   "branch_element": "水",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 3,
+   "position": 2,
+   "yin_yang": "yin",
+   "gan_zhi": "庚寅",
+   "branch_element": "木",
+   "six_relative": "子孙",
+   "is_shi": true,
+   "is_ying": false
+  },
+  {
+   "king_wen": 3,
+   "position": 3,
+   "yin_yang": "yin",
+   "gan_zhi": "庚辰",
+   "branch_element": "土",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 3,
+   "position": 4,
+   "yin_yang": "yin",
+   "gan_zhi": "戊申",
+   "branch_element": "金",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 3,
+   "position": 5,
+   "yin_yang": "yang",
+   "gan_zhi": "戊戌",
+   "branch_element": "土",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": true
+  },
+  {
+   "king_wen": 3,
+   "position": 6,
+   "yin_yang": "yin",
+   "gan_zhi": "戊子",
+   "branch_element": "水",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 4,
+   "position": 1,
+   "yin_yang": "yin",
+   "gan_zhi": "戊寅",
+   "branch_element": "木",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": true
+  },
+  {
+   "king_wen": 4,
+   "position": 2,
+   "yin_yang": "yang",
+   "gan_zhi": "戊辰",
+   "branch_element": "土",
+   "six_relative": "子孙",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 4,
+   "position": 3,
+   "yin_yang": "yin",
+   "gan_zhi": "戊午",
+   "branch_element": "火",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 4,
+   "position": 4,
+   "yin_yang": "yin",
+   "gan_zhi": "丙戌",
+   "branch_element": "土",
+   "six_relative": "子孙",
+   "is_shi": true,
+   "is_ying": false
+  },
+  {
+   "king_wen": 4,
+   "position": 5,
+   "yin_yang": "yin",
+   "gan_zhi": "丙子",
+   "branch_element": "水",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 4,
+   "position": 6,
+   "yin_yang": "yang",
+   "gan_zhi": "丙寅",
+   "branch_element": "木",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 5,
+   "position": 1,
+   "yin_yang": "yang",
+   "gan_zhi": "甲子",
+   "branch_element": "水",
+   "six_relative": "妻财",
+   "is_shi": false,
+   "is_ying": true
+  },
+  {
+   "king_wen": 5,
+   "position": 2,
+   "yin_yang": "yang",
+   "gan_zhi": "甲寅",
+   "branch_element": "木",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 5,
+   "position": 3,
+   "yin_yang": "yang",
+   "gan_zhi": "甲辰",
+   "branch_element": "土",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 5,
+   "position": 4,
+   "yin_yang": "yin",
+   "gan_zhi": "戊申",
+   "branch_element": "金",
+   "six_relative": "子孙",
+   "is_shi": true,
+   "is_ying": false
+  },
+  {
+   "king_wen": 5,
+   "position": 5,
+   "yin_yang": "yang",
+   "gan_zhi": "戊戌",
+   "branch_element": "土",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 5,
+   "position": 6,
+   "yin_yang": "yin",
+   "gan_zhi": "戊子",
+   "branch_element": "水",
+   "six_relative": "妻财",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 6,
+   "position": 1,
+   "yin_yang": "yin",
+   "gan_zhi": "戊寅",
+   "branch_element": "木",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": true
+  },
+  {
+   "king_wen": 6,
+   "position": 2,
+   "yin_yang": "yang",
+   "gan_zhi": "戊辰",
+   "branch_element": "土",
+   "six_relative": "子孙",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 6,
+   "position": 3,
+   "yin_yang": "yin",
+   "gan_zhi": "戊午",
+   "branch_element": "火",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 6,
+   "position": 4,
+   "yin_yang": "yang",
+   "gan_zhi": "壬午",
+   "branch_element": "火",
+   "six_relative": "兄弟",
+   "is_shi": true,
+   "is_ying": false
+  },
+  {
+   "king_wen": 6,
+   "position": 5,
+   "yin_yang": "yang",
+   "gan_zhi": "壬申",
+   "branch_element": "金",
+   "six_relative": "妻财",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 6,
+   "position": 6,
+   "yin_yang": "yang",
+   "gan_zhi": "壬戌",
+   "branch_element": "土",
+   "six_relative": "子孙",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 7,
+   "position": 1,
+   "yin_yang": "yin",
+   "gan_zhi": "戊寅",
+   "branch_element": "木",
+   "six_relative": "子孙",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 7,
+   "position": 2,
+   "yin_yang": "yang",
+   "gan_zhi": "戊辰",
+   "branch_element": "土",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 7,
+   "position": 3,
+   "yin_yang": "yin",
+   "gan_zhi": "戊午",
+   "branch_element": "火",
+   "six_relative": "妻财",
+   "is_shi": true,
+   "is_ying": false
+  },
+  {
+   "king_wen": 7,
+   "position": 4,
+   "yin_yang": "yin",
+   "gan_zhi": "癸丑",
+   "branch_element": "土",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 7,
+   "position": 5,
+   "yin_yang": "yin",
+   "gan_zhi": "癸亥",
+   "branch_element": "水",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 7,
+   "position": 6,
+   "yin_yang": "yin",
+   "gan_zhi": "癸酉",
+   "branch_element": "金",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": true
+  },
+  {
+   "king_wen": 8,
+   "position": 1,
+   "yin_yang": "yin",
+   "gan_zhi": "乙未",
+   "branch_element": "土",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 8,
+   "position": 2,
+   "yin_yang": "yin",
+   "gan_zhi": "乙巳",
+   "branch_element": "火",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 8,
+   "position": 3,
+   "yin_yang": "yin",
+   "gan_zhi": "乙卯",
+   "branch_element": "木",
+   "six_relative": "官鬼",
+   "is_shi": true,
+   "is_ying": false
+  },
+  {
+   "king_wen": 8,
+   "position": 4,
+   "yin_yang": "yin",
+   "gan_zhi": "戊申",
+   "branch_element": "金",
+   "six_relative": "子孙",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 8,
+   "position": 5,
+   "yin_yang": "yang",
+   "gan_zhi": "戊戌",
+   "branch_element": "土",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 8,
+   "position": 6,
+   "yin_yang": "yin",
+   "gan_zhi": "戊子",
+   "branch_element": "水",
+   "six_relative": "妻财",
+   "is_shi": false,
+   "is_ying": true
+  },
+  {
+   "king_wen": 9,
+   "position": 1,
+   "yin_yang": "yang",
+   "gan_zhi": "甲子",
+   "branch_element": "水",
+   "six_relative": "父母",
+   "is_shi": true,
+   "is_ying": false
+  },
+  {
+   "king_wen": 9,
+   "position": 2,
+   "yin_yang": "yang",
+   "gan_zhi": "甲寅",
+   "branch_element": "木",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 9,
+   "position": 3,
+   "yin_yang": "yang",
+   "gan_zhi": "甲辰",
+   "branch_element": "土",
+   "six_relative": "妻财",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 9,
+   "position": 4,
+   "yin_yang": "yin",
+   "gan_zhi": "辛未",
+   "branch_element": "土",
+   "six_relative": "妻财",
+   "is_shi": false,
+   "is_ying": true
+  },
+  {
+   "king_wen": 9,
+   "position": 5,
+   "yin_yang": "yang",
+   "gan_zhi": "辛巳",
+   "branch_element": "火",
+   "six_relative": "子孙",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 9,
+   "position": 6,
+   "yin_yang": "yang",
+   "gan_zhi": "辛卯",
+   "branch_element": "木",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 10,
+   "position": 1,
+   "yin_yang": "yang",
+   "gan_zhi": "丁巳",
+   "branch_element": "火",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 10,
+   "position": 2,
+   "yin_yang": "yang",
+   "gan_zhi": "丁卯",
+   "branch_element": "木",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": true
+  },
+  {
+   "king_wen": 10,
+   "position": 3,
+   "yin_yang": "yin",
+   "gan_zhi": "丁丑",
+   "branch_element": "土",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 10,
+   "position": 4,
+   "yin_yang": "yang",
+   "gan_zhi": "壬午",
+   "branch_element": "火",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 10,
+   "position": 5,
+   "yin_yang": "yang",
+   "gan_zhi": "壬申",
+   "branch_element": "金",
+   "six_relative": "子孙",
+   "is_shi": true,
+   "is_ying": false
+  },
+  {
+   "king_wen": 10,
+   "position": 6,
+   "yin_yang": "yang",
+   "gan_zhi": "壬戌",
+   "branch_element": "土",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 11,
+   "position": 1,
+   "yin_yang": "yang",
+   "gan_zhi": "甲子",
+   "branch_element": "水",
+   "six_relative": "妻财",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 11,
+   "position": 2,
+   "yin_yang": "yang",
+   "gan_zhi": "甲寅",
+   "branch_element": "木",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 11,
+   "position": 3,
+   "yin_yang": "yang",
+   "gan_zhi": "甲辰",
+   "branch_element": "土",
+   "six_relative": "兄弟",
+   "is_shi": true,
+   "is_ying": false
+  },
+  {
+   "king_wen": 11,
+   "position": 4,
+   "yin_yang": "yin",
+   "gan_zhi": "癸丑",
+   "branch_element": "土",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 11,
+   "position": 5,
+   "yin_yang": "yin",
+   "gan_zhi": "癸亥",
+   "branch_element": "水",
+   "six_relative": "妻财",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 11,
+   "position": 6,
+   "yin_yang": "yin",
+   "gan_zhi": "癸酉",
+   "branch_element": "金",
+   "six_relative": "子孙",
+   "is_shi": false,
+   "is_ying": true
+  },
+  {
+   "king_wen": 12,
+   "position": 1,
+   "yin_yang": "yin",
+   "gan_zhi": "乙未",
+   "branch_element": "土",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 12,
+   "position": 2,
+   "yin_yang": "yin",
+   "gan_zhi": "乙巳",
+   "branch_element": "火",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 12,
+   "position": 3,
+   "yin_yang": "yin",
+   "gan_zhi": "乙卯",
+   "branch_element": "木",
+   "six_relative": "妻财",
+   "is_shi": true,
+   "is_ying": false
+  },
+  {
+   "king_wen": 12,
+   "position": 4,
+   "yin_yang": "yang",
+   "gan_zhi": "壬午",
+   "branch_element": "火",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 12,
+   "position": 5,
+   "yin_yang": "yang",
+   "gan_zhi": "壬申",
+   "branch_element": "金",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 12,
+   "position": 6,
+   "yin_yang": "yang",
+   "gan_zhi": "壬戌",
+   "branch_element": "土",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": true
+  },
+  {
+   "king_wen": 13,
+   "position": 1,
+   "yin_yang": "yang",
+   "gan_zhi": "己卯",
+   "branch_element": "木",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 13,
+   "position": 2,
+   "yin_yang": "yin",
+   "gan_zhi": "己丑",
+   "branch_element": "土",
+   "six_relative": "子孙",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 13,
+   "position": 3,
+   "yin_yang": "yang",
+   "gan_zhi": "己亥",
+   "branch_element": "水",
+   "six_relative": "官鬼",
+   "is_shi": true,
+   "is_ying": false
+  },
+  {
+   "king_wen": 13,
+   "position": 4,
+   "yin_yang": "yang",
+   "gan_zhi": "壬午",
+   "branch_element": "火",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 13,
+   "position": 5,
+   "yin_yang": "yang",
+   "gan_zhi": "壬申",
+   "branch_element": "金",
+   "six_relative": "妻财",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 13,
+   "position": 6,
+   "yin_yang": "yang",
+   "gan_zhi": "壬戌",
+   "branch_element": "土",
+   "six_relative": "子孙",
+   "is_shi": false,
+   "is_ying": true
+  },
+  {
+   "king_wen": 14,
+   "position": 1,
+   "yin_yang": "yang",
+   "gan_zhi": "甲子",
+   "branch_element": "水",
+   "six_relative": "子孙",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 14,
+   "position": 2,
+   "yin_yang": "yang",
+   "gan_zhi": "甲寅",
+   "branch_element": "木",
+   "six_relative": "妻财",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 14,
+   "position": 3,
+   "yin_yang": "yang",
+   "gan_zhi": "甲辰",
+   "branch_element": "土",
+   "six_relative": "父母",
+   "is_shi": true,
+   "is_ying": false
+  },
+  {
+   "king_wen": 14,
+   "position": 4,
+   "yin_yang": "yang",
+   "gan_zhi": "己酉",
+   "branch_element": "金",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 14,
+   "position": 5,
+   "yin_yang": "yin",
+   "gan_zhi": "己未",
+   "branch_element": "土",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 14,
+   "position": 6,
+   "yin_yang": "yang",
+   "gan_zhi": "己巳",
+   "branch_element": "火",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": true
+  },
+  {
+   "king_wen": 15,
+   "position": 1,
+   "yin_yang": "yin",
+   "gan_zhi": "丙辰",
+   "branch_element": "土",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 15,
+   "position": 2,
+   "yin_yang": "yin",
+   "gan_zhi": "丙午",
+   "branch_element": "火",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": true
+  },
+  {
+   "king_wen": 15,
+   "position": 3,
+   "yin_yang": "yang",
+   "gan_zhi": "丙申",
+   "branch_element": "金",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 15,
+   "position": 4,
+   "yin_yang": "yin",
+   "gan_zhi": "癸丑",
+   "branch_element": "土",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 15,
+   "position": 5,
+   "yin_yang": "yin",
+   "gan_zhi": "癸亥",
+   "branch_element": "水",
+   "six_relative": "子孙",
+   "is_shi": true,
+   "is_ying": false
+  },
+  {
+   "king_wen": 15,
+   "position": 6,
+   "yin_yang": "yin",
+   "gan_zhi": "癸酉",
+   "branch_element": "金",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 16,
+   "position": 1,
+   "yin_yang": "yin",
+   "gan_zhi": "乙未",
+   "branch_element": "土",
+   "six_relative": "妻财",
+   "is_shi": true,
+   "is_ying": false
+  },
+  {
+   "king_wen": 16,
+   "position": 2,
+   "yin_yang": "yin",
+   "gan_zhi": "乙巳",
+   "branch_element": "火",
+   "six_relative": "子孙",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 16,
+   "position": 3,
+   "yin_yang": "yin",
+   "gan_zhi": "乙卯",
+   "branch_element": "木",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 16,
+   "position": 4,
+   "yin_yang": "yang",
+   "gan_zhi": "庚午",
+   "branch_element": "火",
+   "six_relative": "子孙",
+   "is_shi": false,
+   "is_ying": true
+  },
+  {
+   "king_wen": 16,
+   "position": 5,
+   "yin_yang": "yin",
+   "gan_zhi": "庚申",
+   "branch_element": "金",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 16,
+   "position": 6,
+   "yin_yang": "yin",
+   "gan_zhi": "庚戌",
+   "branch_element": "土",
+   "six_relative": "妻财",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 17,
+   "position": 1,
+   "yin_yang": "yang",
+   "gan_zhi": "庚子",
+   "branch_element": "水",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 17,
+   "position": 2,
+   "yin_yang": "yin",
+   "gan_zhi": "庚寅",
+   "branch_element": "木",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 17,
+   "position": 3,
+   "yin_yang": "yin",
+   "gan_zhi": "庚辰",
+   "branch_element": "土",
+   "six_relative": "妻财",
+   "is_shi": true,
+   "is_ying": false
+  },
+  {
+   "king_wen": 17,
+   "position": 4,
+   "yin_yang": "yang",
+   "gan_zhi": "丁亥",
+   "branch_element": "水",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 17,
+   "position": 5,
+   "yin_yang": "yang",
+   "gan_zhi": "丁酉",
+   "branch_element": "金",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 17,
+   "position": 6,
+   "yin_yang": "yin",
+   "gan_zhi": "丁未",
+   "branch_element": "土",
+   "six_relative": "妻财",
+   "is_shi": false,
+   "is_ying": true
+  },
+  {
+   "king_wen": 18,
+   "position": 1,
+   "yin_yang": "yin",
+   "gan_zhi": "辛丑",
+   "branch_element": "土",
+   "six_relative": "妻财",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 18,
+   "position": 2,
+   "yin_yang": "yang",
+   "gan_zhi": "辛亥",
+   "branch_element": "水",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 18,
+   "position": 3,
+   "yin_yang": "yang",
+   "gan_zhi": "辛酉",
+   "branch_element": "金",
+   "six_relative": "官鬼",
+   "is_shi": true,
+   "is_ying": false
+  },
+  {
+   "king_wen": 18,
+   "position": 4,
+   "yin_yang": "yin",
+   "gan_zhi": "丙戌",
+   "branch_element": "土",
+   "six_relative": "妻财",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 18,
+   "position": 5,
+   "yin_yang": "yin",
+   "gan_zhi": "丙子",
+   "branch_element": "水",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 18,
+   "position": 6,
+   "yin_yang": "yang",
+   "gan_zhi": "丙寅",
+   "branch_element": "木",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": true
+  },
+  {
+   "king_wen": 19,
+   "position": 1,
+   "yin_yang": "yang",
+   "gan_zhi": "丁巳",
+   "branch_element": "火",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 19,
+   "position": 2,
+   "yin_yang": "yang",
+   "gan_zhi": "丁卯",
+   "branch_element": "木",
+   "six_relative": "官鬼",
+   "is_shi": true,
+   "is_ying": false
+  },
+  {
+   "king_wen": 19,
+   "position": 3,
+   "yin_yang": "yin",
+   "gan_zhi": "丁丑",
+   "branch_element": "土",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 19,
+   "position": 4,
+   "yin_yang": "yin",
+   "gan_zhi": "癸丑",
+   "branch_element": "土",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 19,
+   "position": 5,
+   "yin_yang": "yin",
+   "gan_zhi": "癸亥",
+   "branch_element": "水",
+   "six_relative": "妻财",
+   "is_shi": false,
+   "is_ying": true
+  },
+  {
+   "king_wen": 19,
+   "position": 6,
+   "yin_yang": "yin",
+   "gan_zhi": "癸酉",
+   "branch_element": "金",
+   "six_relative": "子孙",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 20,
+   "position": 1,
+   "yin_yang": "yin",
+   "gan_zhi": "乙未",
+   "branch_element": "土",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": true
+  },
+  {
+   "king_wen": 20,
+   "position": 2,
+   "yin_yang": "yin",
+   "gan_zhi": "乙巳",
+   "branch_element": "火",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 20,
+   "position": 3,
+   "yin_yang": "yin",
+   "gan_zhi": "乙卯",
+   "branch_element": "木",
+   "six_relative": "妻财",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 20,
+   "position": 4,
+   "yin_yang": "yin",
+   "gan_zhi": "辛未",
+   "branch_element": "土",
+   "six_relative": "父母",
+   "is_shi": true,
+   "is_ying": false
+  },
+  {
+   "king_wen": 20,
+   "position": 5,
+   "yin_yang": "yang",
+   "gan_zhi": "辛巳",
+   "branch_element": "火",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 20,
+   "position": 6,
+   "yin_yang": "yang",
+   "gan_zhi": "辛卯",
+   "branch_element": "木",
+   "six_relative": "妻财",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 21,
+   "position": 1,
+   "yin_yang": "yang",
+   "gan_zhi": "庚子",
+   "branch_element": "水",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 21,
+   "position": 2,
+   "yin_yang": "yin",
+   "gan_zhi": "庚寅",
+   "branch_element": "木",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": true
+  },
+  {
+   "king_wen": 21,
+   "position": 3,
+   "yin_yang": "yin",
+   "gan_zhi": "庚辰",
+   "branch_element": "土",
+   "six_relative": "妻财",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 21,
+   "position": 4,
+   "yin_yang": "yang",
+   "gan_zhi": "己酉",
+   "branch_element": "金",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 21,
+   "position": 5,
+   "yin_yang": "yin",
+   "gan_zhi": "己未",
+   "branch_element": "土",
+   "six_relative": "妻财",
+   "is_shi": true,
+   "is_ying": false
+  },
+  {
+   "king_wen": 21,
+   "position": 6,
+   "yin_yang": "yang",
+   "gan_zhi": "己巳",
+   "branch_element": "火",
+   "six_relative": "子孙",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 22,
+   "position": 1,
+   "yin_yang": "yang",
+   "gan_zhi": "己卯",
+   "branch_element": "木",
+   "six_relative": "官鬼",
+   "is_shi": true,
+   "is_ying": false
+  },
+  {
+   "king_wen": 22,
+   "position": 2,
+   "yin_yang": "yin",
+   "gan_zhi": "己丑",
+   "branch_element": "土",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 22,
+   "position": 3,
+   "yin_yang": "yang",
+   "gan_zhi": "己亥",
+   "branch_element": "水",
+   "six_relative": "妻财",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 22,
+   "position": 4,
+   "yin_yang": "yin",
+   "gan_zhi": "丙戌",
+   "branch_element": "土",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": true
+  },
+  {
+   "king_wen": 22,
+   "position": 5,
+   "yin_yang": "yin",
+   "gan_zhi": "丙子",
+   "branch_element": "水",
+   "six_relative": "妻财",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 22,
+   "position": 6,
+   "yin_yang": "yang",
+   "gan_zhi": "丙寅",
+   "branch_element": "木",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 23,
+   "position": 1,
+   "yin_yang": "yin",
+   "gan_zhi": "乙未",
+   "branch_element": "土",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 23,
+   "position": 2,
+   "yin_yang": "yin",
+   "gan_zhi": "乙巳",
+   "branch_element": "火",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": true
+  },
+  {
+   "king_wen": 23,
+   "position": 3,
+   "yin_yang": "yin",
+   "gan_zhi": "乙卯",
+   "branch_element": "木",
+   "six_relative": "妻财",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 23,
+   "position": 4,
+   "yin_yang": "yin",
+   "gan_zhi": "丙戌",
+   "branch_element": "土",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 23,
+   "position": 5,
+   "yin_yang": "yin",
+   "gan_zhi": "丙子",
+   "branch_element": "水",
+   "six_relative": "子孙",
+   "is_shi": true,
+   "is_ying": false
+  },
+  {
+   "king_wen": 23,
+   "position": 6,
+   "yin_yang": "yang",
+   "gan_zhi": "丙寅",
+   "branch_element": "木",
+   "six_relative": "妻财",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 24,
+   "position": 1,
+   "yin_yang": "yang",
+   "gan_zhi": "庚子",
+   "branch_element": "水",
+   "six_relative": "妻财",
+   "is_shi": true,
+   "is_ying": false
+  },
+  {
+   "king_wen": 24,
+   "position": 2,
+   "yin_yang": "yin",
+   "gan_zhi": "庚寅",
+   "branch_element": "木",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 24,
+   "position": 3,
+   "yin_yang": "yin",
+   "gan_zhi": "庚辰",
+   "branch_element": "土",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 24,
+   "position": 4,
+   "yin_yang": "yin",
+   "gan_zhi": "癸丑",
+   "branch_element": "土",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": true
+  },
+  {
+   "king_wen": 24,
+   "position": 5,
+   "yin_yang": "yin",
+   "gan_zhi": "癸亥",
+   "branch_element": "水",
+   "six_relative": "妻财",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 24,
+   "position": 6,
+   "yin_yang": "yin",
+   "gan_zhi": "癸酉",
+   "branch_element": "金",
+   "six_relative": "子孙",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 25,
+   "position": 1,
+   "yin_yang": "yang",
+   "gan_zhi": "庚子",
+   "branch_element": "水",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": true
+  },
+  {
+   "king_wen": 25,
+   "position": 2,
+   "yin_yang": "yin",
+   "gan_zhi": "庚寅",
+   "branch_element": "木",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 25,
+   "position": 3,
+   "yin_yang": "yin",
+   "gan_zhi": "庚辰",
+   "branch_element": "土",
+   "six_relative": "妻财",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 25,
+   "position": 4,
+   "yin_yang": "yang",
+   "gan_zhi": "壬午",
+   "branch_element": "火",
+   "six_relative": "子孙",
+   "is_shi": true,
+   "is_ying": false
+  },
+  {
+   "king_wen": 25,
+   "position": 5,
+   "yin_yang": "yang",
+   "gan_zhi": "壬申",
+   "branch_element": "金",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 25,
+   "position": 6,
+   "yin_yang": "yang",
+   "gan_zhi": "壬戌",
+   "branch_element": "土",
+   "six_relative": "妻财",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 26,
+   "position": 1,
+   "yin_yang": "yang",
+   "gan_zhi": "甲子",
+   "branch_element": "水",
+   "six_relative": "妻财",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 26,
+   "position": 2,
+   "yin_yang": "yang",
+   "gan_zhi": "甲寅",
+   "branch_element": "木",
+   "six_relative": "官鬼",
+   "is_shi": true,
+   "is_ying": false
+  },
+  {
+   "king_wen": 26,
+   "position": 3,
+   "yin_yang": "yang",
+   "gan_zhi": "甲辰",
+   "branch_element": "土",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 26,
+   "position": 4,
+   "yin_yang": "yin",
+   "gan_zhi": "丙戌",
+   "branch_element": "土",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 26,
+   "position": 5,
+   "yin_yang": "yin",
+   "gan_zhi": "丙子",
+   "branch_element": "水",
+   "six_relative": "妻财",
+   "is_shi": false,
+   "is_ying": true
+  },
+  {
+   "king_wen": 26,
+   "position": 6,
+   "yin_yang": "yang",
+   "gan_zhi": "丙寅",
+   "branch_element": "木",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 27,
+   "position": 1,
+   "yin_yang": "yang",
+   "gan_zhi": "庚子",
+   "branch_element": "水",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": true
+  },
+  {
+   "king_wen": 27,
+   "position": 2,
+   "yin_yang": "yin",
+   "gan_zhi": "庚寅",
+   "branch_element": "木",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 27,
+   "position": 3,
+   "yin_yang": "yin",
+   "gan_zhi": "庚辰",
+   "branch_element": "土",
+   "six_relative": "妻财",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 27,
+   "position": 4,
+   "yin_yang": "yin",
+   "gan_zhi": "丙戌",
+   "branch_element": "土",
+   "six_relative": "妻财",
+   "is_shi": true,
+   "is_ying": false
+  },
+  {
+   "king_wen": 27,
+   "position": 5,
+   "yin_yang": "yin",
+   "gan_zhi": "丙子",
+   "branch_element": "水",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 27,
+   "position": 6,
+   "yin_yang": "yang",
+   "gan_zhi": "丙寅",
+   "branch_element": "木",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 28,
+   "position": 1,
+   "yin_yang": "yin",
+   "gan_zhi": "辛丑",
+   "branch_element": "土",
+   "six_relative": "妻财",
+   "is_shi": false,
+   "is_ying": true
+  },
+  {
+   "king_wen": 28,
+   "position": 2,
+   "yin_yang": "yang",
+   "gan_zhi": "辛亥",
+   "branch_element": "水",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 28,
+   "position": 3,
+   "yin_yang": "yang",
+   "gan_zhi": "辛酉",
+   "branch_element": "金",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 28,
+   "position": 4,
+   "yin_yang": "yang",
+   "gan_zhi": "丁亥",
+   "branch_element": "水",
+   "six_relative": "父母",
+   "is_shi": true,
+   "is_ying": false
+  },
+  {
+   "king_wen": 28,
+   "position": 5,
+   "yin_yang": "yang",
+   "gan_zhi": "丁酉",
+   "branch_element": "金",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 28,
+   "position": 6,
+   "yin_yang": "yin",
+   "gan_zhi": "丁未",
+   "branch_element": "土",
+   "six_relative": "妻财",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 29,
+   "position": 1,
+   "yin_yang": "yin",
+   "gan_zhi": "戊寅",
+   "branch_element": "木",
+   "six_relative": "子孙",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 29,
+   "position": 2,
+   "yin_yang": "yang",
+   "gan_zhi": "戊辰",
+   "branch_element": "土",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 29,
+   "position": 3,
+   "yin_yang": "yin",
+   "gan_zhi": "戊午",
+   "branch_element": "火",
+   "six_relative": "妻财",
+   "is_shi": false,
+   "is_ying": true
+  },
+  {
+   "king_wen": 29,
+   "position": 4,
+   "yin_yang": "yin",
+   "gan_zhi": "戊申",
+   "branch_element": "金",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 29,
+   "position": 5,
+   "yin_yang": "yang",
+   "gan_zhi": "戊戌",
+   "branch_element": "土",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 29,
+   "position": 6,
+   "yin_yang": "yin",
+   "gan_zhi": "戊子",
+   "branch_element": "水",
+   "six_relative": "兄弟",
+   "is_shi": true,
+   "is_ying": false
+  },
+  {
+   "king_wen": 30,
+   "position": 1,
+   "yin_yang": "yang",
+   "gan_zhi": "己卯",
+   "branch_element": "木",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 30,
+   "position": 2,
+   "yin_yang": "yin",
+   "gan_zhi": "己丑",
+   "branch_element": "土",
+   "six_relative": "子孙",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 30,
+   "position": 3,
+   "yin_yang": "yang",
+   "gan_zhi": "己亥",
+   "branch_element": "水",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": true
+  },
+  {
+   "king_wen": 30,
+   "position": 4,
+   "yin_yang": "yang",
+   "gan_zhi": "己酉",
+   "branch_element": "金",
+   "six_relative": "妻财",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 30,
+   "position": 5,
+   "yin_yang": "yin",
+   "gan_zhi": "己未",
+   "branch_element": "土",
+   "six_relative": "子孙",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 30,
+   "position": 6,
+   "yin_yang": "yang",
+   "gan_zhi": "己巳",
+   "branch_element": "火",
+   "six_relative": "兄弟",
+   "is_shi": true,
+   "is_ying": false
+  },
+  {
+   "king_wen": 31,
+   "position": 1,
+   "yin_yang": "yin",
+   "gan_zhi": "丙辰",
+   "branch_element": "土",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 31,
+   "position": 2,
+   "yin_yang": "yin",
+   "gan_zhi": "丙午",
+   "branch_element": "火",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 31,
+   "position": 3,
+   "yin_yang": "yang",
+   "gan_zhi": "丙申",
+   "branch_element": "金",
+   "six_relative": "兄弟",
+   "is_shi": true,
+   "is_ying": false
+  },
+  {
+   "king_wen": 31,
+   "position": 4,
+   "yin_yang": "yang",
+   "gan_zhi": "丁亥",
+   "branch_element": "水",
+   "six_relative": "子孙",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 31,
+   "position": 5,
+   "yin_yang": "yang",
+   "gan_zhi": "丁酉",
+   "branch_element": "金",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 31,
+   "position": 6,
+   "yin_yang": "yin",
+   "gan_zhi": "丁未",
+   "branch_element": "土",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": true
+  },
+  {
+   "king_wen": 32,
+   "position": 1,
+   "yin_yang": "yin",
+   "gan_zhi": "辛丑",
+   "branch_element": "土",
+   "six_relative": "妻财",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 32,
+   "position": 2,
+   "yin_yang": "yang",
+   "gan_zhi": "辛亥",
+   "branch_element": "水",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 32,
+   "position": 3,
+   "yin_yang": "yang",
+   "gan_zhi": "辛酉",
+   "branch_element": "金",
+   "six_relative": "官鬼",
+   "is_shi": true,
+   "is_ying": false
+  },
+  {
+   "king_wen": 32,
+   "position": 4,
+   "yin_yang": "yang",
+   "gan_zhi": "庚午",
+   "branch_element": "火",
+   "six_relative": "子孙",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 32,
+   "position": 5,
+   "yin_yang": "yin",
+   "gan_zhi": "庚申",
+   "branch_element": "金",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 32,
+   "position": 6,
+   "yin_yang": "yin",
+   "gan_zhi": "庚戌",
+   "branch_element": "土",
+   "six_relative": "妻财",
+   "is_shi": false,
+   "is_ying": true
+  },
+  {
+   "king_wen": 33,
+   "position": 1,
+   "yin_yang": "yin",
+   "gan_zhi": "丙辰",
+   "branch_element": "土",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 33,
+   "position": 2,
+   "yin_yang": "yin",
+   "gan_zhi": "丙午",
+   "branch_element": "火",
+   "six_relative": "官鬼",
+   "is_shi": true,
+   "is_ying": false
+  },
+  {
+   "king_wen": 33,
+   "position": 3,
+   "yin_yang": "yang",
+   "gan_zhi": "丙申",
+   "branch_element": "金",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 33,
+   "position": 4,
+   "yin_yang": "yang",
+   "gan_zhi": "壬午",
+   "branch_element": "火",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 33,
+   "position": 5,
+   "yin_yang": "yang",
+   "gan_zhi": "壬申",
+   "branch_element": "金",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": true
+  },
+  {
+   "king_wen": 33,
+   "position": 6,
+   "yin_yang": "yang",
+   "gan_zhi": "壬戌",
+   "branch_element": "土",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 34,
+   "position": 1,
+   "yin_yang": "yang",
+   "gan_zhi": "甲子",
+   "branch_element": "水",
+   "six_relative": "妻财",
+   "is_shi": false,
+   "is_ying": true
+  },
+  {
+   "king_wen": 34,
+   "position": 2,
+   "yin_yang": "yang",
+   "gan_zhi": "甲寅",
+   "branch_element": "木",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 34,
+   "position": 3,
+   "yin_yang": "yang",
+   "gan_zhi": "甲辰",
+   "branch_element": "土",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 34,
+   "position": 4,
+   "yin_yang": "yang",
+   "gan_zhi": "庚午",
+   "branch_element": "火",
+   "six_relative": "父母",
+   "is_shi": true,
+   "is_ying": false
+  },
+  {
+   "king_wen": 34,
+   "position": 5,
+   "yin_yang": "yin",
+   "gan_zhi": "庚申",
+   "branch_element": "金",
+   "six_relative": "子孙",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 34,
+   "position": 6,
+   "yin_yang": "yin",
+   "gan_zhi": "庚戌",
+   "branch_element": "土",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 35,
+   "position": 1,
+   "yin_yang": "yin",
+   "gan_zhi": "乙未",
+   "branch_element": "土",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": true
+  },
+  {
+   "king_wen": 35,
+   "position": 2,
+   "yin_yang": "yin",
+   "gan_zhi": "乙巳",
+   "branch_element": "火",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 35,
+   "position": 3,
+   "yin_yang": "yin",
+   "gan_zhi": "乙卯",
+   "branch_element": "木",
+   "six_relative": "妻财",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 35,
+   "position": 4,
+   "yin_yang": "yang",
+   "gan_zhi": "己酉",
+   "branch_element": "金",
+   "six_relative": "兄弟",
+   "is_shi": true,
+   "is_ying": false
+  },
+  {
+   "king_wen": 35,
+   "position": 5,
+   "yin_yang": "yin",
+   "gan_zhi": "己未",
+   "branch_element": "土",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 35,
+   "position": 6,
+   "yin_yang": "yang",
+   "gan_zhi": "己巳",
+   "branch_element": "火",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 36,
+   "position": 1,
+   "yin_yang": "yang",
+   "gan_zhi": "己卯",
+   "branch_element": "木",
+   "six_relative": "子孙",
+   "is_shi": false,
+   "is_ying": true
+  },
+  {
+   "king_wen": 36,
+   "position": 2,
+   "yin_yang": "yin",
+   "gan_zhi": "己丑",
+   "branch_element": "土",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 36,
+   "position": 3,
+   "yin_yang": "yang",
+   "gan_zhi": "己亥",
+   "branch_element": "水",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 36,
+   "position": 4,
+   "yin_yang": "yin",
+   "gan_zhi": "癸丑",
+   "branch_element": "土",
+   "six_relative": "官鬼",
+   "is_shi": true,
+   "is_ying": false
+  },
+  {
+   "king_wen": 36,
+   "position": 5,
+   "yin_yang": "yin",
+   "gan_zhi": "癸亥",
+   "branch_element": "水",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 36,
+   "position": 6,
+   "yin_yang": "yin",
+   "gan_zhi": "癸酉",
+   "branch_element": "金",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 37,
+   "position": 1,
+   "yin_yang": "yang",
+   "gan_zhi": "己卯",
+   "branch_element": "木",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 37,
+   "position": 2,
+   "yin_yang": "yin",
+   "gan_zhi": "己丑",
+   "branch_element": "土",
+   "six_relative": "妻财",
+   "is_shi": true,
+   "is_ying": false
+  },
+  {
+   "king_wen": 37,
+   "position": 3,
+   "yin_yang": "yang",
+   "gan_zhi": "己亥",
+   "branch_element": "水",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 37,
+   "position": 4,
+   "yin_yang": "yin",
+   "gan_zhi": "辛未",
+   "branch_element": "土",
+   "six_relative": "妻财",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 37,
+   "position": 5,
+   "yin_yang": "yang",
+   "gan_zhi": "辛巳",
+   "branch_element": "火",
+   "six_relative": "子孙",
+   "is_shi": false,
+   "is_ying": true
+  },
+  {
+   "king_wen": 37,
+   "position": 6,
+   "yin_yang": "yang",
+   "gan_zhi": "辛卯",
+   "branch_element": "木",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 38,
+   "position": 1,
+   "yin_yang": "yang",
+   "gan_zhi": "丁巳",
+   "branch_element": "火",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": true
+  },
+  {
+   "king_wen": 38,
+   "position": 2,
+   "yin_yang": "yang",
+   "gan_zhi": "丁卯",
+   "branch_element": "木",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 38,
+   "position": 3,
+   "yin_yang": "yin",
+   "gan_zhi": "丁丑",
+   "branch_element": "土",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 38,
+   "position": 4,
+   "yin_yang": "yang",
+   "gan_zhi": "己酉",
+   "branch_element": "金",
+   "six_relative": "子孙",
+   "is_shi": true,
+   "is_ying": false
+  },
+  {
+   "king_wen": 38,
+   "position": 5,
+   "yin_yang": "yin",
+   "gan_zhi": "己未",
+   "branch_element": "土",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 38,
+   "position": 6,
+   "yin_yang": "yang",
+   "gan_zhi": "己巳",
+   "branch_element": "火",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 39,
+   "position": 1,
+   "yin_yang": "yin",
+   "gan_zhi": "丙辰",
+   "branch_element": "土",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": true
+  },
+  {
+   "king_wen": 39,
+   "position": 2,
+   "yin_yang": "yin",
+   "gan_zhi": "丙午",
+   "branch_element": "火",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 39,
+   "position": 3,
+   "yin_yang": "yang",
+   "gan_zhi": "丙申",
+   "branch_element": "金",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 39,
+   "position": 4,
+   "yin_yang": "yin",
+   "gan_zhi": "戊申",
+   "branch_element": "金",
+   "six_relative": "兄弟",
+   "is_shi": true,
+   "is_ying": false
+  },
+  {
+   "king_wen": 39,
+   "position": 5,
+   "yin_yang": "yang",
+   "gan_zhi": "戊戌",
+   "branch_element": "土",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 39,
+   "position": 6,
+   "yin_yang": "yin",
+   "gan_zhi": "戊子",
+   "branch_element": "水",
+   "six_relative": "子孙",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 40,
+   "position": 1,
+   "yin_yang": "yin",
+   "gan_zhi": "戊寅",
+   "branch_element": "木",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 40,
+   "position": 2,
+   "yin_yang": "yang",
+   "gan_zhi": "戊辰",
+   "branch_element": "土",
+   "six_relative": "妻财",
+   "is_shi": true,
+   "is_ying": false
+  },
+  {
+   "king_wen": 40,
+   "position": 3,
+   "yin_yang": "yin",
+   "gan_zhi": "戊午",
+   "branch_element": "火",
+   "six_relative": "子孙",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 40,
+   "position": 4,
+   "yin_yang": "yang",
+   "gan_zhi": "庚午",
+   "branch_element": "火",
+   "six_relative": "子孙",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 40,
+   "position": 5,
+   "yin_yang": "yin",
+   "gan_zhi": "庚申",
+   "branch_element": "金",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": true
+  },
+  {
+   "king_wen": 40,
+   "position": 6,
+   "yin_yang": "yin",
+   "gan_zhi": "庚戌",
+   "branch_element": "土",
+   "six_relative": "妻财",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 41,
+   "position": 1,
+   "yin_yang": "yang",
+   "gan_zhi": "丁巳",
+   "branch_element": "火",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 41,
+   "position": 2,
+   "yin_yang": "yang",
+   "gan_zhi": "丁卯",
+   "branch_element": "木",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 41,
+   "position": 3,
+   "yin_yang": "yin",
+   "gan_zhi": "丁丑",
+   "branch_element": "土",
+   "six_relative": "兄弟",
+   "is_shi": true,
+   "is_ying": false
+  },
+  {
+   "king_wen": 41,
+   "position": 4,
+   "yin_yang": "yin",
+   "gan_zhi": "丙戌",
+   "branch_element": "土",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 41,
+   "position": 5,
+   "yin_yang": "yin",
+   "gan_zhi": "丙子",
+   "branch_element": "水",
+   "six_relative": "妻财",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 41,
+   "position": 6,
+   "yin_yang": "yang",
+   "gan_zhi": "丙寅",
+   "branch_element": "木",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": true
+  },
+  {
+   "king_wen": 42,
+   "position": 1,
+   "yin_yang": "yang",
+   "gan_zhi": "庚子",
+   "branch_element": "水",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 42,
+   "position": 2,
+   "yin_yang": "yin",
+   "gan_zhi": "庚寅",
+   "branch_element": "木",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 42,
+   "position": 3,
+   "yin_yang": "yin",
+   "gan_zhi": "庚辰",
+   "branch_element": "土",
+   "six_relative": "妻财",
+   "is_shi": true,
+   "is_ying": false
+  },
+  {
+   "king_wen": 42,
+   "position": 4,
+   "yin_yang": "yin",
+   "gan_zhi": "辛未",
+   "branch_element": "土",
+   "six_relative": "妻财",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 42,
+   "position": 5,
+   "yin_yang": "yang",
+   "gan_zhi": "辛巳",
+   "branch_element": "火",
+   "six_relative": "子孙",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 42,
+   "position": 6,
+   "yin_yang": "yang",
+   "gan_zhi": "辛卯",
+   "branch_element": "木",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": true
+  },
+  {
+   "king_wen": 43,
+   "position": 1,
+   "yin_yang": "yang",
+   "gan_zhi": "甲子",
+   "branch_element": "水",
+   "six_relative": "妻财",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 43,
+   "position": 2,
+   "yin_yang": "yang",
+   "gan_zhi": "甲寅",
+   "branch_element": "木",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": true
+  },
+  {
+   "king_wen": 43,
+   "position": 3,
+   "yin_yang": "yang",
+   "gan_zhi": "甲辰",
+   "branch_element": "土",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 43,
+   "position": 4,
+   "yin_yang": "yang",
+   "gan_zhi": "丁亥",
+   "branch_element": "水",
+   "six_relative": "妻财",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 43,
+   "position": 5,
+   "yin_yang": "yang",
+   "gan_zhi": "丁酉",
+   "branch_element": "金",
+   "six_relative": "子孙",
+   "is_shi": true,
+   "is_ying": false
+  },
+  {
+   "king_wen": 43,
+   "position": 6,
+   "yin_yang": "yin",
+   "gan_zhi": "丁未",
+   "branch_element": "土",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 44,
+   "position": 1,
+   "yin_yang": "yin",
+   "gan_zhi": "辛丑",
+   "branch_element": "土",
+   "six_relative": "父母",
+   "is_shi": true,
+   "is_ying": false
+  },
+  {
+   "king_wen": 44,
+   "position": 2,
+   "yin_yang": "yang",
+   "gan_zhi": "辛亥",
+   "branch_element": "水",
+   "six_relative": "子孙",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 44,
+   "position": 3,
+   "yin_yang": "yang",
+   "gan_zhi": "辛酉",
+   "branch_element": "金",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 44,
+   "position": 4,
+   "yin_yang": "yang",
+   "gan_zhi": "壬午",
+   "branch_element": "火",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": true
+  },
+  {
+   "king_wen": 44,
+   "position": 5,
+   "yin_yang": "yang",
+   "gan_zhi": "壬申",
+   "branch_element": "金",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 44,
+   "position": 6,
+   "yin_yang": "yang",
+   "gan_zhi": "壬戌",
+   "branch_element": "土",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 45,
+   "position": 1,
+   "yin_yang": "yin",
+   "gan_zhi": "乙未",
+   "branch_element": "土",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 45,
+   "position": 2,
+   "yin_yang": "yin",
+   "gan_zhi": "乙巳",
+   "branch_element": "火",
+   "six_relative": "官鬼",
+   "is_shi": true,
+   "is_ying": false
+  },
+  {
+   "king_wen": 45,
+   "position": 3,
+   "yin_yang": "yin",
+   "gan_zhi": "乙卯",
+   "branch_element": "木",
+   "six_relative": "妻财",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 45,
+   "position": 4,
+   "yin_yang": "yang",
+   "gan_zhi": "丁亥",
+   "branch_element": "水",
+   "six_relative": "子孙",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 45,
+   "position": 5,
+   "yin_yang": "yang",
+   "gan_zhi": "丁酉",
+   "branch_element": "金",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": true
+  },
+  {
+   "king_wen": 45,
+   "position": 6,
+   "yin_yang": "yin",
+   "gan_zhi": "丁未",
+   "branch_element": "土",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 46,
+   "position": 1,
+   "yin_yang": "yin",
+   "gan_zhi": "辛丑",
+   "branch_element": "土",
+   "six_relative": "妻财",
+   "is_shi": false,
+   "is_ying": true
+  },
+  {
+   "king_wen": 46,
+   "position": 2,
+   "yin_yang": "yang",
+   "gan_zhi": "辛亥",
+   "branch_element": "水",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 46,
+   "position": 3,
+   "yin_yang": "yang",
+   "gan_zhi": "辛酉",
+   "branch_element": "金",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 46,
+   "position": 4,
+   "yin_yang": "yin",
+   "gan_zhi": "癸丑",
+   "branch_element": "土",
+   "six_relative": "妻财",
+   "is_shi": true,
+   "is_ying": false
+  },
+  {
+   "king_wen": 46,
+   "position": 5,
+   "yin_yang": "yin",
+   "gan_zhi": "癸亥",
+   "branch_element": "水",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 46,
+   "position": 6,
+   "yin_yang": "yin",
+   "gan_zhi": "癸酉",
+   "branch_element": "金",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 47,
+   "position": 1,
+   "yin_yang": "yin",
+   "gan_zhi": "戊寅",
+   "branch_element": "木",
+   "six_relative": "妻财",
+   "is_shi": true,
+   "is_ying": false
+  },
+  {
+   "king_wen": 47,
+   "position": 2,
+   "yin_yang": "yang",
+   "gan_zhi": "戊辰",
+   "branch_element": "土",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 47,
+   "position": 3,
+   "yin_yang": "yin",
+   "gan_zhi": "戊午",
+   "branch_element": "火",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 47,
+   "position": 4,
+   "yin_yang": "yang",
+   "gan_zhi": "丁亥",
+   "branch_element": "水",
+   "six_relative": "子孙",
+   "is_shi": false,
+   "is_ying": true
+  },
+  {
+   "king_wen": 47,
+   "position": 5,
+   "yin_yang": "yang",
+   "gan_zhi": "丁酉",
+   "branch_element": "金",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 47,
+   "position": 6,
+   "yin_yang": "yin",
+   "gan_zhi": "丁未",
+   "branch_element": "土",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 48,
+   "position": 1,
+   "yin_yang": "yin",
+   "gan_zhi": "辛丑",
+   "branch_element": "土",
+   "six_relative": "妻财",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 48,
+   "position": 2,
+   "yin_yang": "yang",
+   "gan_zhi": "辛亥",
+   "branch_element": "水",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": true
+  },
+  {
+   "king_wen": 48,
+   "position": 3,
+   "yin_yang": "yang",
+   "gan_zhi": "辛酉",
+   "branch_element": "金",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 48,
+   "position": 4,
+   "yin_yang": "yin",
+   "gan_zhi": "戊申",
+   "branch_element": "金",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 48,
+   "position": 5,
+   "yin_yang": "yang",
+   "gan_zhi": "戊戌",
+   "branch_element": "土",
+   "six_relative": "妻财",
+   "is_shi": true,
+   "is_ying": false
+  },
+  {
+   "king_wen": 48,
+   "position": 6,
+   "yin_yang": "yin",
+   "gan_zhi": "戊子",
+   "branch_element": "水",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 49,
+   "position": 1,
+   "yin_yang": "yang",
+   "gan_zhi": "己卯",
+   "branch_element": "木",
+   "six_relative": "子孙",
+   "is_shi": false,
+   "is_ying": true
+  },
+  {
+   "king_wen": 49,
+   "position": 2,
+   "yin_yang": "yin",
+   "gan_zhi": "己丑",
+   "branch_element": "土",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 49,
+   "position": 3,
+   "yin_yang": "yang",
+   "gan_zhi": "己亥",
+   "branch_element": "水",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 49,
+   "position": 4,
+   "yin_yang": "yang",
+   "gan_zhi": "丁亥",
+   "branch_element": "水",
+   "six_relative": "兄弟",
+   "is_shi": true,
+   "is_ying": false
+  },
+  {
+   "king_wen": 49,
+   "position": 5,
+   "yin_yang": "yang",
+   "gan_zhi": "丁酉",
+   "branch_element": "金",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 49,
+   "position": 6,
+   "yin_yang": "yin",
+   "gan_zhi": "丁未",
+   "branch_element": "土",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 50,
+   "position": 1,
+   "yin_yang": "yin",
+   "gan_zhi": "辛丑",
+   "branch_element": "土",
+   "six_relative": "子孙",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 50,
+   "position": 2,
+   "yin_yang": "yang",
+   "gan_zhi": "辛亥",
+   "branch_element": "水",
+   "six_relative": "官鬼",
+   "is_shi": true,
+   "is_ying": false
+  },
+  {
+   "king_wen": 50,
+   "position": 3,
+   "yin_yang": "yang",
+   "gan_zhi": "辛酉",
+   "branch_element": "金",
+   "six_relative": "妻财",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 50,
+   "position": 4,
+   "yin_yang": "yang",
+   "gan_zhi": "己酉",
+   "branch_element": "金",
+   "six_relative": "妻财",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 50,
+   "position": 5,
+   "yin_yang": "yin",
+   "gan_zhi": "己未",
+   "branch_element": "土",
+   "six_relative": "子孙",
+   "is_shi": false,
+   "is_ying": true
+  },
+  {
+   "king_wen": 50,
+   "position": 6,
+   "yin_yang": "yang",
+   "gan_zhi": "己巳",
+   "branch_element": "火",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 51,
+   "position": 1,
+   "yin_yang": "yang",
+   "gan_zhi": "庚子",
+   "branch_element": "水",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 51,
+   "position": 2,
+   "yin_yang": "yin",
+   "gan_zhi": "庚寅",
+   "branch_element": "木",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 51,
+   "position": 3,
+   "yin_yang": "yin",
+   "gan_zhi": "庚辰",
+   "branch_element": "土",
+   "six_relative": "妻财",
+   "is_shi": false,
+   "is_ying": true
+  },
+  {
+   "king_wen": 51,
+   "position": 4,
+   "yin_yang": "yang",
+   "gan_zhi": "庚午",
+   "branch_element": "火",
+   "six_relative": "子孙",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 51,
+   "position": 5,
+   "yin_yang": "yin",
+   "gan_zhi": "庚申",
+   "branch_element": "金",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 51,
+   "position": 6,
+   "yin_yang": "yin",
+   "gan_zhi": "庚戌",
+   "branch_element": "土",
+   "six_relative": "妻财",
+   "is_shi": true,
+   "is_ying": false
+  },
+  {
+   "king_wen": 52,
+   "position": 1,
+   "yin_yang": "yin",
+   "gan_zhi": "丙辰",
+   "branch_element": "土",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 52,
+   "position": 2,
+   "yin_yang": "yin",
+   "gan_zhi": "丙午",
+   "branch_element": "火",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 52,
+   "position": 3,
+   "yin_yang": "yang",
+   "gan_zhi": "丙申",
+   "branch_element": "金",
+   "six_relative": "子孙",
+   "is_shi": false,
+   "is_ying": true
+  },
+  {
+   "king_wen": 52,
+   "position": 4,
+   "yin_yang": "yin",
+   "gan_zhi": "丙戌",
+   "branch_element": "土",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 52,
+   "position": 5,
+   "yin_yang": "yin",
+   "gan_zhi": "丙子",
+   "branch_element": "水",
+   "six_relative": "妻财",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 52,
+   "position": 6,
+   "yin_yang": "yang",
+   "gan_zhi": "丙寅",
+   "branch_element": "木",
+   "six_relative": "官鬼",
+   "is_shi": true,
+   "is_ying": false
+  },
+  {
+   "king_wen": 53,
+   "position": 1,
+   "yin_yang": "yin",
+   "gan_zhi": "丙辰",
+   "branch_element": "土",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 53,
+   "position": 2,
+   "yin_yang": "yin",
+   "gan_zhi": "丙午",
+   "branch_element": "火",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 53,
+   "position": 3,
+   "yin_yang": "yang",
+   "gan_zhi": "丙申",
+   "branch_element": "金",
+   "six_relative": "子孙",
+   "is_shi": true,
+   "is_ying": false
+  },
+  {
+   "king_wen": 53,
+   "position": 4,
+   "yin_yang": "yin",
+   "gan_zhi": "辛未",
+   "branch_element": "土",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 53,
+   "position": 5,
+   "yin_yang": "yang",
+   "gan_zhi": "辛巳",
+   "branch_element": "火",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 53,
+   "position": 6,
+   "yin_yang": "yang",
+   "gan_zhi": "辛卯",
+   "branch_element": "木",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": true
+  },
+  {
+   "king_wen": 54,
+   "position": 1,
+   "yin_yang": "yang",
+   "gan_zhi": "丁巳",
+   "branch_element": "火",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 54,
+   "position": 2,
+   "yin_yang": "yang",
+   "gan_zhi": "丁卯",
+   "branch_element": "木",
+   "six_relative": "妻财",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 54,
+   "position": 3,
+   "yin_yang": "yin",
+   "gan_zhi": "丁丑",
+   "branch_element": "土",
+   "six_relative": "父母",
+   "is_shi": true,
+   "is_ying": false
+  },
+  {
+   "king_wen": 54,
+   "position": 4,
+   "yin_yang": "yang",
+   "gan_zhi": "庚午",
+   "branch_element": "火",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 54,
+   "position": 5,
+   "yin_yang": "yin",
+   "gan_zhi": "庚申",
+   "branch_element": "金",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 54,
+   "position": 6,
+   "yin_yang": "yin",
+   "gan_zhi": "庚戌",
+   "branch_element": "土",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": true
+  },
+  {
+   "king_wen": 55,
+   "position": 1,
+   "yin_yang": "yang",
+   "gan_zhi": "己卯",
+   "branch_element": "木",
+   "six_relative": "子孙",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 55,
+   "position": 2,
+   "yin_yang": "yin",
+   "gan_zhi": "己丑",
+   "branch_element": "土",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": true
+  },
+  {
+   "king_wen": 55,
+   "position": 3,
+   "yin_yang": "yang",
+   "gan_zhi": "己亥",
+   "branch_element": "水",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 55,
+   "position": 4,
+   "yin_yang": "yang",
+   "gan_zhi": "庚午",
+   "branch_element": "火",
+   "six_relative": "妻财",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 55,
+   "position": 5,
+   "yin_yang": "yin",
+   "gan_zhi": "庚申",
+   "branch_element": "金",
+   "six_relative": "父母",
+   "is_shi": true,
+   "is_ying": false
+  },
+  {
+   "king_wen": 55,
+   "position": 6,
+   "yin_yang": "yin",
+   "gan_zhi": "庚戌",
+   "branch_element": "土",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 56,
+   "position": 1,
+   "yin_yang": "yin",
+   "gan_zhi": "丙辰",
+   "branch_element": "土",
+   "six_relative": "子孙",
+   "is_shi": true,
+   "is_ying": false
+  },
+  {
+   "king_wen": 56,
+   "position": 2,
+   "yin_yang": "yin",
+   "gan_zhi": "丙午",
+   "branch_element": "火",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 56,
+   "position": 3,
+   "yin_yang": "yang",
+   "gan_zhi": "丙申",
+   "branch_element": "金",
+   "six_relative": "妻财",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 56,
+   "position": 4,
+   "yin_yang": "yang",
+   "gan_zhi": "己酉",
+   "branch_element": "金",
+   "six_relative": "妻财",
+   "is_shi": false,
+   "is_ying": true
+  },
+  {
+   "king_wen": 56,
+   "position": 5,
+   "yin_yang": "yin",
+   "gan_zhi": "己未",
+   "branch_element": "土",
+   "six_relative": "子孙",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 56,
+   "position": 6,
+   "yin_yang": "yang",
+   "gan_zhi": "己巳",
+   "branch_element": "火",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 57,
+   "position": 1,
+   "yin_yang": "yin",
+   "gan_zhi": "辛丑",
+   "branch_element": "土",
+   "six_relative": "妻财",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 57,
+   "position": 2,
+   "yin_yang": "yang",
+   "gan_zhi": "辛亥",
+   "branch_element": "水",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 57,
+   "position": 3,
+   "yin_yang": "yang",
+   "gan_zhi": "辛酉",
+   "branch_element": "金",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": true
+  },
+  {
+   "king_wen": 57,
+   "position": 4,
+   "yin_yang": "yin",
+   "gan_zhi": "辛未",
+   "branch_element": "土",
+   "six_relative": "妻财",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 57,
+   "position": 5,
+   "yin_yang": "yang",
+   "gan_zhi": "辛巳",
+   "branch_element": "火",
+   "six_relative": "子孙",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 57,
+   "position": 6,
+   "yin_yang": "yang",
+   "gan_zhi": "辛卯",
+   "branch_element": "木",
+   "six_relative": "兄弟",
+   "is_shi": true,
+   "is_ying": false
+  },
+  {
+   "king_wen": 58,
+   "position": 1,
+   "yin_yang": "yang",
+   "gan_zhi": "丁巳",
+   "branch_element": "火",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 58,
+   "position": 2,
+   "yin_yang": "yang",
+   "gan_zhi": "丁卯",
+   "branch_element": "木",
+   "six_relative": "妻财",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 58,
+   "position": 3,
+   "yin_yang": "yin",
+   "gan_zhi": "丁丑",
+   "branch_element": "土",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": true
+  },
+  {
+   "king_wen": 58,
+   "position": 4,
+   "yin_yang": "yang",
+   "gan_zhi": "丁亥",
+   "branch_element": "水",
+   "six_relative": "子孙",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 58,
+   "position": 5,
+   "yin_yang": "yang",
+   "gan_zhi": "丁酉",
+   "branch_element": "金",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 58,
+   "position": 6,
+   "yin_yang": "yin",
+   "gan_zhi": "丁未",
+   "branch_element": "土",
+   "six_relative": "父母",
+   "is_shi": true,
+   "is_ying": false
+  },
+  {
+   "king_wen": 59,
+   "position": 1,
+   "yin_yang": "yin",
+   "gan_zhi": "戊寅",
+   "branch_element": "木",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 59,
+   "position": 2,
+   "yin_yang": "yang",
+   "gan_zhi": "戊辰",
+   "branch_element": "土",
+   "six_relative": "子孙",
+   "is_shi": false,
+   "is_ying": true
+  },
+  {
+   "king_wen": 59,
+   "position": 3,
+   "yin_yang": "yin",
+   "gan_zhi": "戊午",
+   "branch_element": "火",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 59,
+   "position": 4,
+   "yin_yang": "yin",
+   "gan_zhi": "辛未",
+   "branch_element": "土",
+   "six_relative": "子孙",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 59,
+   "position": 5,
+   "yin_yang": "yang",
+   "gan_zhi": "辛巳",
+   "branch_element": "火",
+   "six_relative": "兄弟",
+   "is_shi": true,
+   "is_ying": false
+  },
+  {
+   "king_wen": 59,
+   "position": 6,
+   "yin_yang": "yang",
+   "gan_zhi": "辛卯",
+   "branch_element": "木",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 60,
+   "position": 1,
+   "yin_yang": "yang",
+   "gan_zhi": "丁巳",
+   "branch_element": "火",
+   "six_relative": "妻财",
+   "is_shi": true,
+   "is_ying": false
+  },
+  {
+   "king_wen": 60,
+   "position": 2,
+   "yin_yang": "yang",
+   "gan_zhi": "丁卯",
+   "branch_element": "木",
+   "six_relative": "子孙",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 60,
+   "position": 3,
+   "yin_yang": "yin",
+   "gan_zhi": "丁丑",
+   "branch_element": "土",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 60,
+   "position": 4,
+   "yin_yang": "yin",
+   "gan_zhi": "戊申",
+   "branch_element": "金",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": true
+  },
+  {
+   "king_wen": 60,
+   "position": 5,
+   "yin_yang": "yang",
+   "gan_zhi": "戊戌",
+   "branch_element": "土",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 60,
+   "position": 6,
+   "yin_yang": "yin",
+   "gan_zhi": "戊子",
+   "branch_element": "水",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 61,
+   "position": 1,
+   "yin_yang": "yang",
+   "gan_zhi": "丁巳",
+   "branch_element": "火",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": true
+  },
+  {
+   "king_wen": 61,
+   "position": 2,
+   "yin_yang": "yang",
+   "gan_zhi": "丁卯",
+   "branch_element": "木",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 61,
+   "position": 3,
+   "yin_yang": "yin",
+   "gan_zhi": "丁丑",
+   "branch_element": "土",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 61,
+   "position": 4,
+   "yin_yang": "yin",
+   "gan_zhi": "辛未",
+   "branch_element": "土",
+   "six_relative": "兄弟",
+   "is_shi": true,
+   "is_ying": false
+  },
+  {
+   "king_wen": 61,
+   "position": 5,
+   "yin_yang": "yang",
+   "gan_zhi": "辛巳",
+   "branch_element": "火",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 61,
+   "position": 6,
+   "yin_yang": "yang",
+   "gan_zhi": "辛卯",
+   "branch_element": "木",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 62,
+   "position": 1,
+   "yin_yang": "yin",
+   "gan_zhi": "丙辰",
+   "branch_element": "土",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": true
+  },
+  {
+   "king_wen": 62,
+   "position": 2,
+   "yin_yang": "yin",
+   "gan_zhi": "丙午",
+   "branch_element": "火",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 62,
+   "position": 3,
+   "yin_yang": "yang",
+   "gan_zhi": "丙申",
+   "branch_element": "金",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 62,
+   "position": 4,
+   "yin_yang": "yang",
+   "gan_zhi": "庚午",
+   "branch_element": "火",
+   "six_relative": "官鬼",
+   "is_shi": true,
+   "is_ying": false
+  },
+  {
+   "king_wen": 62,
+   "position": 5,
+   "yin_yang": "yin",
+   "gan_zhi": "庚申",
+   "branch_element": "金",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 62,
+   "position": 6,
+   "yin_yang": "yin",
+   "gan_zhi": "庚戌",
+   "branch_element": "土",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 63,
+   "position": 1,
+   "yin_yang": "yang",
+   "gan_zhi": "己卯",
+   "branch_element": "木",
+   "six_relative": "子孙",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 63,
+   "position": 2,
+   "yin_yang": "yin",
+   "gan_zhi": "己丑",
+   "branch_element": "土",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 63,
+   "position": 3,
+   "yin_yang": "yang",
+   "gan_zhi": "己亥",
+   "branch_element": "水",
+   "six_relative": "兄弟",
+   "is_shi": true,
+   "is_ying": false
+  },
+  {
+   "king_wen": 63,
+   "position": 4,
+   "yin_yang": "yin",
+   "gan_zhi": "戊申",
+   "branch_element": "金",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 63,
+   "position": 5,
+   "yin_yang": "yang",
+   "gan_zhi": "戊戌",
+   "branch_element": "土",
+   "six_relative": "官鬼",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 63,
+   "position": 6,
+   "yin_yang": "yin",
+   "gan_zhi": "戊子",
+   "branch_element": "水",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": true
+  },
+  {
+   "king_wen": 64,
+   "position": 1,
+   "yin_yang": "yin",
+   "gan_zhi": "戊寅",
+   "branch_element": "木",
+   "six_relative": "父母",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 64,
+   "position": 2,
+   "yin_yang": "yang",
+   "gan_zhi": "戊辰",
+   "branch_element": "土",
+   "six_relative": "子孙",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 64,
+   "position": 3,
+   "yin_yang": "yin",
+   "gan_zhi": "戊午",
+   "branch_element": "火",
+   "six_relative": "兄弟",
+   "is_shi": true,
+   "is_ying": false
+  },
+  {
+   "king_wen": 64,
+   "position": 4,
+   "yin_yang": "yang",
+   "gan_zhi": "己酉",
+   "branch_element": "金",
+   "six_relative": "妻财",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 64,
+   "position": 5,
+   "yin_yang": "yin",
+   "gan_zhi": "己未",
+   "branch_element": "土",
+   "six_relative": "子孙",
+   "is_shi": false,
+   "is_ying": false
+  },
+  {
+   "king_wen": 64,
+   "position": 6,
+   "yin_yang": "yang",
+   "gan_zhi": "己巳",
+   "branch_element": "火",
+   "six_relative": "兄弟",
+   "is_shi": false,
+   "is_ying": true
+  }
+ ]
+}

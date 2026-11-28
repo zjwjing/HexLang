@@ -1,7 +1,7 @@
 # HexLang Architecture
 
 > **HexLang — Symbolic Encoding System for Software Engineering**  
-> Version: 1.2.0 | Last Updated: 2026-07-09
+> Version: 1.2.4 | Last Updated: 2026-11-28
 
 ---
 
@@ -75,6 +75,16 @@
 | `taixuan.js` | TaiXuan trinary encoding | `TaiXuanEncoder` |
 | `yuanhui.js` | YuanHui nested counter | `YuanHuiEncoder` |
 | `engine.html` | Browser demo | Standalone HTML |
+
+### 2.1b YiJing Computing Core (`src/yijing-core.js`, `src/memory/`)
+
+| File | Purpose | Key Exports |
+|------|---------|-------------|
+| `yijing-core.js` | Structural computing: 2/4/8/64-layer transforms, cuo/zong/hu/jiao/bian, wuxing生克, palace/shi-ying/najia | `YiJingCore` class |
+| `memory/yijing-memory.js` | Self-evolving local memory: remember → feedback → recall → evolve → export training samples | `YiJingMemory` class |
+| `data/yijing_reference.json` | CC0 structural reference: 8 trigrams + 64 hexagrams + 384 lines (see `_sources.json`) | data only |
+
+> 本层为纯确定性符号计算，不含任何预测/吉凶判断，符合 README 项目声明。
 
 ### 2.2 Python Encoder (`src/core/`)
 
@@ -263,9 +273,9 @@ train_lora.py
 |--------|-----------|--------|
 | Node.js CLI | `bin/hex64.js` | 🟢 Production |
 | Python API | `src/core/encoder.py` | 🟢 Production |
-| VSCode Extension | `vscode-ext/` | 📋 MVP planned |
+| VSCode Extension | `vscode-ext/` | 🟢 Working (4 commands, tsc built) |
 | Browser Demo | `src/engine.html` | 🟢 Working |
-| Enterprise Dashboard | `src/dashboard/` | 📋 Phase 2 |
+| Enterprise Dashboard | `src/dashboard/` | 🟢 Working (4 files) |
 
 ---
 
@@ -274,6 +284,10 @@ train_lora.py
 | Version | Date | Changes |
 |---------|------|---------|
 | 1.2.0 | 2026-07-09 | Yao weights, inter-hex, 64d embedding, LoRA |
+| 1.2.1-dev | 2026-11-28 | Compute extensions: hamming distance / cosine similarity / dot product / batch ops / distribution histogram; optional bounded lookup cache; AI compiled code uses real hexagram tags |
+| 1.2.2-dev | 2026-11-28 | YiJing structural computing core (liangyi/sixiang/trigrams/hexagrams, transformations, wuxing, palace/shi-ying/najia from CC0 dataset) + self-evolving local memory with feedback→rule→training-sample loop; npm test glob extended to src/**/*.test.js |
+| 1.2.3-dev | 2026-11-28 | Security hardening from full audit: Electron external URL protocol allowlist; API loopback-by-default + fail-closed remote binding + configurable CORS; constant-time API key comparison and disabled query-key by default; chat export auth hardened; Python assert validation replaced with ValueError |
+| 1.2.4 | 2026-11-28 | Remaining audit items: WebSocket Origin allowlist + loopback bind; refreshed performance baseline; built-in audit extended with 9 security-baseline checks; official-registry dependency audit scripts; dev-only minimatch advisories cleared via scoped overrides (Node >=20, electron-builder 26.18.0) |
 | 1.1.0 | 2026-07-09 | 4-language compiler, 384 templates |
 | 1.0.0 | 2026-07-08 | Initial release, 64 hexagrams |
 

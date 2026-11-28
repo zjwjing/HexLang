@@ -63,7 +63,7 @@ desktop-core.js → Hex64Engine (src/core.js)
 - `contextIsolation: true` — 渲染进程与 Node 隔离
 - `sandbox: true` — 渲染进程沙箱化
 - `nodeIntegration: false` — 禁用 Node 直连
-- `setWindowOpenHandler` — 外部链接用系统浏览器打开
+- `setWindowOpenHandler` — 外部链接用系统浏览器打开；`url-guard.js` 仅放行 http/https，拦截 `file://` / `smb://` 等危险协议
 
 ## 打包分发（可选）
 

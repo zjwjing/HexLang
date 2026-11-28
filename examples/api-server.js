@@ -27,8 +27,11 @@
  *   REDIS_URL             - Redis 连接串，设置后启用 Redis 缓存（缺省用内存缓存）
  *   CACHE_TTL             - 缓存过期秒数（缺省 60）
  *   CACHE_ENABLED         - 'false' 关闭缓存
- *   AUTH_REQUIRED         - 'true'/'1' 强制要求 API 密钥
+ *   HOST                  - 绑定地址（缺省 127.0.0.1；非本地绑定强制鉴权）
+ *   AUTH_REQUIRED         - 'true'/'1' 强制要求 API 密钥（非本地绑定默认强制）
  *   API_KEYS              - 密钥列表：逗号分隔 id:key:name[:perm|perm]，或 JSON 数组
+ *   ALLOWED_ORIGINS       - 允许的 CORS 来源，逗号分隔（本地缺省 *，非本地缺省禁止）
+ *   ALLOW_QUERY_API_KEY   - 'true' 允许 ?api_key= 传密钥（缺省禁用，避免 URL 泄漏）
  *   RATE_LIMIT_MAX        - 窗口内最大请求数（缺省 100）
  *   RATE_LIMIT_WINDOW_MS  - 速率限制窗口毫秒（缺省 60000）
  *
@@ -55,6 +58,9 @@ let cache = null;
 let security = null;
 let semantic = null;
 let cacheEnabled = true;
+// 安全基线：默认仅本机可访问；非本地绑定强制鉴权且 CORS 收敛
+let allowedOrigins = ['*'];
+let boundHost = '127.0.0.1';
 
 const REQUIRED_FIELDS = {
   '/api/hex64/encode': ['input'],
@@ -71,6 +77,18 @@ function envTruthy(v) {
 function envInt(v, fallback) {
   const n = parseInt(v, 10);
   return Number.isFinite(n) ? n : fallback;
+}
+
+const LOOPBACK_HOSTS = new Set(['127.0.0.1', '::1', 'localhost', '::ffff:127.0.0.1']);
+
+function isLoopbackHost(host) {
+  return LOOPBACK_HOSTS.has(String(host).toLowerCase());
+}
+
+function envOrigins(v) {
+  if (!v) return undefined;
+  const list = v.split(',').map(s => s.trim()).filter(Boolean);
+  return list.length ? list : undefined;
 }
 
 /**
@@ -133,8 +151,19 @@ function sendError(res, status, message) {
   sendJSON(res, status, { success: false, error: message });
 }
 
-function setCorsHeaders(res) {
-  res.setHeader('Access-Control-Allow-Origin', '*');
+function isOriginAllowed(origin) {
+  if (!origin) return true; // 非浏览器客户端没有 Origin 头
+  return allowedOrigins.includes('*') || allowedOrigins.includes(origin);
+}
+
+function setCorsHeaders(req, res) {
+  const origin = req?.headers?.origin;
+  if (allowedOrigins.includes('*')) {
+    res.setHeader('Access-Control-Allow-Origin', '*');
+  } else if (origin && allowedOrigins.includes(origin)) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Vary', 'Origin');
+  }
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, DELETE, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type, x-api-key');
   res.setHeader('Access-Control-Max-Age', '86400');
@@ -248,7 +277,7 @@ function handleHealth(req, res) {
     status: 200,
     body: {
       status: 'ok',
-      version: '1.2.0',
+      version: '1.2.4',
       hexagrams: HEXAGRAMS.length,
       tagToOp: Object.keys(TAG_TO_OP).length,
       security: {
@@ -470,14 +499,17 @@ async function route(req, res) {
   const path = url.pathname;
   const requestId = crypto.randomUUID();
 
-  // CORS 预检
+  // CORS 预检：不在白名单内的来源直接拒绝
   if (req.method === 'OPTIONS') {
-    setCorsHeaders(res);
+    setCorsHeaders(req, res);
+    if (!isOriginAllowed(req.headers.origin)) {
+      return sendError(res, 403, '不允许的来源');
+    }
     res.writeHead(204);
     res.end();
     return;
   }
-  setCorsHeaders(res);
+  setCorsHeaders(req, res);
 
   // 解析请求体（仅 POST）
   let body = null;
@@ -547,6 +579,29 @@ async function route(req, res) {
 export async function startServer(port = 3456, options = {}) {
   const http = await import('node:http');
 
+  // 安全基线：默认只监听回环地址；对外绑定必须显式开启鉴权并配置密钥
+  const host = options.host ?? process.env.HOST ?? '127.0.0.1';
+  const loopback = isLoopbackHost(host);
+  boundHost = host;
+
+  const apiKeys = options.apiKeys ?? parseApiKeys(process.env.API_KEYS);
+  const authRequired = options.authRequired !== undefined
+    ? options.authRequired
+    : (process.env.AUTH_REQUIRED !== undefined
+      ? envTruthy(process.env.AUTH_REQUIRED)
+      : !loopback);
+
+  if (!loopback && !authRequired) {
+    throw new Error(`非本地绑定 (${host}) 必须启用 API 密钥鉴权：设置 AUTH_REQUIRED=true 与 API_KEYS，或仅绑定 127.0.0.1`);
+  }
+  if (!loopback && authRequired && (!apiKeys || apiKeys.length === 0) && options.allowNoKeys !== true) {
+    throw new Error('非本地绑定已启用鉴权但未提供 API_KEYS，服务会拒绝所有请求');
+  }
+
+  allowedOrigins = options.allowedOrigins ?? envOrigins(process.env.ALLOWED_ORIGINS)
+    ?? (loopback ? ['*'] : []);
+  const allowQueryKey = options.allowQueryKey ?? envTruthy(process.env.ALLOW_QUERY_API_KEY);
+
   cacheEnabled = options.cacheEnabled !== undefined
     ? options.cacheEnabled
     : process.env.CACHE_ENABLED !== 'false';
@@ -564,23 +619,27 @@ export async function startServer(port = 3456, options = {}) {
       maxRequests: options.rateLimitMax ?? envInt(process.env.RATE_LIMIT_MAX, 100)
     },
     apiKey: {
-      keys: options.apiKeys ?? parseApiKeys(process.env.API_KEYS),
-      required: options.authRequired ?? envTruthy(process.env.AUTH_REQUIRED)
+      keys: apiKeys,
+      required: authRequired,
+      allowQueryKey
     },
     validator: {
       requiredFields: REQUIRED_FIELDS,
-      maxBodySize: 1024 * 1024
+      maxBodySize: 1024 * 1024,
+      allowedOrigins
     }
   });
 
   const server = http.createServer(route);
 
   return new Promise((resolve) => {
-    server.listen(port, () => {
+    server.listen(port, host, () => {
       const addr = server.address();
       const actualPort = addr.port;
       console.log(`Hex64 API 服务已启动`);
-      console.log(`本地地址: http://localhost:${actualPort}`);
+      console.log(`绑定地址: ${boundHost} · 本地地址: http://localhost:${actualPort}`);
+      if (!loopback) console.warn(`⚠ 非本地绑定：已强制启用鉴权；CORS 白名单: ${allowedOrigins.length ? allowedOrigins.join(',') : '(仅同源/非浏览器)'}`);
+      if (allowQueryKey) console.warn('⚠ 已允许 ?api_key= 传密钥，URL 可能进入日志/Referer，建议改用 x-api-key 头');
       console.log(`安全: 速率限制 ${security.rateLimiter.maxRequests}/${security.rateLimiter.windowMs}ms · API密钥 ${security.apiKeyAuth.required ? '必需' : '可选'}`);
       console.log(`缓存: ${cacheEnabled ? cache.backend : '已关闭'}${cache ? ` (TTL ${Math.round(cache.defaultTtl / 1000)}s)` : ''}`);
       console.log(`API 端点:`);

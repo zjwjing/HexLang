@@ -188,6 +188,28 @@ console.log('  studio 六爻 SVG 渲染: ' + (studioSrc.includes('svgHex') ? 'YE
 console.log('  rule-engine 无 core.js 依赖 (浏览器安全): ' + (!reSrc.includes("from './core.js'") && !reSrc.includes('from "./core.js"') ? 'YES' : 'NO'));
 console.log('  rule-engine 导出: ' + ['ruleSignature','encodeRule','parseCondition','evaluateRule','matchRules','compileRule','parseTestInput','normalizeRules','buildRuleConfig'].filter(k => reSrc.includes(k)).length + '/9');
 
+console.log('\n=== 审计 12: 安全加固基线 ===');
+const securitySrc = readFileSync(ROOT + '/examples/security.js', 'utf-8');
+const chatSrc = readFileSync(ROOT + '/bin/chat-server.mjs', 'utf-8');
+const wsSrc = readFileSync(ROOT + '/examples/ws-server.js', 'utf-8');
+const electronMainSrc = readFileSync(ROOT + '/electron/main.js', 'utf-8');
+const urlGuardSrc = readFileSync(ROOT + '/electron/url-guard.js', 'utf-8');
+const encoderSrc = readFileSync(ROOT + '/src/core/encoder.py', 'utf-8');
+const securityChecks = {
+  'API 默认绑定回环地址': apiServerSrc.includes("'127.0.0.1'"),
+  '非本地绑定 fail-closed': apiServerSrc.includes('非本地绑定') && apiServerSrc.includes('throw new Error'),
+  'CORS 白名单可配置': apiServerSrc.includes('ALLOWED_ORIGINS'),
+  'API Key 恒定时间比较': securitySrc.includes('timingSafeEqual'),
+  'query 传密钥默认禁用': securitySrc.includes('allowQueryKey === true'),
+  '导出鉴权恒定时间比较': chatSrc.includes('timingSafeEqual'),
+  'Electron 外链协议白名单': urlGuardSrc.includes("'http:', 'https:'") && electronMainSrc.includes('openSafeExternal'),
+  'WebSocket Origin 校验': wsSrc.includes('allowedOrigins') && wsSrc.includes('403 Forbidden'),
+  'Python 校验不依赖 assert': encoderSrc.includes('raise ValueError') && !encoderSrc.includes('assert len(bits)'),
+};
+for (const [name, ok] of Object.entries(securityChecks)) {
+  console.log('  ' + name + ': ' + (ok ? 'OK' : 'FAIL'));
+}
+
 // Summary
 console.log('\n========================================');
 console.log('  审计摘要');
@@ -209,6 +231,9 @@ else {
   if (!crossOk) issues.push('rule-engine 与 core.js 卦象编码不一致');
   if (!langsOk) issues.push('compileRule 缺少语言模板');
   if (!studioSrc.includes("from './rule-engine.js'")) issues.push('rule-studio 未导入 rule-engine');
+}
+for (const [name, ok] of Object.entries(securityChecks)) {
+  if (!ok) issues.push('安全基线缺失: ' + name);
 }
 if (issues.length === 0) {
   console.log('  无问题 - 所有检查通过 [OK]');

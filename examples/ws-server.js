@@ -5,6 +5,10 @@
  * 
  * 启动方式：
  *   node examples/ws-server.js
+ *
+ * 环境变量：
+ *   HOST                - 绑定地址（缺省 127.0.0.1）
+ *   WS_ALLOWED_ORIGINS  - Origin 白名单，逗号分隔（本机缺省 *，非本机缺省仅非浏览器客户端）
  * 
  * WebSocket 消息格式：
  *   请求: { "type": "encode|operate|compile", "data": {...} }
@@ -157,7 +161,7 @@ function handleMessage(ws, message) {
         break;
       case 'info':
         result = {
-          version: '1.2.0',
+          version: '1.2.4',
           hexagrams: HEXAGRAMS.length,
           tagToOp: Object.keys(TAG_TO_OP).length,
           operations: ['cuo', 'zong', 'bian', 'AND', 'OR', 'XOR', 'hu']
@@ -186,9 +190,16 @@ function handleMessage(ws, message) {
  * @param {number} port - 端口号
  * @returns {Promise<import('http').Server>}
  */
-export async function startWebSocketServer(port = 3458) {
+export async function startWebSocketServer(port = 3458, options = {}) {
   const http = await import('node:http');
-  
+
+  const host = options.host ?? process.env.HOST ?? '127.0.0.1';
+  const quiet = options.quiet === true || !!process.env.HEX64_TEST_QUIET;
+  const loopback = ['127.0.0.1', '::1', 'localhost', '::ffff:127.0.0.1'].includes(String(host).toLowerCase());
+  const envOrigins = process.env.WS_ALLOWED_ORIGINS?.split(',').map(s => s.trim()).filter(Boolean);
+  const allowedOrigins = options.allowedOrigins ?? envOrigins ?? (loopback ? ['*'] : []);
+  const isOriginAllowed = (origin) => !origin || allowedOrigins.includes('*') || allowedOrigins.includes(origin);
+
   const server = http.createServer((req, res) => {
     // HTTP 降级响应
     res.writeHead(200, { 'Content-Type': 'text/plain' });
@@ -199,8 +210,20 @@ export async function startWebSocketServer(port = 3458) {
   const clients = new Set();
   
   server.on('upgrade', (request, socket, head) => {
+    // Origin 白名单：阻止恶意站点借浏览器 WebSocket 连接本地服务
+    if (!isOriginAllowed(request.headers.origin)) {
+      socket.write('HTTP/1.1 403 Forbidden\r\nConnection: close\r\nContent-Type: text/plain\r\n\r\nForbidden: origin not allowed\r\n');
+      socket.destroy();
+      return;
+    }
+
     // WebSocket 握手
     const key = request.headers['sec-websocket-key'];
+    if (!key) {
+      socket.write('HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\nMissing Sec-WebSocket-Key\r\n');
+      socket.destroy();
+      return;
+    }
     const acceptKey = generateAcceptKey(key);
     
     socket.write([
@@ -213,7 +236,7 @@ export async function startWebSocketServer(port = 3458) {
     ].join('\r\n'));
     
     clients.add(socket);
-    console.log(`客户端已连接 (当前 ${clients.size} 个连接)`);
+    if (!quiet) console.log(`客户端已连接 (当前 ${clients.size} 个连接)`);
 
     // 创建 ws 对象（必须在 data 事件回调之前定义，避免 TDZ）
     const ws = {
@@ -249,15 +272,20 @@ export async function startWebSocketServer(port = 3458) {
   });
   
   return new Promise((resolve) => {
-    server.listen(port, () => {
-      console.log(`Hex64 WebSocket 服务已启动`);
-      console.log(`本地地址: ws://localhost:${port}`);
-      console.log(`支持的消息类型:`);
-      console.log(`  encode   - 单次转码`);
-      console.log(`  operate  - 易经运算`);
-      console.log(`  compile  - 多语言编译`);
-      console.log(`  ping     - 心跳检测`);
-      console.log(`  info     - 服务信息`);
+    server.listen(port, host, () => {
+      // 测试环境静默：并行测试时子进程 stdout 的高频日志会污染
+      // node --test 的 IPC 通道，导致 "Unable to deserialize cloned data"。
+      if (!quiet) {
+        console.log(`Hex64 WebSocket 服务已启动`);
+        console.log(`绑定地址: ${host} · 本地地址: ws://localhost:${port}`);
+        if (!loopback) console.warn(`⚠ 非本地绑定：Origin 白名单 ${allowedOrigins.length ? allowedOrigins.join(',') : '(仅非浏览器客户端)'}`);
+        console.log(`支持的消息类型:`);
+        console.log(`  encode   - 单次转码`);
+        console.log(`  operate  - 易经运算`);
+        console.log(`  compile  - 多语言编译`);
+        console.log(`  ping     - 心跳检测`);
+        console.log(`  info     - 服务信息`);
+      }
       resolve(server);
     });
   });

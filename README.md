@@ -222,10 +222,17 @@ node bin/hex64.js --server --port 3456
 | `REDIS_URL` | Redis 连接串，设置后启用 Redis 缓存 | 无（内存缓存） |
 | `CACHE_TTL` | 缓存过期秒数 | 60 |
 | `CACHE_ENABLED` | `false` 关闭缓存 | 开启 |
-| `AUTH_REQUIRED` | `true` 强制要求 API 密钥 | 关闭 |
-| `API_KEYS` | `id:key:name[:perm\|perm]` 逗号分隔或 JSON 数组 | 无 |
+| `HOST` | 绑定地址 | `127.0.0.1`（仅本机） |
+| `AUTH_REQUIRED` | `true` 强制要求 API 密钥 | 本机关闭；非本地绑定**强制开启** |
+| `API_KEYS` | `id:key:name[:perm\|perm]` 逗号分隔或 JSON 数组 | 无（非本地绑定时必需） |
+| `ALLOWED_ORIGINS` | CORS 白名单，逗号分隔 | 本机 `*`，非本地仅同源 |
+| `ALLOW_QUERY_API_KEY` | `true` 允许 `?api_key=` 传密钥（不推荐，URL 会入日志） | 关闭 |
 | `RATE_LIMIT_MAX` | 窗口内最大请求数 | 100 |
 | `RATE_LIMIT_WINDOW_MS` | 速率限制窗口 | 60000 |
+
+> **安全基线**：默认只监听回环地址。若设置 `HOST=0.0.0.0` 等对外地址，必须同时设置 `AUTH_REQUIRED=true` 和 `API_KEYS`，否则服务拒绝启动。密钥只接受 `x-api-key` 请求头（查询参数需显式开启），且采用恒定时间比较。
+
+依赖漏洞审计：`npm run audit:prod`、`npm run audit:deps`（均走官方 registry，当前均为 0 漏洞；修复细节见 [SECURITY.md](SECURITY.md) §6.4）。运行环境要求 Node ≥20；桌面端打包需 Node ≥22.12（Electron 43 要求）。
 
 使用 Redis 缓存 + API 密钥：
 
@@ -246,7 +253,8 @@ curl -X POST http://localhost:3456/api/hex64/encode \
 响应头：`X-Request-Id`（追踪）、`X-Cache: HIT/MISS`、`X-Cache-Backend: redis/memory`、`X-RateLimit-*`。Redis 故障时自动降级为内存缓存，不影响服务可用性。
 
 ```bash
-docker compose up -d redis hex64-api   # 一键启动 Redis + API（已预置 REDIS_URL）
+# 容器需绑定 0.0.0.0，因此必须提供密钥（HEX64_API_KEY 为空时服务拒绝启动）
+HEX64_API_KEY=<your-secret> docker compose up -d redis hex64-api
 ```
 
 ---

@@ -1,4 +1,5 @@
 import http from 'node:http';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { URL } from 'node:url';
@@ -289,8 +290,10 @@ async function handleExport(req, res) {
   try {
     const exportKey = process.env.TRAINING_DATA_KEY;
     if (exportKey) {
-      const provided = req.headers['authorization']?.replace('Bearer ', '');
-      if (provided !== exportKey) return json(res, 401, { error: 'unauthorized' });
+      const provided = req.headers['authorization']?.replace(/^Bearer\s+/, '') ?? '';
+      const providedHash = crypto.createHash('sha256').update(provided).digest();
+      const expectedHash = crypto.createHash('sha256').update(exportKey).digest();
+      if (!crypto.timingSafeEqual(providedHash, expectedHash)) return json(res, 401, { error: 'unauthorized' });
     }
     const data = fs.existsSync(getLogFile()) ? fs.readFileSync(getLogFile(), 'utf8').trim().split('\n').filter(Boolean).map(l => JSON.parse(l)) : [];
     json(res, 200, { success: true, data, count: data.length });

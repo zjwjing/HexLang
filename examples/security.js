@@ -96,6 +96,8 @@ export class ApiKeyAuth {
     this.headerName = options.headerName || 'x-api-key';
     this.queryParam = options.queryParam || 'api_key';
     this.required = options.required !== false;
+    // 查询参数携带密钥会进入 URL / 日志 / Referer，默认禁用，需显式开启
+    this.allowQueryKey = options.allowQueryKey === true;
     
     // 加载预设的API密钥
     if (options.keys) {
@@ -125,11 +127,16 @@ export class ApiKeyAuth {
    * 验证API密钥
    */
   validate(apiKey) {
-    if (!apiKey) return null;
-    
+    if (typeof apiKey !== 'string' || apiKey.length === 0) return null;
+
+    // 固定长度摘要 + 恒定时间比较，避免按字符比较的时序侧信道；
+    // 遍历全部密钥（不提前退出），匹配结果只保留第一个以维持原有语义。
+    const provided = crypto.createHash('sha256').update(apiKey).digest();
+    let matched = null;
     for (const [id, keyData] of this.apiKeys.entries()) {
-      if (keyData.key === apiKey) {
-        return {
+      const expected = crypto.createHash('sha256').update(String(keyData.key)).digest();
+      if (crypto.timingSafeEqual(provided, expected) && !matched) {
+        matched = {
           id,
           name: keyData.name,
           permissions: keyData.permissions,
@@ -137,8 +144,7 @@ export class ApiKeyAuth {
         };
       }
     }
-    
-    return null;
+    return matched;
   }
   
   /**
@@ -160,9 +166,11 @@ export class ApiKeyAuth {
    * 中间件函数
    */
   middleware(req, res) {
-    // 从Header或查询参数获取API密钥
-    const apiKey = req.headers[this.headerName] || 
-                   new URL(req.url, `http://${req.headers.host}`).searchParams.get(this.queryParam);
+    // 优先从 Header 获取；查询参数默认禁用（显式 allowQueryKey 才启用）
+    const fromQuery = this.allowQueryKey
+      ? new URL(req.url, `http://${req.headers.host}`).searchParams.get(this.queryParam)
+      : null;
+    const apiKey = req.headers[this.headerName] || fromQuery;
     
     if (!apiKey && this.required) {
       return {

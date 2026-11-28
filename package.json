@@ -1,6 +1,6 @@
 {
   "name": "@hex64/core",
-  "version": "1.2.0",
+  "version": "1.2.4",
   "description": "Hex64 Universal Symbol Engine — a deterministic hexagram-based encoding infrastructure for AI feature encoding, DSL development, IoT control, and rule engine construction",
   "type": "module",
   "main": "src/core.js",
@@ -30,7 +30,9 @@
     "hex64": "./bin/hex64.js"
   },
   "scripts": {
-    "test": "node --test src/*.test.js examples/*.test.js electron/*.test.js",
+    "test": "node --test src/*.test.js src/**/*.test.js examples/*.test.js electron/*.test.js",
+    "audit:deps": "npm audit --registry=https://registry.npmjs.org",
+    "audit:prod": "npm audit --registry=https://registry.npmjs.org --omit=dev",
     "bench": "node benchmarks/bench-core.js --quick --table",
     "bench:full": "node benchmarks/bench-core.js --table",
     "bench:api": "node benchmarks/api-bench.js --quick",
@@ -70,10 +72,14 @@
   },
   "devDependencies": {
     "electron": "^43.2.0",
-    "electron-builder": "^26.15.3"
+    "electron-builder": "^26.18.0"
+  },
+  "overrides": {
+    "minimatch@^9": "11.0.9",
+    "minimatch@^10": "11.0.9"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=20"
   },
   "engine-strict": true,
   "keywords": [
