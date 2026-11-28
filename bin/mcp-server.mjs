@@ -69,6 +69,66 @@ const TOOLS = [
       required: ['inputs'],
     },
   },
+  {
+    name: 'hex64-distance',
+    description: '计算两个输入的汉明距离与点积，用于确定性相似度分析（非预测）',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        a: { type: 'string', description: '输入 A' },
+        b: { type: 'string', description: '输入 B' },
+      },
+      required: ['a', 'b'],
+    },
+  },
+  {
+    name: 'hex64-similarity',
+    description: '计算两个输入的余弦相似度与点积，相似度限定在 0 到 1',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        a: { type: 'string', description: '输入 A' },
+        b: { type: 'string', description: '输入 B' },
+      },
+      required: ['a', 'b'],
+    },
+  },
+  {
+    name: 'hex64-distribution',
+    description: '统计一批输入在六十四卦上的分布',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        inputs: { type: 'array', items: { type: 'string' }, description: '要统计的文本数组' },
+      },
+      required: ['inputs'],
+    },
+  },
+  {
+    name: 'hex64-batch-distance',
+    description: '批量计算基准输入与多个输入的汉明距离',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        base: { type: 'string', description: '基准输入' },
+        inputs: { type: 'array', items: { type: 'string' }, description: '待比较的文本数组' },
+      },
+      required: ['base', 'inputs'],
+    },
+  },
+  {
+    name: 'hex64-batch-operate',
+    description: '批量执行卦象运算（cuo/zong/bian/AND/OR/XOR/hu）',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        op: { type: 'string', enum: ['cuo', 'zong', 'bian', 'AND', 'OR', 'XOR', 'hu'], description: '操作类型' },
+        inputs: { type: 'array', items: { type: 'string' }, description: '输入文本数组' },
+        secondInput: { type: 'string', description: '第二个输入（AND/OR/XOR/bian 需要）' },
+      },
+      required: ['op', 'inputs'],
+    },
+  },
 ];
 
 const RESOURCES = [
@@ -167,6 +227,39 @@ function handleToolCall(name, args) {
       });
       return { content: [{ type: 'text', text: JSON.stringify({ count: results.length, results }, null, 2) }] };
     }
+    case 'hex64-distance': {
+      const { a, b } = args;
+      if (typeof a !== 'string' || typeof b !== 'string') throw new Error('a and b must be strings');
+      return { content: [{ type: 'text', text: JSON.stringify({
+        a, b, distance: engine.distance(a, b), dotProduct: engine.dotProduct(a, b),
+      }, null, 2) }] };
+    }
+    case 'hex64-similarity': {
+      const { a, b } = args;
+      if (typeof a !== 'string' || typeof b !== 'string') throw new Error('a and b must be strings');
+      return { content: [{ type: 'text', text: JSON.stringify({
+        a, b, similarity: engine.similarity(a, b), dotProduct: engine.dotProduct(a, b),
+      }, null, 2) }] };
+    }
+    case 'hex64-distribution': {
+      const { inputs } = args;
+      if (!Array.isArray(inputs)) throw new Error('inputs must be an array');
+      return { content: [{ type: 'text', text: JSON.stringify(engine.distribution(inputs), null, 2) }] };
+    }
+    case 'hex64-batch-distance': {
+      const { base, inputs } = args;
+      if (typeof base !== 'string' || !Array.isArray(inputs)) throw new Error('base and inputs required');
+      return { content: [{ type: 'text', text: JSON.stringify({
+        base, count: inputs.length, distances: engine.batchDistance(base, inputs),
+      }, null, 2) }] };
+    }
+    case 'hex64-batch-operate': {
+      const { op, inputs, secondInput } = args;
+      if (!op || !Array.isArray(inputs)) throw new Error('op and inputs required');
+      return { content: [{ type: 'text', text: JSON.stringify({
+        op, count: inputs.length, results: engine.batchOperate(op, inputs, secondInput),
+      }, null, 2) }] };
+    }
     default:
       throw new Error(`Unknown tool: ${name}`);
   }
@@ -202,9 +295,11 @@ process.stdin.on('data', chunk => {
   for (const line of lines) {
     const trimmed = line.trim();
     if (!trimmed) continue;
+    let id = null;
     try {
       const msg = JSON.parse(trimmed);
-      const { id, method, params } = msg;
+      id = msg.id ?? null;
+      const { method, params } = msg;
 
       if (method === 'initialize') {
         respond(id, {
@@ -218,7 +313,7 @@ process.stdin.on('data', chunk => {
         continue;
       }
 
-      if (method === 'notifications/initialized' || method.startsWith('notifications/')) {
+      if (method === 'notifications/initialized' || method?.startsWith('notifications/')) {
         continue;
       }
 
@@ -246,7 +341,8 @@ process.stdin.on('data', chunk => {
 
       respondError(id, -32601, `Method not found: ${method}`);
     } catch (e) {
-      log('parse error:', e.message);
+      log('request error:', e.message);
+      respondError(id, -32000, e.message);
     }
   }
 });
