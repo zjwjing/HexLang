@@ -1,0 +1,36 @@
+{
+  "schema": "hexlang.hex-context-vectors/1.0",
+  "vectors": [
+    {
+      "input": "CPU overload",
+      "binary": "001001",
+      "index": 9,
+      "context_sha256": "d963e291a387990aeb9d5c55b9a96b8ca1400e3815ff90d8353def57fe54124f"
+    },
+    {
+      "input": "磁盘写满",
+      "binary": "011000",
+      "index": 24,
+      "context_sha256": "3fb4717eb9cceb2afd7142f2b7eb1c29f64e0e5472f1e0e35be63628f506016b"
+    },
+    {
+      "input": "service health degraded while requests queue",
+      "binary": "110110",
+      "index": 54,
+      "context_sha256": "8752bbb04d68184901931418b524b36d2a6aa6152cb96ff9c9661520d7ac6550"
+    },
+    {
+      "input": "姿态示例",
+      "binary": "101010",
+      "index": 42,
+      "context_sha256": "bd2e2ca6fb9552a18e985f2ca312a3e932d08506b46751134883256a6b872a3c"
+    }
+  ],
+  "index_feature": {
+    "dim": 64,
+    "center": 0.9128709291752768,
+    "distance_1": 0.27386127875258304,
+    "distance_2": 0.09128709291752768,
+    "nonzero_count": 5
+  }
+}
