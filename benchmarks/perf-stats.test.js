@@ -22,6 +22,19 @@ test('runBench warms up once and reports median across independent batches', () 
   assert.equal(result.ops, median(result.batchOps));
   assert.ok(Number.isFinite(result.ops) && result.ops > 0);
   assert.ok(Number.isFinite(result.totalMs) && result.totalMs > 0);
+  assert.ok(Number.isFinite(result.p95) && result.p95 >= result.p50);
+  assert.ok(result.p95 <= result.p99);
+});
+
+test('p95 handles small samples and single-sample runs', () => {
+  const single = runBench('single', () => {}, 1, { warmup: 0, batches: 1 });
+  assert.equal(single.samples, 1);
+  assert.equal(single.p95, single.min);
+  assert.equal(single.p95, single.max);
+
+  const small = runBench('small', () => { Math.sqrt(Number(Math.random())); }, 2, { warmup: 0, batches: 2 });
+  assert.equal(small.samples, 4);
+  assert.ok(Number.isFinite(small.p95) && small.p95 >= small.min && small.p95 <= small.max);
 });
 
 test('paired comparison alternates order and returns median speedup', () => {

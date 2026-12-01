@@ -46,6 +46,7 @@ export function runBench(name, fn, n, { warmup = 5_000, batches = 5 } = {}) {
     totalMs,
     p50: percentile(latencies, 50),
     p90: percentile(latencies, 90),
+    p95: percentile(latencies, 95),
     p99: percentile(latencies, 99),
     min: latencies[0],
     max: latencies.at(-1),
