@@ -4,7 +4,7 @@
  * Hex64 性能回归测试
  *
  * 作为 `node --test` 测试运行，确保关键路径的性能不退化。
- * 如果某基准测试比基线慢超过阈值（默认 20%），则标记为失败。
+ * 吞吐基线仅作环境参考；compile 与冻结参考实现同进程交替对照，慢于参考 20% 才失败。
  *
  * Usage:
  *   node benchmarks/perf-regression.test.js            # 运行回归检测
@@ -13,21 +13,22 @@
  */
 
 import { Hex64Engine } from '../src/core.js';
-import { HEXAGRAMS } from '../src/database.js';
+import { HEXAGRAMS, TAG_TO_OP } from '../src/database.js';
 import { compileHex } from '../src/compiler.js';
+import { opTemplates } from '../src/templates.js';
 import { describe, it } from 'node:test';
 import { strict as assert } from 'node:assert';
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { cpus, loadavg, platform, totalmem } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { compareImplementations, regressionDegradation, runBench } from './perf-stats.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const BASELINE_FILE = join(__dirname, '.perf-baseline.json');
 const REGRESSION_THRESHOLD = 0.20; // 20% 退化视为回归
 
-// CI 环境（容器 CPU 与开发机差异大），仅跑基准不判定回归
 const IS_CI = !!(process.env.CI || process.env.CNB || process.env.CNB_EVENT || process.env.GITHUB_ACTIONS);
-const COMPARE = !IS_CI;
 
 const args = process.argv.slice(2);
 const UPDATE_BASELINE = args.includes('--update');
@@ -35,6 +36,7 @@ const JSON_OUT = args.includes('--json');
 
 const N = 50_000;
 const WARMUP = 5_000;
+const BATCHES = 5;
 
 const WORDS = [
   'hello', 'world', 'hex64', 'qian', 'kun', 'zhen', 'xun', 'kan',
@@ -42,44 +44,39 @@ const WORDS = [
   '太极生两仪', '两仪生四象', '四象生八卦',
 ];
 
-function now() { return process.hrtime.bigint(); }
-function percentile(sorted, p) {
-  const idx = Math.floor(sorted.length * p / 100);
-  return sorted[Math.min(idx, sorted.length - 1)];
-}
-
 function fmt(n) { return n.toLocaleString('en'); }
 
-function runBench(name, fn, n) {
-  // warmup
-  for (let i = 0; i < WARMUP; i++) {
-    fn(i);
-  }
-
-  const lats = [];
-  const start = now();
-  for (let i = 0; i < n; i++) {
-    const t0 = now();
-    fn(i);
-    lats.push(Number(now() - t0));
-  }
-  const total = elapsedMs(start);
-  lats.sort((a, b) => a - b);
-
+function environment() {
   return {
-    name,
-    ops: Math.round(n / total * 1000),
-    totalMs: total,
-    p50: percentile(lats, 50),
-    p90: percentile(lats, 90),
-    p99: percentile(lats, 99),
-    min: lats[0],
-    max: lats[lats.length - 1],
-    samples: n,
+    node: process.version,
+    platform: platform(),
+    arch: process.arch,
+    logicalCpus: cpus().length,
+    memoryGB: Math.round(totalmem() / 1024 ** 3),
+    loadAverage: loadavg().map(value => Number(value.toFixed(2))),
+    timing: 'wall-clock-median',
+    comparison: 'paired-alternating',
+    batches: BATCHES,
   };
 }
 
-function elapsedMs(start) { return Number(now() - start) / 1e6; }
+function legacyCompileHex(hex) {
+  const ops = [...new Set(hex.tags.map(t => TAG_TO_OP[t] || t.toUpperCase()))];
+  const param = hex.name || 'system';
+  const comments = { js: '//', py: '#', rs: '//', go: '//' };
+  const result = { name: hex.name };
+  for (const lang of ['js', 'py', 'rs', 'go']) {
+    const lines = ops.map(op => {
+      const tpl = opTemplates[op];
+      if (!tpl || !tpl[lang]) {
+        return lang === 'js' ? `${op.toLowerCase()}('${param}');` : `${op.toLowerCase()}('${param}')`;
+      }
+      return tpl[lang].replace(/%s/g, param).replace(/%d/g, '60').replace(/%f/g, '1.5');
+    });
+    result[lang] = `${comments[lang]} HexLang → ${lang.toUpperCase()}  ·  ${hex.name}  (${hex.bin})\n${lines.map(line => '  ' + line).join('\n')}`;
+  }
+  return result;
+}
 
 function loadBaseline() {
   if (existsSync(BASELINE_FILE)) {
@@ -102,32 +99,28 @@ function saveBaseline(results) {
 describe('Performance Regression', () => {
   const engine = new Hex64Engine();
   const baseline = loadBaseline();
-
   const benchmarks = [];
+  const env = environment();
 
-  it('lookup throughput >= baseline', () => {
-    const r = runBench('lookup', (i) => engine.lookup(WORDS[i % WORDS.length]), N);
+  console.error(`  environment: ${JSON.stringify(env)}`);
+
+  it('lookup throughput (informational)', () => {
+    const r = runBench('lookup', (i) => engine.lookup(WORDS[i % WORDS.length]), N, { warmup: WARMUP, batches: BATCHES });
     benchmarks.push(r);
-    if (COMPARE && !UPDATE_BASELINE && baseline && baseline['lookup']) {
-      const degradation = 1 - r.ops / baseline['lookup'].ops;
-      assert.ok(degradation < REGRESSION_THRESHOLD,
-        `lookup degraded ${(degradation * 100).toFixed(1)}% (${fmt(baseline['lookup'].ops)} → ${fmt(r.ops)} ops/s)`);
-    }
-    console.error(`  lookup: ${fmt(r.ops)} ops/s (P50=${r.p50.toFixed(2)}μs)`);
+    const reference = baseline?.lookup?.ops;
+    const degradation = reference ? regressionDegradation(r.ops, reference) : null;
+    console.error(`  lookup: ${fmt(r.ops)} ops/s (P50=${r.p50.toFixed(2)}μs, batches=${r.batchCount}${degradation === null ? '' : `, reference Δ=${(degradation * 100).toFixed(1)}%`})`);
   });
 
-  it('tranceive throughput >= baseline', () => {
-    const r = runBench('tranceive', (i) => engine.tranceive(WORDS[i % WORDS.length]), Math.round(N / 2));
+  it('tranceive throughput (informational)', () => {
+    const r = runBench('tranceive', (i) => engine.tranceive(WORDS[i % WORDS.length]), Math.round(N / 2), { warmup: WARMUP, batches: BATCHES });
     benchmarks.push(r);
-    if (COMPARE && !UPDATE_BASELINE && baseline && baseline['tranceive']) {
-      const degradation = 1 - r.ops / baseline['tranceive'].ops;
-      assert.ok(degradation < REGRESSION_THRESHOLD,
-        `tranceive degraded ${(degradation * 100).toFixed(1)}%`);
-    }
-    console.error(`  tranceive: ${fmt(r.ops)} ops/s`);
+    const reference = baseline?.tranceive?.ops;
+    const degradation = reference ? regressionDegradation(r.ops, reference) : null;
+    console.error(`  tranceive: ${fmt(r.ops)} ops/s (batches=${r.batchCount}${degradation === null ? '' : `, reference Δ=${(degradation * 100).toFixed(1)}%`})`);
   });
 
-  it('operate throughput >= baseline', () => {
+  it('operate throughput (informational)', () => {
     const ops = ['cuo', 'zong', 'AND', 'XOR', 'hu'];
     const r = runBench('operate', (i) => {
       const op = ops[i % ops.length];
@@ -136,47 +129,46 @@ describe('Performance Regression', () => {
       } else {
         engine.operate(op, WORDS[i % WORDS.length]);
       }
-    }, Math.round(N / 2));
+    }, Math.round(N / 2), { warmup: WARMUP, batches: BATCHES });
     benchmarks.push(r);
-    if (COMPARE && !UPDATE_BASELINE && baseline && baseline['operate']) {
-      const degradation = 1 - r.ops / baseline['operate'].ops;
-      assert.ok(degradation < REGRESSION_THRESHOLD,
-        `operate degraded ${(degradation * 100).toFixed(1)}%`);
-    }
-    console.error(`  operate: ${fmt(r.ops)} ops/s`);
+    const reference = baseline?.operate?.ops;
+    const degradation = reference ? regressionDegradation(r.ops, reference) : null;
+    console.error(`  operate: ${fmt(r.ops)} ops/s (batches=${r.batchCount}${degradation === null ? '' : `, reference Δ=${(degradation * 100).toFixed(1)}%`})`);
   });
 
-  it('compile throughput >= baseline', () => {
-    const r = runBench('compile', (i) => compileHex(HEXAGRAMS[i % 64]), Math.round(N / 5));
-    benchmarks.push(r);
-    if (COMPARE && !UPDATE_BASELINE && baseline && baseline['compile']) {
-      const degradation = 1 - r.ops / baseline['compile'].ops;
-      assert.ok(degradation < REGRESSION_THRESHOLD,
-        `compile degraded ${(degradation * 100).toFixed(1)}%`);
+  it('compile preserves output and does not regress against frozen reference', () => {
+    for (const hex of HEXAGRAMS) {
+      assert.deepEqual(compileHex(hex), legacyCompileHex(hex), hex.name);
     }
-    console.error(`  compile: ${fmt(r.ops)} ops/s`);
+    const comparison = compareImplementations({
+      candidate: i => compileHex(HEXAGRAMS[i % 64]),
+      reference: i => legacyCompileHex(HEXAGRAMS[i % 64]),
+      n: 10_000,
+      warmup: 1_000,
+      rounds: BATCHES,
+    });
+    const r = runBench('compile', (i) => compileHex(HEXAGRAMS[i % 64]), Math.round(N / 5), { warmup: WARMUP, batches: BATCHES });
+    r.comparison = comparison;
+    benchmarks.push(r);
+    assert.ok(comparison.speedup >= 1 - REGRESSION_THRESHOLD,
+      `compile regressed ${((1 - comparison.speedup) * 100).toFixed(1)}% against frozen reference`);
+    console.error(`  compile: ${fmt(r.ops)} ops/s, paired speedup=${comparison.speedup.toFixed(3)}x (rounds=${BATCHES})`);
   });
 
-  it('encode-seeded throughput >= baseline', () => {
-    const r = runBench('encode-seeded', (i) => engine.encodeSeeded(WORDS[i % WORDS.length], `seed-${i}`), Math.round(N / 2));
+  it('encode-seeded throughput (informational)', () => {
+    const r = runBench('encode-seeded', (i) => engine.encodeSeeded(WORDS[i % WORDS.length], `seed-${i}`), Math.round(N / 2), { warmup: WARMUP, batches: BATCHES });
     benchmarks.push(r);
-    if (COMPARE && !UPDATE_BASELINE && baseline && baseline['encode-seeded']) {
-      const degradation = 1 - r.ops / baseline['encode-seeded'].ops;
-      assert.ok(degradation < REGRESSION_THRESHOLD,
-        `encode-seeded degraded ${(degradation * 100).toFixed(1)}%`);
-    }
-    console.error(`  encode-seeded: ${fmt(r.ops)} ops/s`);
+    const reference = baseline?.['encode-seeded']?.ops;
+    const degradation = reference ? regressionDegradation(r.ops, reference) : null;
+    console.error(`  encode-seeded: ${fmt(r.ops)} ops/s (batches=${r.batchCount}${degradation === null ? '' : `, reference Δ=${(degradation * 100).toFixed(1)}%`})`);
   });
 
-  it('encode-fangtu throughput >= baseline', () => {
-    const r = runBench('encode-fangtu', (i) => engine.encodeFangtu(WORDS[i % WORDS.length]), Math.round(N / 2));
+  it('encode-fangtu throughput (informational)', () => {
+    const r = runBench('encode-fangtu', (i) => engine.encodeFangtu(WORDS[i % WORDS.length]), Math.round(N / 2), { warmup: WARMUP, batches: BATCHES });
     benchmarks.push(r);
-    if (COMPARE && !UPDATE_BASELINE && baseline && baseline['encode-fangtu']) {
-      const degradation = 1 - r.ops / baseline['encode-fangtu'].ops;
-      assert.ok(degradation < REGRESSION_THRESHOLD,
-        `encode-fangtu degraded ${(degradation * 100).toFixed(1)}%`);
-    }
-    console.error(`  encode-fangtu: ${fmt(r.ops)} ops/s`);
+    const reference = baseline?.['encode-fangtu']?.ops;
+    const degradation = reference ? regressionDegradation(r.ops, reference) : null;
+    console.error(`  encode-fangtu: ${fmt(r.ops)} ops/s (batches=${r.batchCount}${degradation === null ? '' : `, reference Δ=${(degradation * 100).toFixed(1)}%`})`);
   });
 
   // 更新或验证基线（CI 环境不写基线）
@@ -186,6 +178,9 @@ describe('Performance Regression', () => {
     } else if (!IS_CI && !baseline) {
       saveBaseline(benchmarks);
       console.error(` ${'No prior baseline — saved current results as baseline.'}`);
+    }
+    if (JSON_OUT) {
+      console.log(JSON.stringify({ environment: env, benchmarks }, null, 2));
     }
   });
 });

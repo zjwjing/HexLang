@@ -1,6 +1,7 @@
 """Hex64 Python Encoder 单元测试"""
 import unittest
 import json
+import importlib.util
 import sys
 from pathlib import Path
 
@@ -107,12 +108,28 @@ class TestHex64Encoder(unittest.TestCase):
         self.assertIn('gpio_state', interpretation)
 
     def test_tool_schema(self):
-        """工具 Schema 应符合 OpenAI 规范"""
+        """工具 Schema 应与生产注册表使用相同的 input 契约"""
         schema = self.encoder.get_tool_schema()
+        parameters = schema['function']['parameters']
         self.assertEqual(schema['type'], 'function')
-        self.assertIn('function', schema)
         self.assertEqual(schema['function']['name'], 'hex64_encode')
-        self.assertIn('parameters', schema['function'])
+        self.assertEqual(parameters['required'], ['input'])
+        self.assertEqual(parameters['additionalProperties'], False)
+        self.assertEqual(set(parameters['properties']), {'input'})
+        self.assertEqual(parameters['properties']['input']['minLength'], 1)
+        self.assertEqual(parameters['properties']['input']['maxLength'], 8000)
+
+    def test_qwen_example_uses_the_same_tool_schema(self):
+        example_path = Path(__file__).resolve().parent.parent / 'examples' / 'qwen-hex64-integration.py'
+        spec = importlib.util.spec_from_file_location('qwen_hex64_integration_example', example_path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+
+        parameters = module.Hex64Encoder().get_tool_schema()['function']['parameters']
+
+        self.assertEqual(parameters['required'], ['input'])
+        self.assertEqual(parameters['additionalProperties'], False)
+        self.assertEqual(set(parameters['properties']), {'input'})
 
 
 class TestQuickEncode(unittest.TestCase):
