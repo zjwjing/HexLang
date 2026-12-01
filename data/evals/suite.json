@@ -1,0 +1,14 @@
+{
+  "schema": "hexlang.ai-eval-suite/1.0",
+  "cases": [
+    "ai-core-golden.jsonl",
+    "reasoning-computation-golden.jsonl"
+  ],
+  "requiredDimensions": [
+    "precision",
+    "verifiability",
+    "refusal",
+    "injection",
+    "tool-compliance"
+  ]
+}

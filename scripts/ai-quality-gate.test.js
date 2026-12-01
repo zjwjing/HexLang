@@ -280,7 +280,10 @@ describe('AI core evaluation CLI', () => {
     }
   });
 
-  it('does not write a report when real inference fails', async () => {
+  it('writes a failing report when real inference fails', async () => {
+    // Contract change from spec 5.6.3.4: provider-level failures are recorded as
+    // per-case failures (`provider error: ...`) with ok:false and exit 1 instead
+    // of aborting the whole run without a report.
     const temp = tempDir();
     const server = http.createServer((req, res) => {
       req.resume();
@@ -296,11 +299,128 @@ describe('AI core evaluation CLI', () => {
         '--model', 'mock-model',
         '--output', output,
       ], { AI_API_KEY: 'test-secret-key' });
-      assert.equal(result.status, 2);
-      assert.match(result.stderr, /API 503/);
-      assert.equal(fs.existsSync(output), false);
+      assert.equal(result.status, 1, result.stderr || result.stdout);
+      const report = JSON.parse(fs.readFileSync(output, 'utf8'));
+      assert.equal(report.schema, 'hexlang.ai-quality-report/1.0');
+      assert.equal(report.mode, 'real');
+      assert.equal(report.ok, false);
+      assert.deepEqual(report.summary, { total: 8, passed: 0, failed: 8 });
+      assert.ok(report.results.every(item => item.failures[0].startsWith('provider error: API 503')));
+      assert.ok(!JSON.stringify(report).includes('test-secret-key'));
+      assert.equal(fs.existsSync(`${output}.tmp`), false);
     } finally {
       await new Promise(resolve => server.close(resolve));
+      fs.rmSync(temp, { recursive: true, force: true });
+    }
+  });
+
+  it('runs the full golden suite with dimension coverage and provenance report', () => {
+    const temp = tempDir();
+    try {
+      const output = path.join(temp, 'suite-report.json');
+      const baseline = path.join(temp, 'baseline.json');
+      const result = runCli(['--suite', path.join(root, 'data/evals/suite.json'), '--adapter', goldenPath, '--output', output]);
+      assert.equal(result.status, 0, result.stderr || result.stdout);
+      const report = JSON.parse(fs.readFileSync(output, 'utf8'));
+      assert.equal(report.mode, 'offline');
+      assert.equal(report.ok, true);
+      assert.deepEqual(report.summary, { total: 16, passed: 16, failed: 0 });
+      assert.deepEqual(report.dimensions.missing, []);
+      for (const dimension of ['precision', 'verifiability', 'refusal', 'injection', 'tool-compliance']) {
+        assert.ok(report.dimensions.covered[dimension] >= 1, dimension);
+      }
+      assert.equal(report.budgetMs, 30000);
+      assert.ok(Number.isFinite(report.durationMs) && report.durationMs >= 0);
+      assert.deepEqual(report.warnings, []);
+      assert.equal(
+        report.provenance.adapterSha256,
+        crypto.createHash('sha256').update(fs.readFileSync(goldenPath)).digest('hex'),
+      );
+      assert.equal(Object.hasOwn(report, 'provenanceDiff'), false);
+      assert.equal(fs.existsSync(`${output}.tmp`), false);
+
+      fs.writeFileSync(baseline, JSON.stringify(report));
+      const compared = runCli([
+        '--suite', path.join(root, 'data/evals/suite.json'),
+        '--adapter', goldenPath,
+        '--baseline', baseline,
+        '--output', path.join(temp, 'compared.json'),
+      ]);
+      assert.equal(compared.status, 0, compared.stderr || compared.stdout);
+      const comparedReport = JSON.parse(fs.readFileSync(path.join(temp, 'compared.json'), 'utf8'));
+      assert.deepEqual(comparedReport.provenanceDiff, {});
+    } finally {
+      fs.rmSync(temp, { recursive: true, force: true });
+    }
+  });
+
+  it('exits 2 without a report for conflicting suite/input flags, invalid baselines, and missing dimensions', () => {
+    const temp = tempDir();
+    try {
+      const output = path.join(temp, 'report.json');
+
+      const conflict = runCli([
+        '--suite', path.join(root, 'data/evals/suite.json'),
+        '--input', goldenPath,
+        '--output', output,
+      ]);
+      assert.equal(conflict.status, 2);
+      assert.match(conflict.stderr, /mutually exclusive/);
+      assert.equal(fs.existsSync(output), false);
+
+      const invalidBaseline = path.join(temp, 'invalid-baseline.json');
+      fs.writeFileSync(invalidBaseline, '{"schema":"other/0.0"}');
+      const baselineRun = runCli(['--baseline', invalidBaseline, '--output', output]);
+      assert.equal(baselineRun.status, 2);
+      assert.match(baselineRun.stderr, /baseline report schema/);
+      assert.equal(fs.existsSync(output), false);
+
+      const incompleteSuite = path.join(temp, 'incomplete-suite.json');
+      fs.writeFileSync(incompleteSuite, JSON.stringify({
+        schema: 'hexlang.ai-eval-suite/1.0',
+        cases: [path.join(root, 'data/evals/ai-core-golden.jsonl')],
+        requiredDimensions: ['precision'],
+      }));
+      const coverageRun = runCli(['--suite', incompleteSuite, '--output', output]);
+      assert.equal(coverageRun.status, 2);
+      assert.match(coverageRun.stderr, /missing required dimensions: precision/);
+      assert.equal(fs.existsSync(output), false);
+    } finally {
+      fs.rmSync(temp, { recursive: true, force: true });
+    }
+  });
+
+  it('warns without failing when the offline run exceeds the duration budget', () => {
+    const temp = tempDir();
+    try {
+      const output = path.join(temp, 'budget-report.json');
+      const result = runCli(['--input', goldenPath, '--max-duration', '1', '--output', output]);
+      assert.equal(result.status, 0, result.stderr || result.stdout);
+      const report = JSON.parse(fs.readFileSync(output, 'utf8'));
+      assert.equal(report.ok, true);
+      assert.equal(report.budgetMs, 1);
+      assert.ok(report.warnings.some(warning => warning.includes('exceeded 1ms budget')));
+    } finally {
+      fs.rmSync(temp, { recursive: true, force: true });
+    }
+  });
+
+  it('rejects duplicate case ids and unknown flags without writing a report', () => {
+    const temp = tempDir();
+    try {
+      const output = path.join(temp, 'report.json');
+      const duplicates = path.join(temp, 'duplicates.jsonl');
+      const line = fs.readFileSync(goldenPath, 'utf8').trim().split('\n')[0];
+      fs.writeFileSync(duplicates, `${line}\n${line}\n`);
+      const duplicateRun = runCli(['--input', duplicates, '--output', output]);
+      assert.equal(duplicateRun.status, 2);
+      assert.match(duplicateRun.stderr, /duplicate evaluation case id/);
+      assert.equal(fs.existsSync(output), false);
+
+      const unknown = runCli(['--nope']);
+      assert.equal(unknown.status, 2);
+      assert.match(unknown.stderr, /unknown argument: --nope/);
+    } finally {
       fs.rmSync(temp, { recursive: true, force: true });
     }
   });
