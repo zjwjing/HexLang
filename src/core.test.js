@@ -98,6 +98,8 @@ describe('Hex64Engine', () => {
       const w = engine.lookup('world').bin;
       const expected = h.split('').map((b, i) => b ^ w[i]).join('');
       assert.equal(r.resultBin, expected);
+      assert.equal(r.resultBin, engine.operate('XOR', 'hello', 'world').resultBin);
+      assert.match(r.detail, /等价 XOR/);
     });
 
     it('AND works correctly', () => {

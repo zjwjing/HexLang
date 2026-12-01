@@ -18,7 +18,7 @@ import { compileHex } from './compiler.js';
 function _hash(input) {
   if (typeof input !== 'string') input = String(input);
   let h = 5381;
-  for (let i = 0; i < input.length; i++) h = (h << 5) + h + input.charCodeAt(i);
+  for (const char of input) h = (h << 5) + h + char.codePointAt(0);
   return h >>> 0;
 }
 

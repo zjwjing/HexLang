@@ -4,8 +4,22 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { Hex64Engine } from './core.js';
 import { buildHexContext, formatHexContext } from './hex-context.js';
+import * as hexContext from './hex-context.js';
 
 const vectors = JSON.parse(readFileSync(new URL('./core/hex_context_vectors.json', import.meta.url), 'utf8'));
+
+function canonicalJson(value) {
+  if (Array.isArray(value)) return `[${value.map(canonicalJson).join(',')}]`;
+  if (value && typeof value === 'object') {
+    return `{${Object.keys(value).sort().map(key => `${JSON.stringify(key)}:${canonicalJson(value[key])}`).join(',')}}`;
+  }
+  return JSON.stringify(value);
+}
+
+function reseal(context) {
+  const fingerprint = Object.fromEntries(Object.entries(context).filter(([key]) => key !== 'features' && key !== 'context_sha256'));
+  context.context_sha256 = createHash('sha256').update(canonicalJson(fingerprint)).digest('hex');
+}
 
 describe('HexContext', () => {
   it('builds a deterministic structured context from an input', () => {
@@ -57,5 +71,42 @@ describe('HexContext', () => {
 
   it('rejects empty input', () => {
     assert.throws(() => buildHexContext(''), TypeError);
+  });
+
+  it('validates a freshly built context', () => {
+    assert.deepEqual(hexContext.validateHexContext(buildHexContext('CPU overload')), []);
+  });
+
+  it('rejects fields outside the frozen schema', () => {
+    const context = buildHexContext('CPU overload');
+    context.unexpected = true;
+    assert.ok(hexContext.validateHexContext(context).some(error => error.includes('unexpected')));
+  });
+
+  it('rejects forged canonical structures even after their digest is recomputed', () => {
+    const mutations = [
+      context => { context.structure.transformations.cuo.binary = context.encoding.binary; },
+      context => { context.structure.palace.element = '水'; },
+      context => { context.structure.line_stats.total = 5; },
+      context => { context.sources.source_ids = ['forged-source']; },
+    ];
+    for (const mutate of mutations) {
+      const context = buildHexContext('CPU overload');
+      mutate(context);
+      reseal(context);
+      assert.ok(hexContext.validateHexContext(context).length > 0);
+    }
+  });
+
+  it('detects authoritative content changed without updating the digest', () => {
+    const context = buildHexContext('CPU overload');
+    context.hexagram.category = 'tampered';
+    assert.ok(hexContext.validateHexContext(context).some(error => error.includes('context_sha256')));
+  });
+
+  it('detects a changed derived index feature', () => {
+    const context = buildHexContext('CPU overload');
+    context.features.index_embedding_64d[0] += 0.5;
+    assert.ok(hexContext.validateHexContext(context).some(error => error.includes('index_embedding_64d')));
   });
 });

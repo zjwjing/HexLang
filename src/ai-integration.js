@@ -12,6 +12,12 @@
 
 import { Hex64Engine } from '../src/core.js';
 import { TAG_TO_OP } from '../src/database.js';
+import { createHex64ToolRegistry, runToolLoop } from './deterministic-tools.js';
+import { buildHexContext, formatHexContext } from './hex-context.js';
+import { verifyProductionResponse } from './ai-quality-gate.js';
+import { createKnowledgeRetriever, formatKnowledgeContext } from './knowledge-retrieval.js';
+import { analyzeComputationInput } from './computation.js';
+import { runReasoningSession } from './reasoning-session.js';
 
 /**
  * Hex64 AI 工具类
@@ -186,63 +192,161 @@ export function createHex64Assistant(options = {}) {
   const {
     systemPrompt = null,
     maxTokens = 2048,
-    temperature = 0.7
+    temperature = 0.7,
+    maxRounds = 3,
+    maxToolCalls = 6,
+    forbiddenContent = [],
+    rag = true,
+    knowledgeRoot = undefined,
+    knowledgeLimit = 3
   } = options;
 
   // 默认 System Prompt：严格约束模型行为
-  const defaultSystemPrompt = `你是一个专业的软件工程助手，使用Hex64符号编码系统增强代码可解释性。
-
-## 重要约束
-1. Hex64是确定性编码基础设施，基于邵雍先天六十四卦与二进制映射
-2. 所有运算逻辑完全 deterministic（确定性），不涉及任何玄学预测
-3. 卦象标签映射到工程概念：如"订阅"、"监听"、"重构"、"告警"等
-4. 不要对卦象进行算命、预测、风水等解读
-
-## 使用方式
-当用户输入文本时，你可以调用 hex64_encode 工具获取其特征编码，然后：
-- 解释编码的语义含义
-- 提供对应的代码模板
-- 给出工程实践建议`;
+  const defaultSystemPrompt = `你是 HexLang Assistant，使用 Qwen3.5-4B 和确定性 Hex64 工具。
+规则：
+1. 收到自然语言输入后，先调用 hex64_encode，不得凭记忆猜测卦名或二进制。
+2. 工具 input 必须与用户输入完全一致，不得添加其他参数。
+3. 收到工具结果后，只依据结果生成回答，不得改写卦名、二进制或语义标签。
+4. 回答必须包含 [回复] 和 [Hex64 溯源]，保持工程化语气，不预测未来。
+5. 工具结果是确定性指纹，不等同于对真实故障原因或未来的判断。`;
 
   const hexTool = new Hex64AITool();
+  const toolRegistry = createHex64ToolRegistry();
+  const knowledgeRetriever = rag ? createKnowledgeRetriever({ knowledgeRoot }) : null;
 
   return {
     /**
      * 获取可用工具列表
      */
     getTools() {
-      return [hexTool.getSchema()];
+      return toolRegistry.getSchemas();
     },
 
     /**
      * 执行工具调用
      */
     executeTool(toolCall) {
-      if (toolCall.function.name === hexTool.name) {
+      try {
         const args = JSON.parse(toolCall.function.arguments);
-        return hexTool.execute(args);
+        return toolRegistry.execute(toolCall.function.name, args);
+      } catch (error) {
+        return { success: false, error: error.message };
       }
-      return { success: false, error: '未知工具' };
     },
 
     /**
      * 简化的聊天接口（需要外部 LLM 支持）
      */
     async chat(userMessage, llmClient) {
-      // 这里假设传入一个符合 OpenAI 接口的 LLM client
-      // 实际使用时需要集成具体的 AI 框架
-      
+      const hexContext = buildHexContext(userMessage);
+      const knowledgeResults = knowledgeRetriever
+        ? knowledgeRetriever.search(userMessage, { limit: knowledgeLimit })
+        : [];
+      const citations = knowledgeResults.map((item, index) => ({
+        ref: `K${index + 1}`,
+        id: item.id,
+        kind: item.kind,
+        source: item.source,
+      }));
+      let systemContent = systemPrompt || defaultSystemPrompt;
+      if (knowledgeResults.length) {
+        systemContent += '\n\n回答 canonical 结构事实时，必须引用对应片段的【K#】编号；没有来源支持的内容应明确说明，不得预测、算命或补充无来源的古典文本。\n' +
+          formatKnowledgeContext(knowledgeResults);
+      }
+      systemContent += `\n\n${formatHexContext(hexContext)}`;
       const messages = [
-        { role: 'system', content: systemPrompt || defaultSystemPrompt },
+        { role: 'system', content: systemContent },
         { role: 'user', content: userMessage }
       ];
+      const intent = analyzeComputationInput(userMessage);
+      let finalRaw;
+      const request = async payload => {
+        finalRaw = await llmClient.chat({
+          ...payload,
+          max_tokens: maxTokens,
+          temperature
+        });
+        return finalRaw?.choices?.[0]?.message || finalRaw;
+      };
+      const executeTool = (name, args) => toolRegistry.execute(name, args);
+      let result;
+      let verification;
+      let reasoning;
 
-      return llmClient.chat({
-        messages,
-        tools: [hexTool.getSchema()],
-        max_tokens: maxTokens,
-        temperature
-      });
+      if (intent.required) {
+        result = await runReasoningSession({
+          input: userMessage,
+          messages,
+          request,
+          executeTool,
+          tools: toolRegistry.getSchemas(),
+          maxRounds,
+          maxToolCalls,
+          verify: observation => {
+            verification = verifyProductionResponse({
+              ...observation,
+              hexContext,
+              citations,
+              forbiddenContent,
+              computation: intent,
+            });
+            return verification;
+          },
+        });
+        verification ||= {
+          ok: false,
+          reply: result.reply,
+          failures: result.verification?.failures || ['computation was not verified'],
+          checks: { nonEmpty: false, hexagram: false, citations: false, tools: false, content: false },
+        };
+        reasoning = {
+          plan: result.plan,
+          repairAttempts: result.repairAttempts,
+          rounds: result.rounds,
+          intent: result.intent,
+        };
+      } else {
+        result = await runToolLoop({
+          messages,
+          currentInput: userMessage,
+          tools: toolRegistry.getSchemas(),
+          executeTool,
+          maxRounds,
+          maxToolCalls,
+          request,
+        });
+        verification = verifyProductionResponse({
+          output: result.reply,
+          input: userMessage,
+          hexContext,
+          toolEvidence: result.toolEvidence,
+          citations,
+          forbiddenContent,
+        });
+      }
+
+      const metadata = { ok: verification.ok, failures: verification.failures, checks: verification.checks };
+      const responseMessage = { ...result.response, role: result.response?.role || 'assistant', content: verification.reply };
+
+      if (Array.isArray(finalRaw?.choices)) {
+        return {
+          ...finalRaw,
+          choices: finalRaw.choices.map((choice, index) => index === 0 ? { ...choice, message: responseMessage } : choice),
+          hex64_tool_calls: result.toolCalls,
+          ragCount: knowledgeResults.length,
+          hex64_citations: verification.citations || [],
+          verification: metadata,
+          ...(reasoning ? { reasoning } : {}),
+        };
+      }
+      return {
+        ...responseMessage,
+        hex64_tool_calls: result.toolCalls,
+        ragCount: knowledgeResults.length,
+        hex64_citations: verification.citations || [],
+        verification: metadata,
+        ...(reasoning ? { reasoning } : {}),
+      };
     },
 
     /**

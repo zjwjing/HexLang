@@ -40,6 +40,13 @@ describe('encodeRule', () => {
     assert.equal(encoded.tags.length, 6);
   });
 
+  it('非 BMP 字符按 Unicode 码点哈希，与核心编码一致', () => {
+    const rule = { name: '规则🚀', conditions: ['cpu_usage > 80%'], action: '告告🚀' };
+    const expected = new Hex64Engine().lookup(ruleSignature(rule));
+    assert.equal(encodeRule(rule).hash, expected.hash);
+    assert.equal(encodeRule(rule).bin, expected.bin);
+  });
+
   it('相同规则编码稳定', () => {
     assert.equal(encodeRule(R1).bin, encodeRule(R1).bin);
     assert.equal(encodeRule(R1).signature, encodeRule(R1).signature);

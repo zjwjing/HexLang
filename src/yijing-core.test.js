@@ -1,9 +1,34 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { YiJingCore } from './yijing-core.js';
+import canonicalHexagrams from '../data/knowledge/canonical/hexagrams.json' with { type: 'json' };
+import canonicalLines from '../data/knowledge/canonical/najia-lines.json' with { type: 'json' };
 
 describe('YiJingCore — 结构计算内核', () => {
   const y = new YiJingCore();
+
+  describe('canonical 知识库', () => {
+    it('默认内核返回 canonical 卦象与爻记录', () => {
+      const hex = y.hexagram('111111');
+      assert.equal(hex.id, 'hex-001');
+      assert.deepEqual(hex.source_ids, ['S001']);
+      assert.equal(hex.shi_yao, 6);
+      assert.equal(hex.ying_yao, 3);
+
+      const line = y.lineDetails(1)[0];
+      assert.equal(line.id, 'hex-001-line-1');
+      assert.equal(line.position, 1);
+      assert.equal(line.hexagram_id, 'hex-001');
+      assert.deepEqual(line.source_ids, ['S001']);
+    });
+
+    it('canonical 数据数量与运行时索引一致', () => {
+      assert.equal(canonicalHexagrams.hexagrams.length, 64);
+      assert.equal(canonicalLines.lines.length, 384);
+      assert.equal(y.hexagramByNumber(64).id, 'hex-064');
+      assert.equal(y.lineDetails(64).length, 6);
+    });
+  });
 
   describe('层次转换', () => {
     it('两仪映射正确', () => {

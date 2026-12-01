@@ -245,7 +245,7 @@ export class Hex64Engine {
       case 'bian':
         if (secondBits) {
           resultBits = bits.map((b, i) => b ^ secondBits[i]);
-          detail = `与「${secondHex.name}」按位异或（变卦）`;
+          detail = `与「${secondHex.name}」按位异或（bian 等价 XOR）`;
         } else {
           resultBits = bits.map(b => b ^ 1);
           detail = '每位取反（无第二输入，默认全变）';

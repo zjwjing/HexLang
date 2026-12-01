@@ -3,8 +3,8 @@
 
 export const opTemplates = {
   'INIT':     { js: 'process.run(\'%s\');',                           py: 'process.run(\'%s\')',                           rs: 'system::init(mode: "%s");',                          go: 'system.Init(map[string]string{"mode": "%s"})' },
-  'RUN':     { js: 'process.stop(\'%s\');',                           py: 'process.stop(\'%s\')',                           rs: 'process::stop("%s");',                          go: 'process.Stop("%s")' },
-  'STOP':     { js: 'scheduler.pause(\'%s\');',                           py: 'scheduler.pause(\'%s\')',                           rs: 'scheduler::pause("%s");',                          go: 'scheduler.Pause("%s")' },
+  'RUN':     { js: 'process.run(\'%s\');',                           py: 'process.run(\'%s\')',                           rs: 'process::run("%s");',                          go: 'process.Run("%s")' },
+  'STOP':     { js: 'process.stop(\'%s\');',                           py: 'process.stop(\'%s\')',                           rs: 'process::stop("%s");',                          go: 'process.Stop("%s")' },
   'PAUSE':     { js: 'await delay(%d);',                           py: 'await asyncio.sleep(%d)',                           rs: 'await delay(%d);',                          go: 'go delay(%d)' },
   'WAIT':     { js: 'await async_task(\'%s\');',                           py: 'await async_task(\'%s\')',                           rs: 'delay(%d).await;',                          go: 'delay(%d)' },
   'ASYNC':     { js: 'poll(\'%s\', interval=%d);',                           py: 'poll(\'%s\', interval=%d)',                           rs: 'poll("%s", interval=%d);',                          go: 'poll("%s", interval=%d)' },
@@ -157,7 +157,7 @@ export const opTemplates = {
   'TRANSFORM':     { js: '// %s is a primitive type',                           py: '# %s is a primitive type',                           rs: '// %s is a primitive type',                          go: '// %s is a primitive type' },
   'PRIMITIVE':     { js: 'cluster.scaleUp(%d);',                           py: 'cluster.scale_up(%d)',                           rs: 'cluster::scale_up(%d);',                          go: 'cluster.ScaleUp(%d)' },
   'POWER':     { js: 'await new Promise(r => setTimeout(r, %d));',                           py: 'await asyncio.sleep(%d)',                           rs: 'await tokio::time::sleep(Duration::from_millis(%d)).await;',                          go: 'go time.Sleep(%d * time.Millisecond)' },
-  'SLEEP':     { js: 'logger.info(\'%s\')\\\\n// keep低调',                           py: 'logger.info(\'%s\')\\\\n# keep 低调',                           rs: 'tokio::time::sleep(Duration::from_millis(%d)).await;',                          go: 'time.Sleep(%d * time.Millisecond)' },
+  'SLEEP':     { js: 'logger.info(\'%s\')\\\\\\\\n// keep低调',                           py: 'logger.info(\'%s\')\\\\\\\\n# keep 低调',                           rs: 'tokio::time::sleep(Duration::from_millis(%d)).await;',                          go: 'time.Sleep(%d * time.Millisecond)' },
   'HUMBLE':     { js: 'service.deregister(\'%s\');',                           py: 'service.deregister(\'%s\')',                           rs: 'service::deregister("%s");',                          go: 'service.Deregister("%s")' },
   'WITHDRAW':     { js: 'import { %s } from \'dependency\';',                           py: 'from dependency import %s',                           rs: 'use %s ::dependency\';',                          go: 'import "%s "dependency\'' },
   'DEPEND':     { js: 'pool.acquire(\'%s\');',                           py: 'pool.acquire(\'%s\')',                           rs: 'use dependency::%s;',                          go: 'import "dependency/packages/%s"' },

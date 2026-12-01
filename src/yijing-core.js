@@ -4,9 +4,9 @@
  * 纯确定性符号计算：四象/八卦/64卦层次转换、卦变运算、五行生克、八宫世应查询。
  * 本模块不做任何吉凶判断、算命或预测，所有输出均为结构化符号映射。
  *
- * Data source: data/yijing_reference.json (CC0 + MIT, see meta.sources)
+ * Data source: data/knowledge/canonical (CC0 + MIT, see data/knowledge/manifest.json)
  */
-import reference from '../data/yijing_reference.json' with { type: 'json' };
+import { yijingReference as reference } from './yijing-data.js';
 
 const SI_XIANG = ['老阴', '少阳', '少阴', '老阳']; // 2-bit: 00,01,10,11
 const WUXING = ['木', '火', '土', '金', '水'];

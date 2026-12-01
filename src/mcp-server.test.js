@@ -7,7 +7,7 @@ import path from 'node:path';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const serverPath = path.join(root, 'bin', 'mcp-server.mjs');
 
-function callServer(requests, expectedIds, timeoutMs = 10000) {
+function callServer(requests, expectedIds, timeoutMs = 10000, splitUtf8 = false) {
   return new Promise((resolve, reject) => {
     const child = spawn(process.execPath, [serverPath], {
       cwd: root,
@@ -41,7 +41,22 @@ function callServer(requests, expectedIds, timeoutMs = 10000) {
       reject(err);
     });
 
-    for (const request of requests) child.stdin.write(JSON.stringify(request) + '\n');
+    const writeRequests = () => {
+      for (const request of requests) {
+        const line = Buffer.from(JSON.stringify(request) + '\n', 'utf8');
+        if (splitUtf8 && line.includes(Buffer.from('计'))) {
+          const split = line.indexOf(Buffer.from('计')) + 1;
+          child.stdin.write(line.subarray(0, split));
+          setTimeout(() => child.stdin.write(line.subarray(split)), 50);
+        } else {
+          child.stdin.write(line);
+        }
+      }
+    };
+    if (splitUtf8) child.stderr.on('data', chunk => {
+      if (chunk.toString().includes('MCP server ready')) writeRequests();
+    });
+    else writeRequests();
   });
 }
 
@@ -88,6 +103,26 @@ describe('MCP server (Codex harness integration)', () => {
     assert.equal(distribution.total, 3);
     assert.equal(batchDistance.distances.length, 2);
     assert.equal(batchOperate.results.length, 2);
+  });
+
+  it('decodes UTF-8 split across stdin chunks without corrupting input', async () => {
+    const input = '计算 0.1 + 0.2';
+    const responses = await callServer([
+      { jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'hex64-encode', arguments: { input } } },
+    ], [1], 10000, true);
+
+    const result = JSON.parse(responses.get(1).result.content[0].text);
+    assert.equal(result.input, input);
+  });
+
+  it('bounds batch sizes and individual input lengths', async () => {
+    const responses = await callServer([
+      { jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'hex64-batch', arguments: { inputs: Array(1001).fill('x') } } },
+      { jsonrpc: '2.0', id: 2, method: 'tools/call', params: { name: 'hex64-encode', arguments: { input: 'x'.repeat(8001) } } },
+    ], [1, 2]);
+
+    assert.equal(responses.get(1).error?.code, -32000);
+    assert.equal(responses.get(2).error?.code, -32000);
   });
 
   it('returns a JSON-RPC error instead of hanging on bad tool calls', async () => {
