@@ -43,7 +43,7 @@ def semantic_fingerprint(input_str):
 
 # 加载64卦数据
 import json as json_module
-data_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data', 'hex64_full.json')
+data_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data', 'hex64_engineering.json')
 with open(data_path, 'r', encoding='utf-8') as f:
     hex_data = json_module.load(f)
     HEXAGRAMS = hex_data['hexagrams']

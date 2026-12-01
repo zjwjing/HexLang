@@ -72,6 +72,7 @@
   "scripts": {
     "compile": "tsc -p ./",
     "watch": "tsc -watch -p ./",
+    "test": "npm run compile && node --test test/initialization.test.cjs",
     "package": "vsce package"
   },
   "devDependencies": {

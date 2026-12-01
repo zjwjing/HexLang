@@ -44,19 +44,19 @@ if (missingTemplates.length > 0) {
 }
 
 console.log('\n=== 审计 3: 数据一致性 ===');
-const hf = JSON.parse(readFileSync(ROOT + '/data/hex64_full.json', 'utf-8'));
+const hf = JSON.parse(readFileSync(ROOT + '/data/hex64_engineering.json', 'utf-8'));
 const hq = JSON.parse(readFileSync(ROOT + '/data/hexagrams.json', 'utf-8'));
 const hfNames = hf.hexagrams.map(h => h.bin + ' ' + h.name);
 const hqNames = hq.map(h => h.bin + ' ' + h.name);
 const hfOnly = hfNames.filter(n => !hqNames.includes(n));
 const hqOnly = hqNames.filter(n => !hfNames.includes(n));
 if (hfOnly.length === 0 && hqOnly.length === 0) {
-  console.log('hex64_full.json 和 hexagrams.json 完全一致 [OK]');
+  console.log('hex64_engineering.json 和 hexagrams.json 完全一致 [OK]');
 } else {
-  if (hfOnly.length > 0) console.log('hex64_full.json 独有:', hfOnly);
+  if (hfOnly.length > 0) console.log('hex64_engineering.json 独有:', hfOnly);
   if (hqOnly.length > 0) console.log('hexagrams.json 独有:', hqOnly);
 }
-console.log('hex64_full.json: ' + Object.keys(hf.tagToOp || {}).length + ' tagToOp, ' + (hf.hexagrams||[]).length + ' hexagrams');
+console.log('hex64_engineering.json: ' + Object.keys(hf.tagToOp || {}).length + ' tagToOp, ' + (hf.hexagrams||[]).length + ' hexagrams');
 console.log('hexagrams.json: ' + hq.length + ' hexagrams');
 
 console.log('\n=== 审计 4: 每卦标签数 ===');
@@ -240,4 +240,5 @@ if (issues.length === 0) {
 } else {
   console.log('  发现 ' + issues.length + ' 个问题:');
   issues.forEach((s, i) => console.log('    ' + (i+1) + '. ' + s));
+  process.exitCode = 1;
 }

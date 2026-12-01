@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import { djb2Hash, computeInterHex } from './utils';
+import { djb2Hash, computeInterHex, decodeJsonBytes } from './utils';
 
 export interface HexResult {
   hex: {
@@ -33,9 +33,9 @@ export class HexProvider {
   /**
    * 设置扩展上下文（由 extension.ts 在 activate 中调用）
    */
-  setExtensionContext(ctx: vscode.ExtensionContext) {
+  async setExtensionContext(ctx: vscode.ExtensionContext): Promise<void> {
     this.extensionContext = ctx;
-    this.init();
+    await this.init();
   }
 
   /**
@@ -80,8 +80,7 @@ export class HexProvider {
   private async tryLoad(uri: vscode.Uri, source: string): Promise<boolean> {
     try {
       const bytes = await vscode.workspace.fs.readFile(uri);
-      const text = new TextDecoder().decode(bytes);
-      const data = JSON.parse(text);
+      const data = decodeJsonBytes<any>(bytes);
       this.dataPath = uri.toString();
       this.loadFromData(data);
       if (this.initialized) {

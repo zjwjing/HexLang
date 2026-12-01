@@ -254,11 +254,11 @@ type 枚举：`feat` / `fix` / `docs` / `refactor` / `test` / `chore`
 # 示例: 1.0.0 → 1.1.0 → 2.0.0
 
 # 发布流程
-1. 更新 package.json version
-2. 更新 README.md 版本号
-3. git tag v1.x.x
-4. git push origin master --tags
-5. 发布到 GitHub + CNB 双仓库
+1. 更新 package.json version（npm 包版本唯一来源）
+2. 运行 npm test、npm run test:python、npm run eval:structure、npm run publish:dry
+3. 创建与版本严格一致的 tag：v<package.json.version>
+4. 推送 tag，等待 GitHub Actions 的 release-validation 通过
+5. 维护者单独授权后执行 npm publish；CI 不自动发布，也不持有发布凭据
 ```
 
 ---

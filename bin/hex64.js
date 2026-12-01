@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+import { readFileSync } from 'node:fs';
 import { Hex64Engine } from '../src/core.js';
 import { HEXAGRAMS, TAG_TO_OP } from '../src/database.js';
 import { compileHex } from '../src/compiler.js';
@@ -148,6 +149,7 @@ Examples:
 }
 
 const args = process.argv.slice(2);
+const { version } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
 if (args.includes('--help') || args.includes('-h')) {
   usage();
   process.exit(0);
@@ -161,6 +163,7 @@ let listMode = false;
 let gridMode = false;
 let serverMode = false;
 let replMode = false;
+let versionMode = false;
 let serverPort = 3456;
 
 for (let i = 0; i < args.length; i++) {
@@ -173,13 +176,20 @@ for (let i = 0; i < args.length; i++) {
     opFlag = args[++i];
   } else if (args[i] === '--json') {
     jsonMode = true;
+  } else if (args[i] === '--version') {
+    versionMode = true;
   } else if (args[i] === '--lookup') {
     if (i + 1 >= args.length) {
       console.error('Error: --lookup requires an index (0-63)');
       usage();
       process.exit(1);
     }
-    lookupIndex = parseInt(args[++i], 10);
+    const value = args[++i];
+    if (!/^\d+$/.test(value)) {
+      console.error('Error: --lookup requires an integer index (0-63)');
+      process.exit(1);
+    }
+    lookupIndex = Number(value);
   } else if (args[i] === '--list') {
     listMode = true;
   } else if (args[i] === '--grid') {
@@ -194,18 +204,31 @@ for (let i = 0; i < args.length; i++) {
       usage();
       process.exit(1);
     }
-    serverPort = parseInt(args[++i], 10);
+    const value = args[++i];
+    if (!/^\d+$/.test(value) || Number(value) > 65535) {
+      console.error('Error: --port requires an integer from 0 to 65535');
+      process.exit(1);
+    }
+    serverPort = Number(value);
   } else if (args[i] === '--help' || args[i] === '-h') {
     usage();
     process.exit(0);
+  } else if (args[i].startsWith('-')) {
+    console.error(`Error: Unknown option: ${args[i]}`);
+    process.exit(1);
   } else {
     positional.push(args[i]);
   }
 }
 
+if (versionMode) {
+  console.log(version);
+  process.exit(0);
+}
+
 const engine = new Hex64Engine();
 
-console.log(LOGO);
+if (!jsonMode) console.log(LOGO);
 
 // 处理 --lookup 命令
 if (lookupIndex !== null) {

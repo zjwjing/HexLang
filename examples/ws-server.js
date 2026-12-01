@@ -208,6 +208,12 @@ export async function startWebSocketServer(port = 3458, options = {}) {
   
   // 简单的 WebSocket 实现（无需外部依赖）
   const clients = new Set();
+  const closeHttpConnections = server.closeAllConnections?.bind(server);
+  server.closeAllConnections = () => {
+    closeHttpConnections?.();
+    for (const socket of clients) socket.destroy();
+    clients.clear();
+  };
   
   server.on('upgrade', (request, socket, head) => {
     // Origin 白名单：阻止恶意站点借浏览器 WebSocket 连接本地服务
@@ -262,7 +268,7 @@ export async function startWebSocketServer(port = 3458, options = {}) {
     
     socket.on('close', () => {
       clients.delete(socket);
-      console.log(`客户端已断开 (当前 ${clients.size} 个连接)`);
+      if (!quiet) console.log(`客户端已断开 (当前 ${clients.size} 个连接)`);
     });
     
     socket.on('error', (err) => {

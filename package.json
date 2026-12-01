@@ -14,7 +14,7 @@
       "import": "./src/database.js",
       "types": "./src/database.d.ts"
     },
-    "./data": "./data/hex64_full.json"
+    "./data": "./data/hex64_engineering.json"
   },
   "files": [
     "src/",
@@ -23,21 +23,34 @@
     "bin/",
     "README.md",
     "LICENSE",
-    "!data/train_hex64.jsonl",
-    "!data/train_hex64_expanded.jsonl"
+    "!data/train_hex64*",
+    "!data/training/**",
+    "!data/text-candidates/**",
+    "!data/hex64_full.json",
+    "!data/evals/**",
+    "!data/test_hex64*",
+    "!data/semantic_cache.json",
+    "!data/feedback.json",
+    "!data/test_result_v1.jsonl",
+    "!**/__pycache__/**",
+    "!**/*.pyc",
+    "!**/*.bak"
   ],
   "bin": {
-    "hex64": "./bin/hex64.js"
+    "hex64": "bin/hex64.js"
   },
   "scripts": {
-    "test": "node --test src/*.test.js src/**/*.test.js examples/*.test.js electron/*.test.js",
+    "test": "node --test src/*.test.js src/**/*.test.js examples/*.test.js electron/*.test.js scripts/*.test.js",
+    "test:python": "python -m unittest discover -s src -p \"test_*.py\" && python -m unittest scripts.test_eval_tool_sft scripts.test_python_encoder",
+    "eval:structure": "node scripts/eval-structure.mjs",
+    "eval:ai-core": "node scripts/eval-ai-core.mjs",
     "audit:deps": "npm audit --registry=https://registry.npmjs.org",
     "audit:prod": "npm audit --registry=https://registry.npmjs.org --omit=dev",
     "bench": "node benchmarks/bench-core.js --quick --table",
     "bench:full": "node benchmarks/bench-core.js --table",
     "bench:api": "node benchmarks/api-bench.js --quick",
     "bench:load": "node benchmarks/load-test.js --quick",
-    "bench:regression": "node --test benchmarks/perf-regression.test.js",
+    "bench:regression": "node --test benchmarks/perf-stats.test.js benchmarks/perf-regression.test.js",
     "electron": "electron electron/main.js",
     "electron:smoke": "electron electron/main.js --smoke",
     "demo": "node src/core.js",
@@ -56,6 +69,16 @@
     "files": [
       "src/**",
       "data/**",
+      "!data/training/**",
+      "!data/evals/**",
+      "!data/text-candidates/**",
+      "!data/test_hex64*",
+      "!data/hex64_full.json",
+      "!data/semantic_cache.json",
+      "!data/feedback.json",
+      "!data/test_result_v1.jsonl",
+      "!**/__pycache__/**",
+      "!**/*.pyc",
       "electron/**",
       "package.json"
     ],
@@ -89,7 +112,7 @@
     "symbol-engine",
     "hexlang"
   ],
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "author": "zjwjing",
   "repository": {
     "type": "git",

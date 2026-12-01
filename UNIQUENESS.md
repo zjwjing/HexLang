@@ -149,7 +149,7 @@ Hex64 数据整合了以下开源资源：
 
 | 来源 | 内容 | 许可 |
 |------|------|------|
-| [adamblvck/iching-wilhelm-dataset](https://github.com/adamblvck/iching-wilhelm-dataset) | Unicode 符号 + 英文名 + 威廉注释 | CC BY-NC 4.0 |
+| [adamblvck/iching-wilhelm-dataset](https://github.com/adamblvck/iching-wilhelm-dataset) | Unicode 符号 + 英文名 + 威廉注释 | MIT |
 | [qntm/hexagram-encode](https://qntm.org/hex/) | Base64 ↔ 卦符映射 | Public Domain |
 | [chengjun/iching](https://github.com/chengjun/iching) | 中文原文/白话文解释 | MIT |
 

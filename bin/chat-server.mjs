@@ -4,6 +4,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { URL } from 'node:url';
 import { Hex64Engine } from '../src/core.js';
+import { buildHexContext, formatHexContext } from '../src/hex-context.js';
+import { createHex64ToolRegistry, runToolLoop } from '../src/deterministic-tools.js';
+import { createKnowledgeRetriever, formatKnowledgeContext } from '../src/knowledge-retrieval.js';
+import { verifyProductionResponse } from '../src/ai-quality-gate.js';
+import { yijingReference } from '../src/yijing-data.js';
+import { analyzeComputationInput } from '../src/computation.js';
+import { runReasoningSession } from '../src/reasoning-session.js';
 
 // ─── Load .env file if present ───
 const envPath = path.resolve(import.meta.dirname, '..', '.env');
@@ -15,7 +22,7 @@ if (fs.existsSync(envPath)) {
     if (m) {
       let val = m[2].trim();
       if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) val = val.slice(1, -1);
-      process.env[m[1].trim()] = process.env[m[1].trim()] || val;
+      process.env[m[1].trim()] = process.env[m[1].trim()] ?? val;
     }
   }
 }
@@ -23,6 +30,10 @@ if (fs.existsSync(envPath)) {
 
 // ─── Hex64 Engine (via core.js) ───
 const engine = new Hex64Engine();
+const toolRegistry = createHex64ToolRegistry({ engine });
+const knowledgeRetriever = createKnowledgeRetriever({
+  knowledgeRoot: process.env.KNOWLEDGE_ROOT || undefined,
+});
 function encode(input) {
   const hex = engine.lookup(input);
   const e = engine.db[hex.index];
@@ -50,84 +61,6 @@ async function logTurn(userMsg, aiMsg, hex) {
   await fs.promises.appendFile(getLogFile(), JSON.stringify(entry) + '\n');
   initStatsCache();
   _statsCache.count++;
-  if (_ragIndex) {
-    const text = [userMsg, aiMsg].filter(Boolean).join('\n');
-    if (text.trim()) {
-      const doc = { text: text.slice(0, 600), tf: freqMap(tokenize(text)) };
-      _ragIndex.docs.push(doc);
-      _ragIndex.N = _ragIndex.docs.length;
-      for (const t of doc.tf.keys()) _ragIndex.df.set(t, (_ragIndex.df.get(t) || 0) + 1);
-      _ragIndex.avgdl = _ragIndex.docs.reduce((s, d) => s + d.text.length, 0) / _ragIndex.N;
-    }
-  }
-}
-
-// ─── RAG: retrieve relevant past turns from training data (BM25, no deps) ───
-let _ragIndex = null;
-
-function tokenize(s) {
-  const tokens = [];
-  const str = String(s || '');
-  const latin = str.toLowerCase().match(/[a-z0-9]+/g);
-  if (latin) tokens.push(...latin);
-  const cjk = str.match(/[一-鿿]/g);
-  if (cjk) {
-    if (cjk.length === 1) tokens.push(cjk[0]);
-    for (let i = 0; i < cjk.length - 1; i++) tokens.push(cjk[i] + cjk[i + 1]);
-  }
-  return tokens;
-}
-
-function freqMap(tokens) {
-  const m = new Map();
-  for (const t of tokens) m.set(t, (m.get(t) || 0) + 1);
-  return m;
-}
-
-function buildRagIndex() {
-  const docs = [];
-  if (fs.existsSync(TRAIN_DIR)) {
-    for (const f of fs.readdirSync(TRAIN_DIR).filter(f => f.startsWith('chat-') && f.endsWith('.jsonl'))) {
-      for (const line of fs.readFileSync(path.join(TRAIN_DIR, f), 'utf8').trim().split('\n').filter(Boolean)) {
-        try {
-          const e = JSON.parse(line);
-          const text = [e.user, e.ai].filter(Boolean).join('\n');
-          if (text.trim()) docs.push({ text: text.slice(0, 600), tf: freqMap(tokenize(text)) });
-        } catch {}
-      }
-    }
-  }
-  const N = docs.length;
-  const df = new Map();
-  for (const d of docs) for (const t of d.tf.keys()) df.set(t, (df.get(t) || 0) + 1);
-  const avgdl = N ? docs.reduce((s, d) => s + d.text.length, 0) / N : 0;
-  _ragIndex = { docs, df, avgdl, N };
-  return _ragIndex;
-}
-
-function retrieveContext(query, k = 3) {
-  if (!_ragIndex) buildRagIndex();
-  const idx = _ragIndex;
-  if (!idx.N) return [];
-  const qTokens = [...new Set(tokenize(query))];
-  if (!qTokens.length) return [];
-  const k1 = 1.5, b = 0.75;
-  return idx.docs
-    .map(d => {
-      let score = 0;
-      for (const t of qTokens) {
-        const f = d.tf.get(t) || 0;
-        if (!f) continue;
-        const df = idx.df.get(t) || 0;
-        const idf = Math.log(1 + (idx.N - df + 0.5) / (df + 0.5));
-        score += idf * (f * (k1 + 1)) / (f + k1 * (1 - b + b * (d.text.length / (idx.avgdl || 1))));
-      }
-      return { score, text: d.text };
-    })
-    .filter(x => x.score > 0)
-    .sort((a, c) => c.score - a.score)
-    .slice(0, k)
-    .map(x => x.text);
 }
 
 // ─── AI response via API (configured via env vars or .env) ───
@@ -135,47 +68,115 @@ const AI_API_URL = process.env.AI_API_URL;
 const AI_API_KEY = process.env.AI_API_KEY;
 const AI_MODEL = process.env.AI_MODEL;
 const AI_MAX_TOKENS = parseInt(process.env.AI_MAX_TOKENS || '4096', 10);
+const CHAT_API_KEY = process.env.CHAT_API_KEY || '';
+const CHAT_RATE_LIMIT = parseInt(process.env.CHAT_RATE_LIMIT || '60', 10);
+const CHAT_RATE_WINDOW_MS = parseInt(process.env.CHAT_RATE_WINDOW_MS || '60000', 10);
+const rateLimitState = new Map();
 
-async function getAIResponse(messages, { signal } = {}) {
-  const resp = await fetch(`${AI_API_URL}/chat/completions`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${AI_API_KEY}` },
-    body: JSON.stringify({ model: AI_MODEL, messages, stream: false, max_tokens: AI_MAX_TOKENS }),
-    signal,
-  });
-  if (!resp.ok) {
-    const text = await resp.text().catch(() => '');
-    throw new Error(`API ${resp.status}: ${text.substring(0, 200)}`);
-  }
-  const data = await resp.json();
-  return data.choices?.[0]?.message?.content || '(empty response)';
+function positiveInteger(value, fallback) {
+  const parsed = Number.parseInt(value, 10);
+  return Number.isInteger(parsed) && parsed > 0 ? parsed : fallback;
 }
 
-async function* streamAI(messages, { signal } = {}) {
-  const resp = await fetch(`${AI_API_URL}/chat/completions`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${AI_API_KEY}` },
-    body: JSON.stringify({ model: AI_MODEL, messages, stream: true, max_tokens: AI_MAX_TOKENS }),
-    signal,
-  });
-  if (!resp.ok) throw new Error(`API ${resp.status}`);
-  const reader = resp.body.getReader();
-  const dec = new TextDecoder();
-  let buf = '';
-  while (true) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    buf += dec.decode(value, { stream: true });
-    const lines = buf.split('\n');
-    buf = lines.pop() || '';
-    for (const line of lines) {
-      if (line.startsWith('data: ') && line !== 'data: [DONE]') {
-        try {
-          const c = JSON.parse(line.slice(6)).choices?.[0]?.delta?.content;
-          if (c) yield c;
-        } catch {}
-      }
+function bearerMatches(req, expected) {
+  const provided = req.headers.authorization?.replace(/^Bearer\s+/, '') || '';
+  if (!provided || !expected) return false;
+  const providedHash = crypto.createHash('sha256').update(provided).digest();
+  const expectedHash = crypto.createHash('sha256').update(expected).digest();
+  return crypto.timingSafeEqual(providedHash, expectedHash);
+}
+
+function authorizeChat(req, res) {
+  if (CHAT_API_KEY && !bearerMatches(req, CHAT_API_KEY)) {
+    json(res, 401, { success: false, error: 'unauthorized' });
+    return false;
+  }
+  return true;
+}
+
+function consumeRateLimit(req, res) {
+  const now = Date.now();
+  for (const [key, state] of rateLimitState) {
+    if (state.resetAt <= now) rateLimitState.delete(key);
+  }
+  const key = req.socket.remoteAddress || 'unknown';
+  const current = rateLimitState.get(key);
+  if (current && current.resetAt > now) {
+    if (current.count >= positiveInteger(CHAT_RATE_LIMIT, 60)) {
+      const retryAfter = Math.max(1, Math.ceil((current.resetAt - now) / 1000));
+      res.setHeader('Retry-After', String(retryAfter));
+      json(res, 429, { success: false, error: 'rate limit exceeded' });
+      return false;
     }
+    current.count += 1;
+  } else {
+    rateLimitState.set(key, { count: 1, resetAt: now + positiveInteger(CHAT_RATE_WINDOW_MS, 60000) });
+  }
+  return true;
+}
+
+function isLoopbackHost(host) {
+  const normalized = String(host || '').toLowerCase().replace(/^\[|\]$/g, '');
+  return normalized === 'localhost' || normalized === '::1' || /^127(?:\.\d{1,3}){3}$/.test(normalized);
+}
+
+function buildCitations(results) {
+  return results.map((result, index) => ({
+    ref: `K${index + 1}`,
+    id: result.id,
+    kind: result.kind,
+    source: result.source,
+  }));
+}
+
+async function readLimitedBody(response, maxBytes) {
+  if (!response.body) return '';
+  const reader = response.body.getReader();
+  const chunks = [];
+  let size = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      size += value.byteLength;
+      if (size > maxBytes) {
+        await reader.cancel().catch(() => {});
+        throw new Error('API response too large');
+      }
+      chunks.push(Buffer.from(value));
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  return Buffer.concat(chunks).toString('utf8');
+}
+
+async function getAICompletion(messages, { signal, tools } = {}) {
+  const timeoutMs = positiveInteger(process.env.AI_REQUEST_TIMEOUT_MS, 120000);
+  const maxResponseBytes = positiveInteger(process.env.AI_MAX_RESPONSE_BYTES, 2 * 1024 * 1024);
+  const timeoutSignal = AbortSignal.timeout(timeoutMs);
+  const signals = [signal, timeoutSignal].filter(Boolean);
+  const responseSignal = signals.length === 1 ? signals[0] : AbortSignal.any(signals);
+  try {
+    const resp = await fetch(`${AI_API_URL}/chat/completions`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${AI_API_KEY}` },
+      body: JSON.stringify({ model: AI_MODEL, messages, tools, stream: false, max_tokens: AI_MAX_TOKENS }),
+      signal: responseSignal,
+    });
+    if (!resp.ok) {
+      const text = await readLimitedBody(resp, maxResponseBytes).catch(() => '');
+      throw new Error(`API ${resp.status}: ${text.substring(0, 200)}`);
+    }
+    const data = JSON.parse(await readLimitedBody(resp, maxResponseBytes));
+    const message = data.choices?.[0]?.message;
+    if (!message) throw new Error('API response missing message');
+    return message;
+  } catch (error) {
+    if (timeoutSignal.aborted) {
+      throw Object.assign(new Error('AI request timeout'), { statusCode: 504, code: 'AI_TIMEOUT' });
+    }
+    throw error;
   }
 }
 
@@ -186,7 +187,8 @@ function json(res, code, data) {
     'Content-Type': 'application/json',
     'Access-Control-Allow-Origin': ALLOWED_ORIGIN,
     'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type',
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+    ...(code === 413 ? { Connection: 'close' } : {}),
   });
   res.end(JSON.stringify(data));
 }
@@ -204,48 +206,133 @@ const PAGE = fs.readFileSync(path.resolve(import.meta.dirname, 'chat-page.html')
 
 function bodyParser(req, maxBytes = 1024 * 1024) {
   return new Promise((resolve, reject) => {
-    let data = '';
+    const chunks = [];
     let size = 0;
-    req.on('data', c => {
-      size += c.length;
+    let exceeded = false;
+    req.on('data', chunk => {
+      if (exceeded) return;
+      size += chunk.length;
       if (size > maxBytes) {
-        req.destroy();
+        exceeded = true;
+        chunks.length = 0;
         reject(Object.assign(new Error('request body too large'), { statusCode: 413 }));
         return;
       }
-      data += c;
+      chunks.push(chunk);
     });
-    req.on('end', () => { try { resolve(JSON.parse(data)); } catch (e) { reject(e); } });
-    req.on('error', reject);
+    req.on('end', () => {
+      if (exceeded) return;
+      try {
+        const value = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+        if (!value || typeof value !== 'object' || Array.isArray(value)) {
+          throw new TypeError('request body must be a JSON object');
+        }
+        resolve(value);
+      } catch (error) {
+        reject(Object.assign(error, { statusCode: 400 }));
+      }
+    });
+    req.on('error', error => {
+      if (!exceeded) reject(error);
+    });
   });
 }
 
 async function handleChat(req, res) {
   try {
+    if (!authorizeChat(req, res) || !consumeRateLimit(req, res)) return;
     const { message, history, stream, rag } = await bodyParser(req);
-    if (!message) return json(res, 400, { success: false, error: 'message required' });
+    if (typeof message !== 'string' || !message || message.length > 8000) {
+      return json(res, 400, { success: false, error: 'message must be a non-empty string of at most 8000 characters' });
+    }
 
     const safeHistory = Array.isArray(history)
       ? history.slice(-50).map(h => ({
           role: h && h.role === 'assistant' ? 'assistant' : 'user',
-          content: typeof (h && h.content) === 'string' ? h.content.slice(0, 8000) : '',
+          content: typeof (h && h.content) === 'string' ? h.content.slice(0, 8000).replace(/[\uD800-\uDBFF]$/u, '') : '',
         })).filter(h => h.content)
       : [];
 
-    const useRag = (rag !== undefined) ? !!rag : (process.env.RAG_ENABLED === 'true');
+    const useRag = (rag !== undefined) ? !!rag : (process.env.RAG_ENABLED !== 'false');
     let systemPrompt = '你是一个 AI 助手。用户的每条消息都会被编码为六十四卦中的一卦。请正常自然地回答问题，不需要主动提及卦象。';
-    const ctx = useRag ? retrieveContext(message, 3) : [];
-    if (ctx.length) {
-      systemPrompt += '\n\n以下是与用户当前问题可能相关的历史对话片段（来自之前的训练数据，仅供参考，可能与当前问题无关，请自行判断相关性）：\n' +
-        ctx.map((c, i) => `【片段${i + 1}】\n${c}`).join('\n\n');
+    const knowledgeResults = useRag ? knowledgeRetriever.search(message, { limit: 3 }) : [];
+    const citations = buildCitations(knowledgeResults);
+    if (knowledgeResults.length) {
+      systemPrompt += '\n\n回答 canonical 结构事实时，必须引用对应片段的【K#】编号；没有来源支持的内容应明确说明，不得预测、算命或补充无来源的古典文本。\n' +
+        formatKnowledgeContext(knowledgeResults);
     }
 
     const hex = encode(message);
+    const hexContext = buildHexContext(message);
+    systemPrompt += `\n\n${formatHexContext(hexContext)}`;
     const messages = [
       { role: 'system', content: systemPrompt },
       ...safeHistory,
       { role: 'user', content: message },
     ];
+
+    const abort = new AbortController();
+    res.on('close', () => {
+      if (!res.writableEnded) abort.abort();
+    });
+    const intent = analyzeComputationInput(message);
+    const request = ({ messages: toolMessages, tools }) => getAICompletion(toolMessages, { tools, signal: abort.signal });
+    const executeTool = (name, args) => toolRegistry.execute(name, args);
+    const toolOptions = {
+      tools: toolRegistry.getSchemas(),
+      executeTool,
+      maxRounds: parseInt(process.env.TOOL_MAX_ROUNDS || '3', 10),
+      maxToolCalls: parseInt(process.env.TOOL_MAX_CALLS || '6', 10),
+    };
+    let result;
+    let verified;
+    let reasoning;
+    if (intent.required) {
+      result = await runReasoningSession({
+        ...toolOptions,
+        input: message,
+        messages,
+        request,
+        verify: observation => {
+          verified = verifyProductionResponse({
+            ...observation,
+            hexContext,
+            citations,
+            hexagrams: yijingReference.hexagrams,
+            computation: intent,
+          });
+          return verified;
+        },
+      });
+      verified ||= {
+        ok: false,
+        reply: result.reply,
+        failures: result.verification?.failures || ['computation was not verified'],
+        checks: { nonEmpty: false, hexagram: false, citations: false, tools: false, content: false },
+      };
+      reasoning = {
+        ...(verified?.ok ? { plan: result.plan } : {}),
+        repairAttempts: result.repairAttempts,
+        rounds: result.rounds,
+        intent: result.intent,
+      };
+    } else {
+      result = await runToolLoop({
+        ...toolOptions,
+        messages,
+        currentInput: message,
+        request,
+      });
+      verified = verifyProductionResponse({
+        output: result.reply,
+        input: message,
+        hexContext,
+        toolEvidence: result.toolEvidence,
+        citations,
+        hexagrams: yijingReference.hexagrams,
+      });
+    }
+    const replyHex = encode(verified.reply);
 
     if (stream) {
       res.writeHead(200, {
@@ -254,34 +341,51 @@ async function handleChat(req, res) {
         'Connection': 'keep-alive',
         'Access-Control-Allow-Origin': ALLOWED_ORIGIN,
       });
-      const ac = new AbortController();
-      req.on('close', () => ac.abort());
-      let full = '';
-      try {
-        for await (const chunk of streamAI(messages, { signal: ac.signal })) {
-          full += chunk;
-          res.write(`data: ${JSON.stringify({ type: 'chunk', text: chunk })}\n\n`);
-        }
-      } catch (e) {
-        if (ac.signal.aborted) return res.end();
-        throw e;
+      const chunks = verified.reply.match(/[\s\S]{1,80}/gu) || [];
+      for (const chunk of chunks) {
+        res.write(`data: ${JSON.stringify({ type: 'chunk', text: chunk })}\n\n`);
       }
-      const replyHex = encode(full);
-      logTurn(message, full, hex).catch(() => {});
-      res.write(`data: ${JSON.stringify({ type: 'done', hex, replyHex, ragCount: ctx.length })}\n\n`);
+      if (verified.ok) logTurn(message, verified.reply, hex).catch(() => {});
+      res.write(`data: ${JSON.stringify({
+        type: 'done',
+        hex,
+        hexContext,
+        replyHex,
+        ragCount: knowledgeResults.length,
+        citations: verified.citations,
+        toolCalls: result.toolCalls,
+        verification: { ok: verified.ok, failures: verified.failures, checks: verified.checks },
+        ...(reasoning ? { reasoning } : {}),
+      })}\n\n`);
       res.end();
     } else {
-      const reply = await getAIResponse(messages);
-      const replyHex = encode(reply);
-      logTurn(message, reply, hex).catch(() => {});
-      json(res, 200, { success: true, reply, hex, replyHex, ragCount: ctx.length });
+      if (!verified.ok) {
+        return json(res, 422, {
+          success: false,
+          error: 'response verification failed',
+          verification: { ok: false, failures: verified.failures, checks: verified.checks },
+        });
+      }
+      logTurn(message, verified.reply, hex).catch(() => {});
+      json(res, 200, {
+        success: true,
+        reply: verified.reply,
+        hex,
+        hexContext,
+        replyHex,
+        ragCount: knowledgeResults.length,
+        citations: verified.citations,
+        toolCalls: result.toolCalls,
+        verification: { ok: true, failures: [], checks: verified.checks },
+        ...(reasoning ? { reasoning } : {}),
+      });
     }
   } catch (e) {
     if (res.headersSent) {
       res.write(`data: ${JSON.stringify({ type: 'error', error: e.message })}\n\n`);
       res.end();
     } else {
-      json(res, 500, { success: false, error: e.message });
+      json(res, e.statusCode || 500, { success: false, error: e.message });
     }
   }
 }
@@ -289,12 +393,10 @@ async function handleChat(req, res) {
 async function handleExport(req, res) {
   try {
     const exportKey = process.env.TRAINING_DATA_KEY;
-    if (exportKey) {
-      const provided = req.headers['authorization']?.replace(/^Bearer\s+/, '') ?? '';
-      const providedHash = crypto.createHash('sha256').update(provided).digest();
-      const expectedHash = crypto.createHash('sha256').update(exportKey).digest();
-      if (!crypto.timingSafeEqual(providedHash, expectedHash)) return json(res, 401, { error: 'unauthorized' });
+    if (!exportKey) {
+      return json(res, 503, { success: false, error: 'training-data export disabled: TRAINING_DATA_KEY is not configured' });
     }
+    if (!bearerMatches(req, exportKey)) return json(res, 401, { error: 'unauthorized' });
     const data = fs.existsSync(getLogFile()) ? fs.readFileSync(getLogFile(), 'utf8').trim().split('\n').filter(Boolean).map(l => JSON.parse(l)) : [];
     json(res, 200, { success: true, data, count: data.length });
   } catch (e) {
@@ -335,8 +437,13 @@ if (!AI_API_URL || !AI_API_KEY || !AI_MODEL) {
 
 const port = parseInt(process.env.PORT || '3457', 10);
 const host = process.env.HOST || '127.0.0.1';
+if (!isLoopbackHost(host) && (process.env.ALLOW_REMOTE !== 'true' || !CHAT_API_KEY)) {
+  console.error('Refusing non-loopback bind. Set ALLOW_REMOTE=true and CHAT_API_KEY before exposing the chat server.');
+  process.exit(1);
+}
 http.createServer(route).listen(port, host, () => {
-  console.log(`Hex64 Chat Server · http://${host}:${port} (localhost only)`);
+  const exposure = isLoopbackHost(host) ? 'localhost only' : 'remote access enabled';
+  console.log(`Hex64 Chat Server · http://${host}:${port} (${exposure})`);
   console.log(`  训练数据 → ${getLogFile()}`);
   console.log(`  AI: ${AI_MODEL} @ ${AI_API_URL}`);
 });

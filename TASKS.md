@@ -62,7 +62,7 @@ pip install triton==3.2.0 "unsloth>=0.22" transformer-engine[pytorch]
 pip install transformers peft trl datasets modelscope
 
 # 2. 拉代码
-git clone https://cnb.cool/zjwjing/HexLang.git
+git clone https://github.com/zjwjing/HexLang.git
 cd HexLang
 
 # 3. 运行 FP8 LoRA 训练
@@ -80,7 +80,6 @@ python src/training/train_lora_5090_fp8.py \
 > - triton 必须 3.2+（Blackwell 必须，旧版 2.x 炸）
 > - Unsloth >=0.22（点了 Blackwell + Qwen3.5）
 > - 用 BF16 原版模型 + FP8 LoRA，不用 INT4 量化
-> - CNB web 预览可能报错"资源解析服务请求失败"，不影响 git clone
 
 ## 已完成任务
 

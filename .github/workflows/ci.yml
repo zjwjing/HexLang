@@ -1,11 +1,14 @@
-# GitHub Actions CI（若存在 GitHub 镜像仓库时生效；主 CI 在 CNB .cnb.yml）
 name: CI
 
 on:
   push:
     branches: [master]
+    tags: ['v*']
   pull_request:
     branches: [master]
+
+permissions:
+  contents: read
 
 jobs:
   quality:
@@ -22,7 +25,50 @@ jobs:
       - run: npm ci --ignore-scripts
       - name: Audit
         run: node bin/audit.mjs
+      - name: Cross-language structure vectors
+        run: npm run eval:structure
       - name: Test
         run: npm test
         env:
           CI: 'true'
+
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Offline Python tests
+        run: npm run test:python
+
+  vscode:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: vscode-ext
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --ignore-scripts --no-audit --no-fund
+      - run: npm test
+      - name: Package smoke
+        run: npx --yes @vscode/vsce@3.6.0 package --no-dependencies
+
+  release-validation:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [quality, python, vscode]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci --ignore-scripts
+      - name: Verify tag matches package version
+        run: node -e "const p=require('./package.json'); if(process.env.GITHUB_REF_NAME!=='v'+p.version) throw new Error('tag must equal v'+p.version)"
+      - name: Package dry run
+        run: npm run publish:dry

@@ -22,28 +22,38 @@ SOFTWARE.
 
 ---
 
-## Hex64 Definition Rights Notice
+## License Scope
 
-The Hex64 symbolic encoding system — including but not limited to:
-- The 64-hexagram engineering semantic mapping schema
-- The tag-to-operation (tagToOp) registry
-- The yao-weight (爻权重) calculation method
-- The inter-hexagram (互卦) contextual feature computation
-- The binary-to-engineering-domain classification rules
+### Code and project documentation
 
-— are original intellectual contributions of the HexLang project. These definitions constitute the unique "解释權" (interpretive authority) that distinguishes Hex64 from traditional I Ching systems.
+The MIT License above applies to HexLang source code and project-authored documentation, except where a file or dependency carries a separate license notice.
 
-**Usage Policy:**
-1. **Code**: MIT License — free for personal, educational, and commercial use
-2. **Semantic Definitions**: CC BY-NC 4.0 — attribution required, commercial use prohibited without written permission
-3. **Data Sources**: See [data/_sources.json](data/_sources.json) for provenance and licensing of third-party data
+### Hex64 engineering semantic mappings
 
-**Attribution Requirement:**
-When redistributing derived works that include Hex64 semantic mappings, you must retain:
-- The original copyright notice
-- Attribution to adamblvck/iching-wilhelm-dataset (for base hexagram data)
-- Attribution to chengjun/iching (for Chinese texts)
-- Your own attribution to the HexLang project
+The Hex64 engineering semantic mapping definitions are licensed under
+Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0).
 
-**No Competing Products:**
-Using these semantic definitions to create competing "I Ching × Engineering" products without a commercial license from the HexLang project owner is prohibited.
+This includes the engineering tag registry, the tag-to-operation mapping, and
+the hexagram-to-engineering-domain semantic definitions. You may copy,
+redistribute, and adapt these definitions for noncommercial purposes with
+appropriate attribution. Commercial use requires written permission from the
+copyright holder.
+
+License: https://creativecommons.org/licenses/by-nc/4.0/
+
+### Third-party data
+
+Third-party datasets retain their original licenses and attribution requirements.
+See [data/_sources.json](data/_sources.json) and
+[data/knowledge/source-registry.json](data/knowledge/source-registry.json) for
+provenance and license details.
+
+## Attribution
+
+When redistributing HexLang or derived works, retain the applicable copyright
+and license notices, including attribution for:
+
+- adamblvck/iching-wilhelm-dataset (MIT);
+- chengjun/iching (MIT);
+- Chen, Yanfan / Zenodo record 23971953 (CC0-1.0);
+- the HexLang project for project-authored code and engineering semantic mappings.

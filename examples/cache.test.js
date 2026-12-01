@@ -1,5 +1,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import { MemoryCache, RedisCache, createCache } from './cache.js';
 
 describe('MemoryCache', () => {
@@ -139,5 +140,42 @@ describe('createCache', () => {
   it('falls back to MemoryCache when Redis connection fails', async () => {
     const cache = await createCache({ redisUrl: 'redis://127.0.0.1:1' });
     assert.ok(cache instanceof MemoryCache);
+  });
+
+  it('disconnects a failed Redis client so the process can exit', () => {
+    const fakeRedis = `
+      export function createClient() {
+        const timer = setInterval(() => {}, 1000);
+        return {
+          async connect() { throw new Error('offline'); },
+          async disconnect() {
+            clearInterval(timer);
+            console.log('redis-disconnected');
+          }
+        };
+      }
+    `;
+    const loader = `
+      const source = ${JSON.stringify(fakeRedis)};
+      export async function resolve(specifier, context, nextResolve) {
+        if (specifier === 'redis') return { url: 'hexlang-test:redis', shortCircuit: true };
+        return nextResolve(specifier, context);
+      }
+      export async function load(url, context, nextLoad) {
+        if (url === 'hexlang-test:redis') return { format: 'module', source, shortCircuit: true };
+        return nextLoad(url, context);
+      }
+    `;
+    const result = spawnSync(process.execPath, [
+      '--experimental-loader', `data:text/javascript,${encodeURIComponent(loader)}`,
+      '--input-type=module', '-e',
+      "const { createCache } = await import(process.argv[1]); const cache = await createCache({ redisUrl: 'redis://offline' }); console.log(cache.backend);",
+      new URL('./cache.js', import.meta.url).href,
+    ], { encoding: 'utf8', timeout: 5000 });
+
+    assert.ifError(result.error);
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /^memory$/m);
+    assert.match(result.stdout, /redis-disconnected/);
   });
 });

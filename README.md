@@ -4,7 +4,7 @@
 
 **定位：** 基于邵雍先天六十四卦与莱布尼茨二进制映射关系的通用符号编码基础设施  
 **场景：** AI 特征编码 · 领域特定语言 (HexLang) · IoT 硬件控制 · 数字资产标识 · 规则引擎  
-**协议：** MIT  
+**协议：** 代码 MIT；工程语义映射 CC BY-NC 4.0；第三方数据按各自许可
 **AI 集成：** Qwen3-8B（基座，LoRA v1 已训完 ✅）+ 反馈自修正 + 64 维卦分布预测
 
 ---
@@ -35,7 +35,7 @@ HexLang/
 ├── README.md               # 本文件
 ├── CONTRIBUTING.md         # 协作规范
 ├── CODEOWNERS              # 模块负责人
-├── LICENSE                 # MIT 开源协议
+├── LICENSE                 # 代码 MIT + 工程语义映射 CC BY-NC 4.0
 ├── package.json            # Node.js 包定义
 ├── requirements.txt        # Python 依赖
 ├── requirements-5090.txt   # RTX 5090 专用依赖
@@ -313,17 +313,20 @@ python -m http.server 8080   # 打开 http://localhost:8080/src/rule-studio.html
 
 ## CI/CD 流水线
 
-主流水线基于 **cnb.cool 云原生构建**（`.cnb.yml`），GitHub Actions（`.github/workflows/ci.yml`）作为镜像仓库的等价 CI。
+主 CI 为 **GitHub Actions**（`.github/workflows/ci.yml`）；`.cnb.yml` 仅保留 CNB 兼容质量门禁，不自动发布。
 
 | 事件 | 流水线 | 内容 |
 |------|--------|------|
-| PR（master） | PR 质量门禁 | `npm ci` → 审计 → 单元测试 |
-| push（master） | 主分支质量门禁 | `npm ci` → 审计 → 单元测试 → 性能回归 |
-| tag（`v*`） | 发布流水线 | `npm ci` → 完整测试 → 审计 → npm 发布 |
+| PR（master） | PR 质量门禁 | Node 矩阵测试、审计、跨语言结构向量、Python 离线测试、VSCode 编译/打包冒烟 |
+| push（master） | 主分支质量门禁 | 同 PR 门禁 |
+| tag（`v*`） | 发布前验证 | 全部门禁 → tag/version 一致性 → `npm publish --dry-run`，不自动发布 |
 
-- **可复现安装**：提交 `package-lock.json`，流水线使用 `npm ci`；容器内跳过 Electron 二进制下载（`--ignore-scripts`）加速门禁。
-- **性能回归**：CI 容器 CPU 与开发机不同，`perf-regression` 在 CI 环境仅输出基准不做阈值判定（开发机本地 `npm run bench:regression` 仍完整校验）。
-- **npm 发布密钥**：在 cnb.cool 仓库「设置 → 云原生构建」配置密钥仓库（密钥名 `NPM_TOKEN`），流水线通过 `imports` 注入；未配置时自动跳过发布，不阻塞流水线。
+- **可复现安装**：根目录提交 `package-lock.json`，流水线使用 `npm ci`；容器内跳过 Electron 二进制下载（`--ignore-scripts`）加速门禁。
+- **离线 Python 门禁**：`npm run test:python` 覆盖核心、训练隔离、评测与编码器测试，不加载模型。
+- **跨语言向量**：`npm run eval:structure` 与 Node/Python 的 `hex_context_vectors.json` 测试共同冻结 HexContext 契约。
+- **VSCode 冒烟**：编译并运行初始化测试，再用固定版本 `@vscode/vsce` 执行打包预演。
+- **发布边界**：CI 不持有发布凭据、不执行 `npm publish` 或 `vsce publish`；实际发布由维护者单独授权。
+- **版本来源**：`package.json.version` 是 npm 包版本唯一来源；tag 必须严格等于 `v<version>`。
 - **Electron 打包**（本地或 CI 手动触发）：`npm run dist:win` / `dist:mac` / `dist:linux`；国内环境设 `ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/` 加速二进制下载。
 - **发布前检查**：`npm run publish:dry` 做打包预演（dry-run），确认 `files` 清单与 bin 入口正确。
 
@@ -593,7 +596,7 @@ Hex64 occupies a unique position in the open-source I-Ching ecosystem. Existing 
 
 **Conceptual Bagua+AI proposals** — [bagau-llm](https://gitee.com/wrer454_admin/bagau-llm) (Gitee) proposes a hexagram-vocabulary Transformer with semantic mapping, reaching PoC stage without LoRA evolution or feedback loops. "伏羲AI"-style projects (CSDN/intelliparadigm) propose "变爻注意力" mechanisms but remain conceptual without runnable code.
 
-**Hex64's differentiator**: the first project to combine (1) deterministic 6-bit hexagram encoding, (2) engineering-oriented semantic tagging (e.g. 泽雷随 → subscribe/listen/proxy), (3) Hex64 feature-vector augmentation for ML pipelines, and (4) LoRA-based self-evolution via feedback — all under a strict no-divination, MIT-licensed protocol.
+**Hex64's differentiator**: the first project to combine (1) deterministic 6-bit hexagram encoding, (2) engineering-oriented semantic tagging (e.g. 泽雷随 → subscribe/listen/proxy), (3) Hex64 feature-vector augmentation for ML pipelines, and (4) LoRA-based self-evolution via feedback — with MIT-licensed code and separately declared CC BY-NC 4.0 engineering semantic mappings.
 
 ## Computational Genealogy（计算谱系）
 

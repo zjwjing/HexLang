@@ -267,14 +267,11 @@ If you discover a security issue:
 
 部署要求：**任何对局域网/公网暴露的 API 都必须配置 `AUTH_REQUIRED=true` 和 `API_KEYS`**，并显式设置 `ALLOWED_ORIGINS`；本项目默认面向本地使用，密钥不要放在 URL 查询参数中。
 
-### 9.1 cnb.cool 凭据轮换
+### 9.1 旧 CNB 凭据处理
 
-`cnb` CLI 只提供登录/状态查询，**没有令牌创建或吊销命令**；轮换必须在网页端完成：
+CNB 已不是主仓库或发布通道。若本地曾配置过 CNB 令牌，应在 CNB 网页端吊销不再使用的令牌，并检查 `CNB_ACCESS_TOKEN` / `CNB_TOKEN` 环境变量及 Git 凭据管理器，移除残留凭据。
 
-1. 打开 https://cnb.cool/-/profile/tokens （或头像 → 设置 → 访问令牌），新建令牌并只勾选所需最小权限。
-2. 在列表中找到已泄露/旧令牌并吊销。
-3. 同步更新本地与自动化配置：`CNB_ACCESS_TOKEN` / `CNB_TOKEN` 环境变量、Git 凭据管理器中 `cnb.cool` 条目、CI 的 secret 变量。
-4. 本地仓库 `origin` 已改为不含凭据的 `https://cnb.cool/zjwjing/HexLang.git`，无需再改 URL。
+当前主仓库为 `https://github.com/zjwjing/HexLang.git`；GitHub Actions 与 `.cnb.yml` 均只做质量门禁和打包预演，不持有发布凭据。
 
 ---
 

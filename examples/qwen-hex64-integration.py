@@ -105,12 +105,15 @@ class Hex64Encoder:
                 'parameters': {
                     'type': 'object',
                     'properties': {
-                        'input_str': {
+                        'input': {
                             'type': 'string',
-                            'description': '需要转码的输入内容，如文本、日志、指令等'
+                            'description': '需要转码的输入内容，如文本、日志、指令等',
+                            'minLength': 1,
+                            'maxLength': 8000,
                         }
                     },
-                    'required': ['input_str']
+                    'required': ['input'],
+                    'additionalProperties': False
                 }
             }
         }
@@ -300,7 +303,7 @@ class QwenHex64Pipeline:
                         'id': 'call_123',
                         'function': {
                             'name': 'hex64_encode',
-                            'arguments': '{"input_str": "test"}'
+                            'arguments': '{"input": "test"}'
                         }
                     }
                 ]
@@ -316,7 +319,7 @@ class QwenHex64Pipeline:
             
             if func_name == 'hex64_encode':
                 try:
-                    result = self.hex_tool.encode(func_args['input_str'])
+                    result = self.hex_tool.encode(func_args['input'])
                     results.append({
                         'tool_call_id': tool_call['id'],
                         'role': 'tool',

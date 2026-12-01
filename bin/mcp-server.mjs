@@ -1,3 +1,4 @@
+import { StringDecoder } from 'node:string_decoder';
 import { Hex64Engine } from '../src/core.js';
 import { HEXAGRAMS, TAG_TO_OP } from '../src/database.js';
 
@@ -25,7 +26,7 @@ const TOOLS = [
     inputSchema: {
       type: 'object',
       properties: {
-        input: { type: 'string', description: '要编码的文本' },
+        input: { type: 'string', maxLength: 8000, description: '要编码的文本' },
         mode: { type: 'string', enum: ['tranceive', 'fangtu', 'yaochen', 'yubu', 'seeded'], description: '编码模式（默认 tranceive）' },
         timestamp: { type: 'number', description: 'yaochen 模式使用的时间戳（秒）' },
         seed: { type: 'string', description: 'yubu 模式使用的种子' },
@@ -42,7 +43,7 @@ const TOOLS = [
       properties: {
         op: { type: 'string', enum: ['cuo', 'zong', 'bian', 'AND', 'OR', 'XOR', 'hu'], description: '操作类型' },
         input: { type: 'string', description: '输入文本' },
-        secondInput: { type: 'string', description: '第二个输入（AND/OR/XOR/bian 操作需要）' },
+        secondInput: { type: 'string', maxLength: 8000, description: '第二个输入（AND/OR/XOR/bian 操作需要）' },
       },
       required: ['op', 'input'],
     },
@@ -64,7 +65,7 @@ const TOOLS = [
     inputSchema: {
       type: 'object',
       properties: {
-        inputs: { type: 'array', items: { type: 'string' }, description: '要编码的文本数组' },
+        inputs: { type: 'array', maxItems: 1000, items: { type: 'string', maxLength: 8000 }, description: '要编码的文本数组' },
       },
       required: ['inputs'],
     },
@@ -75,8 +76,8 @@ const TOOLS = [
     inputSchema: {
       type: 'object',
       properties: {
-        a: { type: 'string', description: '输入 A' },
-        b: { type: 'string', description: '输入 B' },
+        a: { type: 'string', maxLength: 8000, description: '输入 A' },
+        b: { type: 'string', maxLength: 8000, description: '输入 B' },
       },
       required: ['a', 'b'],
     },
@@ -87,8 +88,8 @@ const TOOLS = [
     inputSchema: {
       type: 'object',
       properties: {
-        a: { type: 'string', description: '输入 A' },
-        b: { type: 'string', description: '输入 B' },
+        a: { type: 'string', maxLength: 8000, description: '输入 A' },
+        b: { type: 'string', maxLength: 8000, description: '输入 B' },
       },
       required: ['a', 'b'],
     },
@@ -99,7 +100,7 @@ const TOOLS = [
     inputSchema: {
       type: 'object',
       properties: {
-        inputs: { type: 'array', items: { type: 'string' }, description: '要统计的文本数组' },
+        inputs: { type: 'array', maxItems: 1000, items: { type: 'string', maxLength: 8000 }, description: '要统计的文本数组' },
       },
       required: ['inputs'],
     },
@@ -110,8 +111,8 @@ const TOOLS = [
     inputSchema: {
       type: 'object',
       properties: {
-        base: { type: 'string', description: '基准输入' },
-        inputs: { type: 'array', items: { type: 'string' }, description: '待比较的文本数组' },
+        base: { type: 'string', maxLength: 8000, description: '基准输入' },
+        inputs: { type: 'array', maxItems: 1000, items: { type: 'string', maxLength: 8000 }, description: '待比较的文本数组' },
       },
       required: ['base', 'inputs'],
     },
@@ -123,7 +124,7 @@ const TOOLS = [
       type: 'object',
       properties: {
         op: { type: 'string', enum: ['cuo', 'zong', 'bian', 'AND', 'OR', 'XOR', 'hu'], description: '操作类型' },
-        inputs: { type: 'array', items: { type: 'string' }, description: '输入文本数组' },
+        inputs: { type: 'array', maxItems: 1000, items: { type: 'string', maxLength: 8000 }, description: '输入文本数组' },
         secondInput: { type: 'string', description: '第二个输入（AND/OR/XOR/bian 需要）' },
       },
       required: ['op', 'inputs'],
@@ -169,11 +170,26 @@ function hexagramSummary(h) {
   };
 }
 
+function validateText(value, name) {
+  if (typeof value !== 'string' || value.length > 8000) {
+    throw new Error(`${name} must be a string of at most 8000 characters`);
+  }
+}
+
+function validateInputs(value) {
+  if (!Array.isArray(value) || value.length > 1000) {
+    throw new Error('inputs must be an array of at most 1000 strings');
+  }
+  for (const input of value) validateText(input, 'inputs item');
+}
+
 function handleToolCall(name, args) {
+  if (!args || typeof args !== 'object' || Array.isArray(args)) throw new Error('arguments must be an object');
   switch (name) {
     case 'hex64-encode': {
       const { input, mode, timestamp, seed, key } = args;
-      if (!input || typeof input !== 'string') throw new Error('input must be a non-empty string');
+      validateText(input, 'input');
+      if (!input) throw new Error('input must be a non-empty string');
       let result;
       switch (mode) {
         case 'fangtu': result = engine.encodeFangtu(input); break;
@@ -187,6 +203,8 @@ function handleToolCall(name, args) {
     case 'hex64-operate': {
       const { op, input, secondInput } = args;
       if (!op || !input) throw new Error('op and input required');
+      validateText(input, 'input');
+      if (secondInput !== undefined) validateText(secondInput, 'secondInput');
       const r = engine.operate(op, input, secondInput);
       return {
         content: [{
@@ -216,7 +234,7 @@ function handleToolCall(name, args) {
     }
     case 'hex64-batch': {
       const { inputs } = args;
-      if (!Array.isArray(inputs)) throw new Error('inputs must be an array');
+      validateInputs(inputs);
       const results = inputs.map(input => {
         try {
           const r = engine.tranceive(input);
@@ -229,26 +247,29 @@ function handleToolCall(name, args) {
     }
     case 'hex64-distance': {
       const { a, b } = args;
-      if (typeof a !== 'string' || typeof b !== 'string') throw new Error('a and b must be strings');
+      validateText(a, 'a');
+      validateText(b, 'b');
       return { content: [{ type: 'text', text: JSON.stringify({
         a, b, distance: engine.distance(a, b), dotProduct: engine.dotProduct(a, b),
       }, null, 2) }] };
     }
     case 'hex64-similarity': {
       const { a, b } = args;
-      if (typeof a !== 'string' || typeof b !== 'string') throw new Error('a and b must be strings');
+      validateText(a, 'a');
+      validateText(b, 'b');
       return { content: [{ type: 'text', text: JSON.stringify({
         a, b, similarity: engine.similarity(a, b), dotProduct: engine.dotProduct(a, b),
       }, null, 2) }] };
     }
     case 'hex64-distribution': {
       const { inputs } = args;
-      if (!Array.isArray(inputs)) throw new Error('inputs must be an array');
+      validateInputs(inputs);
       return { content: [{ type: 'text', text: JSON.stringify(engine.distribution(inputs), null, 2) }] };
     }
     case 'hex64-batch-distance': {
       const { base, inputs } = args;
-      if (typeof base !== 'string' || !Array.isArray(inputs)) throw new Error('base and inputs required');
+      validateText(base, 'base');
+      validateInputs(inputs);
       return { content: [{ type: 'text', text: JSON.stringify({
         base, count: inputs.length, distances: engine.batchDistance(base, inputs),
       }, null, 2) }] };
@@ -256,6 +277,8 @@ function handleToolCall(name, args) {
     case 'hex64-batch-operate': {
       const { op, inputs, secondInput } = args;
       if (!op || !Array.isArray(inputs)) throw new Error('op and inputs required');
+      validateInputs(inputs);
+      if (secondInput !== undefined) validateText(secondInput, 'secondInput');
       return { content: [{ type: 'text', text: JSON.stringify({
         op, count: inputs.length, results: engine.batchOperate(op, inputs, secondInput),
       }, null, 2) }] };
@@ -288,8 +311,9 @@ function handleResourceRead(uri) {
 }
 
 let buf = '';
+const decoder = new StringDecoder('utf8');
 process.stdin.on('data', chunk => {
-  buf += chunk.toString();
+  buf += decoder.write(chunk);
   const lines = buf.split('\n');
   buf = lines.pop() || '';
   for (const line of lines) {

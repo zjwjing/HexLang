@@ -1,15 +1,16 @@
 import * as vscode from 'vscode';
-import { djb2Hash, computeInterHex } from './utils';
+import { djb2Hash, computeInterHex, decodeJsonBytes } from './utils';
 
 export class HexHoverProvider implements vscode.HoverProvider {
   private hexDb: Map<string, any> = new Map();
   private initialized = false;
+  private readonly initialization: Promise<void>;
 
   constructor() {
-    this.init();
+    this.initialization = this.init();
   }
 
-  private init() {
+  private async init() {
     try {
       // 尝试从工作区加载数据
       const workspaceFolders = vscode.workspace.workspaceFolders;
@@ -25,7 +26,8 @@ export class HexHoverProvider implements vscode.HoverProvider {
         for (const candidate of candidates) {
           const dataPath = vscode.Uri.joinPath(ws.uri, candidate);
           try {
-            const data = JSON.parse(vscode.workspace.fs.readFile(dataPath).toString());
+            const bytes = await vscode.workspace.fs.readFile(dataPath);
+            const data = decodeJsonBytes<any>(bytes);
             const hexagrams = Array.isArray(data) ? data : (data.hexagrams || []);
             
             for (const hex of hexagrams) {
@@ -53,11 +55,12 @@ export class HexHoverProvider implements vscode.HoverProvider {
     }
   }
 
-  provideHover(
+  async provideHover(
     document: vscode.TextDocument,
     position: vscode.Position,
     token: vscode.CancellationToken
-  ): vscode.ProviderResult<vscode.Hover> {
+  ): Promise<vscode.Hover | null> {
+    await this.initialization;
     if (!this.initialized) return null;
 
     const config = vscode.workspace.getConfiguration('hexlang');

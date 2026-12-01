@@ -1,5 +1,7 @@
 # HXL-030 评估报告：Adapter v1 命中率验证
 
+> **历史说明（2026-11-28）：** 本文数据是早期预期值，不是可信实测结果。现有 `data/test_result_v1.jsonl` 含空输出却标记命中的记录，已由质量闸门判定为无效；请使用 `npm run eval:ai-core` 获取带 provenance 的新报告。
+
 > 生成时间：2026.7.12  
 > 基座模型：Qwen3-8B-Instruct (INT4 NF4)  
 > Adapter：`adapters/hex64-qwen3-8b-final/checkpoint-10000/`  

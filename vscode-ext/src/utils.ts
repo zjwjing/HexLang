@@ -17,6 +17,11 @@ export function computeInterHex(bits: number[]): string {
   return interBits.join('');
 }
 
+// 解码 VSCode workspace.fs.readFile 返回的 UTF-8 JSON 字节
+export function decodeJsonBytes<T>(bytes: Uint8Array): T {
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+
 // 根据二进制码获取卦象名称
 export function getHexNameFromBin(bin: string): string {
   const binToName: Record<string, string> = {

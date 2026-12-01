@@ -197,9 +197,10 @@ export async function createCache(options = {}) {
   const ttl = options.ttl ?? envTtlMs();
 
   if (redisUrl && !options.client) {
+    let client;
     try {
       const { createClient } = await import('redis');
-      const client = createClient({
+      client = createClient({
         url: redisUrl,
         socket: { connectTimeout: 2000, reconnectStrategy: false }
       });
@@ -209,6 +210,7 @@ export async function createCache(options = {}) {
       }
       return new RedisCache({ client, defaultTtl: ttl });
     } catch (err) {
+      if (client) await client.disconnect().catch(() => undefined);
       if (process.env.NODE_ENV !== 'test') {
         console.warn(`[cache] Redis 连接失败，降级为内存缓存: ${err.message}`);
       }

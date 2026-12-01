@@ -5,9 +5,12 @@ import { generateHexMarkdown } from './utils';
 
 let provider: HexProvider;
 
-export function activate(context: vscode.ExtensionContext) {
+export async function activate(context: vscode.ExtensionContext) {
   provider = new HexProvider();
-  provider.setExtensionContext(context);
+  await provider.setExtensionContext(context);
+  if (!provider.getStats().initialized) {
+    throw new Error('HexLang 数据未加载');
+  }
 
   // ─── 命令 1：解释选中逻辑 ─────────────────────────────
   const explainCmd = vscode.commands.registerCommand('hexlang.explainSelection', async () => {

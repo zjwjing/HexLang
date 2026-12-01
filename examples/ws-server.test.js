@@ -46,7 +46,7 @@ describe('Hex64 WebSocket Server', () => {
     // fetch() 保留 keep-alive 连接、升级连接阻塞 close()；先强制断开再关闭。
     server.closeAllConnections?.();
     await new Promise(resolve => server.close(resolve));
-  });
+  }, { timeout: 5000 });
 
   it('HTTP 降级响应返回正确内容', async () => {
     const resp = await fetch(baseUrl);
