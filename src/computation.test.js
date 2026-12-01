@@ -2,9 +2,11 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import {
   analyzeComputationInput,
+  classifyConversionFailure,
   ComputationError,
   computeExact,
   formatComputationMarker,
+  resolveUnitDimension,
 } from './computation.js';
 
 function assertComputationError(callback, code) {
@@ -160,5 +162,53 @@ describe('computation intent analysis', () => {
       kind: null,
       spec: null,
     });
+  });
+});
+describe('computation intent rejection', () => {
+  it('classifies incompatible, unknown, and incomplete unit conversions', () => {
+    assert.deepEqual(classifyConversionFailure({ expression: '1', fromUnit: 'm', toUnit: 'kg' }), {
+      code: 'INCOMPATIBLE_UNITS',
+      message: '单位维度不一致（length 与 mass），无法换算',
+    });
+    assert.equal(classifyConversionFailure({ expression: '1', fromUnit: 'm', toUnit: 'parsec' }).code, 'UNKNOWN_UNIT');
+    assert.equal(classifyConversionFailure({ expression: '1', fromUnit: 'm' }).code, 'UNKNOWN_UNIT');
+    assert.equal(classifyConversionFailure({ expression: '1' }), null);
+  });
+
+  it('resolves unit dimensions without executing conversions', () => {
+    assert.equal(resolveUnitDimension('km'), 'length');
+    assert.equal(resolveUnitDimension('千克'), 'mass');
+    assert.equal(resolveUnitDimension('℃'), 'temperature');
+    assert.equal(resolveUnitDimension('parsec'), null);
+    assert.equal(resolveUnitDimension(42), null);
+  });
+
+  it('marks incompatible conversions as required but rejected, without computing', () => {
+    const intent = analyzeComputationInput('把 1 米转换为 kg');
+    assert.equal(intent.required, true);
+    assert.equal(intent.kind, 'unit-conversion');
+    assert.deepEqual(intent.spec, { expression: '1', fromUnit: 'm', toUnit: 'kg' });
+    assert.deepEqual(intent.rejection, {
+      code: 'INCOMPATIBLE_UNITS',
+      message: '单位维度不一致（length 与 mass），无法换算',
+    });
+  });
+
+  it('marks unknown target units as rejected with a null canonical target', () => {
+    const intent = analyzeComputationInput('把 3 米转换为 parsec');
+    assert.equal(intent.required, true);
+    assert.equal(intent.kind, 'unit-conversion');
+    assert.equal(intent.spec.toUnit, null);
+    assert.deepEqual(intent.rejection, {
+      code: 'UNKNOWN_UNIT',
+      message: '未知单位「parsec」，无法换算',
+    });
+  });
+
+  it('keeps non-rejection branches free of the rejection key', () => {
+    for (const input of ['计算 0.1 + 0.2', '把 1.5 千米转换为米', '乾卦的计算能力', '']) {
+      const intent = analyzeComputationInput(input);
+      assert.equal(Object.hasOwn(intent, 'rejection'), false);
+    }
   });
 });

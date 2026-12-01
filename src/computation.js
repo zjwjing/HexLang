@@ -247,6 +247,45 @@ function normalizeUnit(unit) {
   return entry;
 }
 
+function lookupUnitEntry(unit) {
+  if (typeof unit !== 'string') return undefined;
+  const trimmed = unit.trim();
+  return trimmed ? UNITS.get(trimmed) : undefined;
+}
+
+export function resolveUnitDimension(unit) {
+  const entry = lookupUnitEntry(unit);
+  return entry ? entry.dimension : null;
+}
+
+export function classifyConversionFailure(spec) {
+  if (!spec || typeof spec !== 'object' || Array.isArray(spec)) return null;
+  const hasFrom = spec.fromUnit !== undefined && spec.fromUnit !== null && spec.fromUnit !== '';
+  const hasTo = spec.toUnit !== undefined && spec.toUnit !== null && spec.toUnit !== '';
+  if (!hasFrom && !hasTo) return null;
+  if (!hasFrom || !hasTo) {
+    return {
+      code: 'UNKNOWN_UNIT',
+      message: `单位成对缺失（缺少${hasFrom ? '目标' : '源'}单位），无法换算`,
+    };
+  }
+  const from = lookupUnitEntry(spec.fromUnit);
+  const to = lookupUnitEntry(spec.toUnit);
+  if (!from || !to) {
+    return {
+      code: 'UNKNOWN_UNIT',
+      message: `未知单位「${String(from ? spec.toUnit : spec.fromUnit).trim()}」，无法换算`,
+    };
+  }
+  if (from.dimension !== to.dimension) {
+    return {
+      code: 'INCOMPATIBLE_UNITS',
+      message: `单位维度不一致（${from.dimension} 与 ${to.dimension}），无法换算`,
+    };
+  }
+  return null;
+}
+
 export function normalizeComputationSpec(spec) {
   if (!spec || typeof spec !== 'object' || Array.isArray(spec)) {
     fail('INVALID_REQUEST', 'computation spec must be an object');
@@ -350,35 +389,31 @@ function parseQuantity(text) {
   }
 }
 
-function conversionSpec(text) {
+function conversionCandidate(text) {
   const convertMatch = /^(?:把\s*)?(.+?)\s*(?:转换为|转换成|换算成|换算为|转成|化为)\s*(.+)$/u.exec(text);
-  if (convertMatch) {
-    const quantity = parseQuantity(convertMatch[1]);
-    if (!quantity) return null;
-    try {
-      return {
-        expression: quantity.expression,
-        fromUnit: quantity.fromUnit,
-        toUnit: normalizeUnit(convertMatch[2]).symbol,
-      };
-    } catch {
-      return null;
-    }
-  }
-
+  if (convertMatch) return { quantityText: convertMatch[1], targetText: convertMatch[2] };
   const equalsMatch = /^(.+?)\s*(?:等于多少|是多少|等于)\s*(.+)$/u.exec(text);
-  if (!equalsMatch) return null;
-  const quantity = parseQuantity(equalsMatch[1]);
+  if (equalsMatch) return { quantityText: equalsMatch[1], targetText: equalsMatch[2] };
+  return null;
+}
+
+function conversionSpec(text) {
+  const candidate = conversionCandidate(text);
+  if (!candidate) return null;
+  const quantity = parseQuantity(candidate.quantityText);
   if (!quantity) return null;
-  try {
-    return {
-      expression: quantity.expression,
-      fromUnit: quantity.fromUnit,
-      toUnit: normalizeUnit(equalsMatch[2]).symbol,
-    };
-  } catch {
-    return null;
-  }
+  const rejection = classifyConversionFailure({
+    expression: quantity.expression,
+    fromUnit: quantity.fromUnit,
+    toUnit: candidate.targetText,
+  });
+  const target = lookupUnitEntry(candidate.targetText);
+  const spec = {
+    expression: quantity.expression,
+    fromUnit: quantity.fromUnit,
+    toUnit: target ? target.symbol : null,
+  };
+  return { spec, rejection };
 }
 
 function arithmeticSpec(text) {
@@ -411,7 +446,9 @@ export function analyzeComputationInput(input) {
 
   const conversion = conversionSpec(text);
   if (conversion) {
-    return { required: true, kind: 'unit-conversion', spec: conversion };
+    return conversion.rejection
+      ? { required: true, kind: 'unit-conversion', spec: conversion.spec, rejection: conversion.rejection }
+      : { required: true, kind: 'unit-conversion', spec: conversion.spec };
   }
   const arithmetic = arithmeticSpec(text);
   if (arithmetic) {

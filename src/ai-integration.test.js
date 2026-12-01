@@ -296,6 +296,45 @@ describe('createHex64Assistant', () => {
     assert.match(response.choices[0].message.content, /未通过验证/);
     assert.equal(requests.length, 3);
   });
+
+  it('应该在单位不可换算时直接提示且不调用模型', async () => {
+    for (const [input, code, expected] of [
+      ['把 1 米转换为 kg', 'INCOMPATIBLE_UNITS', /单位维度不一致/],
+      ['把 3 米转换为 parsec', 'UNKNOWN_UNIT', /未知单位/],
+    ]) {
+      let requests = 0;
+      const response = await createHex64Assistant().chat(input, {
+        chat: async () => {
+          requests += 1;
+          return { choices: [{ message: { role: 'assistant', content: '不应该被调用' } }] };
+        },
+      });
+
+      assert.equal(requests, 0, 'rejection must not call the model');
+      assert.equal(response.verification.ok, true);
+      assert.equal(response.verification.rejection, code);
+      assert.equal(response.hex64_tool_calls, 0);
+      assert.equal(response.ragCount, 0);
+      assert.deepEqual(response.hex64_citations, []);
+      assert.match(response.choices ? response.choices[0].message.content : response.content, expected);
+    }
+  });
+
+  it('应该保持非计算输入仍走常规工具循环', async () => {
+    const requests = [];
+    const response = await createHex64Assistant().chat('检查乾卦结构', {
+      chat: async payload => {
+        requests.push(payload);
+        return { choices: [{ message: { role: 'assistant', content: '乾为天，上乾下乾。' } }] };
+      },
+    });
+
+    assert.equal(requests.length, 1);
+    assert.ok(requests[0].tools.length > 0, 'non-computation input must keep the regular tool loop');
+    assert.equal(response.verification.ok, true);
+    assert.equal(response.verification.rejection, undefined);
+    assert.equal(response.reasoning, undefined);
+  });
 });
 
 describe('hex64QuickEncode', () => {

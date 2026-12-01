@@ -238,6 +238,23 @@ export function createHex64Assistant(options = {}) {
      * 简化的聊天接口（需要外部 LLM 支持）
      */
     async chat(userMessage, llmClient) {
+      const intent = analyzeComputationInput(userMessage);
+      if (intent.rejection) {
+        const reply = intent.rejection.message;
+        return {
+          role: 'assistant',
+          content: reply,
+          hex64_tool_calls: 0,
+          ragCount: 0,
+          hex64_citations: [],
+          verification: {
+            ok: true,
+            failures: [],
+            checks: { nonEmpty: true, hexagram: true, citations: true, tools: true, content: true },
+            rejection: intent.rejection.code,
+          },
+        };
+      }
       const hexContext = buildHexContext(userMessage);
       const knowledgeResults = knowledgeRetriever
         ? knowledgeRetriever.search(userMessage, { limit: knowledgeLimit })
@@ -258,7 +275,7 @@ export function createHex64Assistant(options = {}) {
         { role: 'system', content: systemContent },
         { role: 'user', content: userMessage }
       ];
-      const intent = analyzeComputationInput(userMessage);
+
       let finalRaw;
       const request = async payload => {
         finalRaw = await llmClient.chat({
