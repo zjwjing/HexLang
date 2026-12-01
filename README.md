@@ -584,6 +584,20 @@ npm run compile
 | 互卦 | 互 · 中爻滑窗 | 取二三四五爻，二三四为下卦、三四五为上卦 |
 | 卦叠加 | AND/OR/XOR | 规则引擎多条件判断 |
 
+## 卦象演算代数（`@hex64/core/algebra`）
+
+只读、确定性的卦象演算层：错/综/互/交/变六算子 + 组合演算 + 三序映射 + 七类不变量验证。纯符号计算，不做预测或吉凶判断。
+
+```js
+import { apply, evaluate, verify } from '@hex64/core/algebra';
+
+apply('cuo', '111111').result.name;              // '坤'
+evaluate('cuo∘zong', '111000').final.binary;     // '111000'
+verify({ scope: { kind: 'all' } }).summary;      // { total: 7, pass: 7, fail: 0 }
+```
+
+完整用法、算子别名、三态标识规则、错误码清单见 [docs/algebra.md](docs/algebra.md)。
+
 ## Roadmap
 
 ## Related Work

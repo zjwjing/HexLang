@@ -81,8 +81,10 @@
     "data/knowledge/schemas/golden-vector.schema.json": "006f604b6a79b3097e235e2cd7e21b9a5d2f733f897c08d744ccefe05bf3e649",
     "data/knowledge/schemas/hex-context.schema.json": "912a586644b2509eb90d29db8b0bdce8c7ba63ccbbb4aeafbac537f36caa277c",
     "data/knowledge/schemas/hexagram.schema.json": "eddf717f704540c5cc1c9dbb0884de7290a8239a03aebe354aafcb0ffa63f0fc",
+    "data/knowledge/schemas/invariant-report.schema.json": "ca150233d6c16cd009f460ebe1fad4f4c26dc9dc5f4d16df5d678ca057a48b2e",
     "data/knowledge/schemas/memory-record.schema.json": "e2d95172e0c420d143068c64e42c8905962a4271ef32590d8251641a5d077fef",
     "data/knowledge/schemas/najia-line.schema.json": "61d383a644c3dac15bedfa20e9336fd13fbdaec5fa79de9b9e7bd94491834a12",
+    "data/knowledge/schemas/operator-expression.schema.json": "4e5f96644ee3e01b3a5dcf4120c98015e58503059bd559e5bf416dd807735078",
     "data/knowledge/schemas/source.schema.json": "56d40a2db500351d114afd4336d8e9cf077a4d7ee25b5f892d5da5f8794b7f11",
     "data/knowledge/source-registry.json": "ac72c4d538aafb0e575a734524ebe845482981974893eeef9036ae28b8a35b23",
     "data/knowledge/validation-report.json": "71454a0d55aa699a07d1340caa262514b8325d2cb1094736a88c5ce48765443f"
