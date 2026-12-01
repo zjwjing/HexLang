@@ -1,0 +1,6150 @@
+{
+  "schema_version": "1.0.0",
+  "count": 384,
+  "lines": [
+    {
+      "id": "hex-001-line-1",
+      "hexagram_id": "hex-001",
+      "position": 1,
+      "yin_yang": "yang",
+      "stem": "甲",
+      "branch": "子",
+      "gan_zhi": "甲子",
+      "branch_element": "水",
+      "six_relative": "子孙",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-001-line-2",
+      "hexagram_id": "hex-001",
+      "position": 2,
+      "yin_yang": "yang",
+      "stem": "甲",
+      "branch": "寅",
+      "gan_zhi": "甲寅",
+      "branch_element": "木",
+      "six_relative": "妻财",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-001-line-3",
+      "hexagram_id": "hex-001",
+      "position": 3,
+      "yin_yang": "yang",
+      "stem": "甲",
+      "branch": "辰",
+      "gan_zhi": "甲辰",
+      "branch_element": "土",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": true,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-001-line-4",
+      "hexagram_id": "hex-001",
+      "position": 4,
+      "yin_yang": "yang",
+      "stem": "壬",
+      "branch": "午",
+      "gan_zhi": "壬午",
+      "branch_element": "火",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-001-line-5",
+      "hexagram_id": "hex-001",
+      "position": 5,
+      "yin_yang": "yang",
+      "stem": "壬",
+      "branch": "申",
+      "gan_zhi": "壬申",
+      "branch_element": "金",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-001-line-6",
+      "hexagram_id": "hex-001",
+      "position": 6,
+      "yin_yang": "yang",
+      "stem": "壬",
+      "branch": "戌",
+      "gan_zhi": "壬戌",
+      "branch_element": "土",
+      "six_relative": "父母",
+      "is_shi": true,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-002-line-1",
+      "hexagram_id": "hex-002",
+      "position": 1,
+      "yin_yang": "yin",
+      "stem": "乙",
+      "branch": "未",
+      "gan_zhi": "乙未",
+      "branch_element": "土",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-002-line-2",
+      "hexagram_id": "hex-002",
+      "position": 2,
+      "yin_yang": "yin",
+      "stem": "乙",
+      "branch": "巳",
+      "gan_zhi": "乙巳",
+      "branch_element": "火",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-002-line-3",
+      "hexagram_id": "hex-002",
+      "position": 3,
+      "yin_yang": "yin",
+      "stem": "乙",
+      "branch": "卯",
+      "gan_zhi": "乙卯",
+      "branch_element": "木",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": true,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-002-line-4",
+      "hexagram_id": "hex-002",
+      "position": 4,
+      "yin_yang": "yin",
+      "stem": "癸",
+      "branch": "丑",
+      "gan_zhi": "癸丑",
+      "branch_element": "土",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-002-line-5",
+      "hexagram_id": "hex-002",
+      "position": 5,
+      "yin_yang": "yin",
+      "stem": "癸",
+      "branch": "亥",
+      "gan_zhi": "癸亥",
+      "branch_element": "水",
+      "six_relative": "妻财",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-002-line-6",
+      "hexagram_id": "hex-002",
+      "position": 6,
+      "yin_yang": "yin",
+      "stem": "癸",
+      "branch": "酉",
+      "gan_zhi": "癸酉",
+      "branch_element": "金",
+      "six_relative": "子孙",
+      "is_shi": true,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-003-line-1",
+      "hexagram_id": "hex-003",
+      "position": 1,
+      "yin_yang": "yang",
+      "stem": "庚",
+      "branch": "子",
+      "gan_zhi": "庚子",
+      "branch_element": "水",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-003-line-2",
+      "hexagram_id": "hex-003",
+      "position": 2,
+      "yin_yang": "yin",
+      "stem": "庚",
+      "branch": "寅",
+      "gan_zhi": "庚寅",
+      "branch_element": "木",
+      "six_relative": "子孙",
+      "is_shi": true,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-003-line-3",
+      "hexagram_id": "hex-003",
+      "position": 3,
+      "yin_yang": "yin",
+      "stem": "庚",
+      "branch": "辰",
+      "gan_zhi": "庚辰",
+      "branch_element": "土",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-003-line-4",
+      "hexagram_id": "hex-003",
+      "position": 4,
+      "yin_yang": "yin",
+      "stem": "戊",
+      "branch": "申",
+      "gan_zhi": "戊申",
+      "branch_element": "金",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-003-line-5",
+      "hexagram_id": "hex-003",
+      "position": 5,
+      "yin_yang": "yang",
+      "stem": "戊",
+      "branch": "戌",
+      "gan_zhi": "戊戌",
+      "branch_element": "土",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": true,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-003-line-6",
+      "hexagram_id": "hex-003",
+      "position": 6,
+      "yin_yang": "yin",
+      "stem": "戊",
+      "branch": "子",
+      "gan_zhi": "戊子",
+      "branch_element": "水",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-004-line-1",
+      "hexagram_id": "hex-004",
+      "position": 1,
+      "yin_yang": "yin",
+      "stem": "戊",
+      "branch": "寅",
+      "gan_zhi": "戊寅",
+      "branch_element": "木",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": true,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-004-line-2",
+      "hexagram_id": "hex-004",
+      "position": 2,
+      "yin_yang": "yang",
+      "stem": "戊",
+      "branch": "辰",
+      "gan_zhi": "戊辰",
+      "branch_element": "土",
+      "six_relative": "子孙",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-004-line-3",
+      "hexagram_id": "hex-004",
+      "position": 3,
+      "yin_yang": "yin",
+      "stem": "戊",
+      "branch": "午",
+      "gan_zhi": "戊午",
+      "branch_element": "火",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-004-line-4",
+      "hexagram_id": "hex-004",
+      "position": 4,
+      "yin_yang": "yin",
+      "stem": "丙",
+      "branch": "戌",
+      "gan_zhi": "丙戌",
+      "branch_element": "土",
+      "six_relative": "子孙",
+      "is_shi": true,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-004-line-5",
+      "hexagram_id": "hex-004",
+      "position": 5,
+      "yin_yang": "yin",
+      "stem": "丙",
+      "branch": "子",
+      "gan_zhi": "丙子",
+      "branch_element": "水",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-004-line-6",
+      "hexagram_id": "hex-004",
+      "position": 6,
+      "yin_yang": "yang",
+      "stem": "丙",
+      "branch": "寅",
+      "gan_zhi": "丙寅",
+      "branch_element": "木",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-005-line-1",
+      "hexagram_id": "hex-005",
+      "position": 1,
+      "yin_yang": "yang",
+      "stem": "甲",
+      "branch": "子",
+      "gan_zhi": "甲子",
+      "branch_element": "水",
+      "six_relative": "妻财",
+      "is_shi": false,
+      "is_ying": true,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-005-line-2",
+      "hexagram_id": "hex-005",
+      "position": 2,
+      "yin_yang": "yang",
+      "stem": "甲",
+      "branch": "寅",
+      "gan_zhi": "甲寅",
+      "branch_element": "木",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-005-line-3",
+      "hexagram_id": "hex-005",
+      "position": 3,
+      "yin_yang": "yang",
+      "stem": "甲",
+      "branch": "辰",
+      "gan_zhi": "甲辰",
+      "branch_element": "土",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-005-line-4",
+      "hexagram_id": "hex-005",
+      "position": 4,
+      "yin_yang": "yin",
+      "stem": "戊",
+      "branch": "申",
+      "gan_zhi": "戊申",
+      "branch_element": "金",
+      "six_relative": "子孙",
+      "is_shi": true,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-005-line-5",
+      "hexagram_id": "hex-005",
+      "position": 5,
+      "yin_yang": "yang",
+      "stem": "戊",
+      "branch": "戌",
+      "gan_zhi": "戊戌",
+      "branch_element": "土",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-005-line-6",
+      "hexagram_id": "hex-005",
+      "position": 6,
+      "yin_yang": "yin",
+      "stem": "戊",
+      "branch": "子",
+      "gan_zhi": "戊子",
+      "branch_element": "水",
+      "six_relative": "妻财",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-006-line-1",
+      "hexagram_id": "hex-006",
+      "position": 1,
+      "yin_yang": "yin",
+      "stem": "戊",
+      "branch": "寅",
+      "gan_zhi": "戊寅",
+      "branch_element": "木",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": true,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-006-line-2",
+      "hexagram_id": "hex-006",
+      "position": 2,
+      "yin_yang": "yang",
+      "stem": "戊",
+      "branch": "辰",
+      "gan_zhi": "戊辰",
+      "branch_element": "土",
+      "six_relative": "子孙",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-006-line-3",
+      "hexagram_id": "hex-006",
+      "position": 3,
+      "yin_yang": "yin",
+      "stem": "戊",
+      "branch": "午",
+      "gan_zhi": "戊午",
+      "branch_element": "火",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-006-line-4",
+      "hexagram_id": "hex-006",
+      "position": 4,
+      "yin_yang": "yang",
+      "stem": "壬",
+      "branch": "午",
+      "gan_zhi": "壬午",
+      "branch_element": "火",
+      "six_relative": "兄弟",
+      "is_shi": true,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-006-line-5",
+      "hexagram_id": "hex-006",
+      "position": 5,
+      "yin_yang": "yang",
+      "stem": "壬",
+      "branch": "申",
+      "gan_zhi": "壬申",
+      "branch_element": "金",
+      "six_relative": "妻财",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-006-line-6",
+      "hexagram_id": "hex-006",
+      "position": 6,
+      "yin_yang": "yang",
+      "stem": "壬",
+      "branch": "戌",
+      "gan_zhi": "壬戌",
+      "branch_element": "土",
+      "six_relative": "子孙",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-007-line-1",
+      "hexagram_id": "hex-007",
+      "position": 1,
+      "yin_yang": "yin",
+      "stem": "戊",
+      "branch": "寅",
+      "gan_zhi": "戊寅",
+      "branch_element": "木",
+      "six_relative": "子孙",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-007-line-2",
+      "hexagram_id": "hex-007",
+      "position": 2,
+      "yin_yang": "yang",
+      "stem": "戊",
+      "branch": "辰",
+      "gan_zhi": "戊辰",
+      "branch_element": "土",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-007-line-3",
+      "hexagram_id": "hex-007",
+      "position": 3,
+      "yin_yang": "yin",
+      "stem": "戊",
+      "branch": "午",
+      "gan_zhi": "戊午",
+      "branch_element": "火",
+      "six_relative": "妻财",
+      "is_shi": true,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-007-line-4",
+      "hexagram_id": "hex-007",
+      "position": 4,
+      "yin_yang": "yin",
+      "stem": "癸",
+      "branch": "丑",
+      "gan_zhi": "癸丑",
+      "branch_element": "土",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-007-line-5",
+      "hexagram_id": "hex-007",
+      "position": 5,
+      "yin_yang": "yin",
+      "stem": "癸",
+      "branch": "亥",
+      "gan_zhi": "癸亥",
+      "branch_element": "水",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-007-line-6",
+      "hexagram_id": "hex-007",
+      "position": 6,
+      "yin_yang": "yin",
+      "stem": "癸",
+      "branch": "酉",
+      "gan_zhi": "癸酉",
+      "branch_element": "金",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": true,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-008-line-1",
+      "hexagram_id": "hex-008",
+      "position": 1,
+      "yin_yang": "yin",
+      "stem": "乙",
+      "branch": "未",
+      "gan_zhi": "乙未",
+      "branch_element": "土",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-008-line-2",
+      "hexagram_id": "hex-008",
+      "position": 2,
+      "yin_yang": "yin",
+      "stem": "乙",
+      "branch": "巳",
+      "gan_zhi": "乙巳",
+      "branch_element": "火",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-008-line-3",
+      "hexagram_id": "hex-008",
+      "position": 3,
+      "yin_yang": "yin",
+      "stem": "乙",
+      "branch": "卯",
+      "gan_zhi": "乙卯",
+      "branch_element": "木",
+      "six_relative": "官鬼",
+      "is_shi": true,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-008-line-4",
+      "hexagram_id": "hex-008",
+      "position": 4,
+      "yin_yang": "yin",
+      "stem": "戊",
+      "branch": "申",
+      "gan_zhi": "戊申",
+      "branch_element": "金",
+      "six_relative": "子孙",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-008-line-5",
+      "hexagram_id": "hex-008",
+      "position": 5,
+      "yin_yang": "yang",
+      "stem": "戊",
+      "branch": "戌",
+      "gan_zhi": "戊戌",
+      "branch_element": "土",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-008-line-6",
+      "hexagram_id": "hex-008",
+      "position": 6,
+      "yin_yang": "yin",
+      "stem": "戊",
+      "branch": "子",
+      "gan_zhi": "戊子",
+      "branch_element": "水",
+      "six_relative": "妻财",
+      "is_shi": false,
+      "is_ying": true,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-009-line-1",
+      "hexagram_id": "hex-009",
+      "position": 1,
+      "yin_yang": "yang",
+      "stem": "甲",
+      "branch": "子",
+      "gan_zhi": "甲子",
+      "branch_element": "水",
+      "six_relative": "父母",
+      "is_shi": true,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-009-line-2",
+      "hexagram_id": "hex-009",
+      "position": 2,
+      "yin_yang": "yang",
+      "stem": "甲",
+      "branch": "寅",
+      "gan_zhi": "甲寅",
+      "branch_element": "木",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-009-line-3",
+      "hexagram_id": "hex-009",
+      "position": 3,
+      "yin_yang": "yang",
+      "stem": "甲",
+      "branch": "辰",
+      "gan_zhi": "甲辰",
+      "branch_element": "土",
+      "six_relative": "妻财",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-009-line-4",
+      "hexagram_id": "hex-009",
+      "position": 4,
+      "yin_yang": "yin",
+      "stem": "辛",
+      "branch": "未",
+      "gan_zhi": "辛未",
+      "branch_element": "土",
+      "six_relative": "妻财",
+      "is_shi": false,
+      "is_ying": true,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-009-line-5",
+      "hexagram_id": "hex-009",
+      "position": 5,
+      "yin_yang": "yang",
+      "stem": "辛",
+      "branch": "巳",
+      "gan_zhi": "辛巳",
+      "branch_element": "火",
+      "six_relative": "子孙",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-009-line-6",
+      "hexagram_id": "hex-009",
+      "position": 6,
+      "yin_yang": "yang",
+      "stem": "辛",
+      "branch": "卯",
+      "gan_zhi": "辛卯",
+      "branch_element": "木",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-010-line-1",
+      "hexagram_id": "hex-010",
+      "position": 1,
+      "yin_yang": "yang",
+      "stem": "丁",
+      "branch": "巳",
+      "gan_zhi": "丁巳",
+      "branch_element": "火",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-010-line-2",
+      "hexagram_id": "hex-010",
+      "position": 2,
+      "yin_yang": "yang",
+      "stem": "丁",
+      "branch": "卯",
+      "gan_zhi": "丁卯",
+      "branch_element": "木",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": true,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-010-line-3",
+      "hexagram_id": "hex-010",
+      "position": 3,
+      "yin_yang": "yin",
+      "stem": "丁",
+      "branch": "丑",
+      "gan_zhi": "丁丑",
+      "branch_element": "土",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-010-line-4",
+      "hexagram_id": "hex-010",
+      "position": 4,
+      "yin_yang": "yang",
+      "stem": "壬",
+      "branch": "午",
+      "gan_zhi": "壬午",
+      "branch_element": "火",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-010-line-5",
+      "hexagram_id": "hex-010",
+      "position": 5,
+      "yin_yang": "yang",
+      "stem": "壬",
+      "branch": "申",
+      "gan_zhi": "壬申",
+      "branch_element": "金",
+      "six_relative": "子孙",
+      "is_shi": true,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-010-line-6",
+      "hexagram_id": "hex-010",
+      "position": 6,
+      "yin_yang": "yang",
+      "stem": "壬",
+      "branch": "戌",
+      "gan_zhi": "壬戌",
+      "branch_element": "土",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-011-line-1",
+      "hexagram_id": "hex-011",
+      "position": 1,
+      "yin_yang": "yang",
+      "stem": "甲",
+      "branch": "子",
+      "gan_zhi": "甲子",
+      "branch_element": "水",
+      "six_relative": "妻财",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-011-line-2",
+      "hexagram_id": "hex-011",
+      "position": 2,
+      "yin_yang": "yang",
+      "stem": "甲",
+      "branch": "寅",
+      "gan_zhi": "甲寅",
+      "branch_element": "木",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-011-line-3",
+      "hexagram_id": "hex-011",
+      "position": 3,
+      "yin_yang": "yang",
+      "stem": "甲",
+      "branch": "辰",
+      "gan_zhi": "甲辰",
+      "branch_element": "土",
+      "six_relative": "兄弟",
+      "is_shi": true,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-011-line-4",
+      "hexagram_id": "hex-011",
+      "position": 4,
+      "yin_yang": "yin",
+      "stem": "癸",
+      "branch": "丑",
+      "gan_zhi": "癸丑",
+      "branch_element": "土",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-011-line-5",
+      "hexagram_id": "hex-011",
+      "position": 5,
+      "yin_yang": "yin",
+      "stem": "癸",
+      "branch": "亥",
+      "gan_zhi": "癸亥",
+      "branch_element": "水",
+      "six_relative": "妻财",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-011-line-6",
+      "hexagram_id": "hex-011",
+      "position": 6,
+      "yin_yang": "yin",
+      "stem": "癸",
+      "branch": "酉",
+      "gan_zhi": "癸酉",
+      "branch_element": "金",
+      "six_relative": "子孙",
+      "is_shi": false,
+      "is_ying": true,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-012-line-1",
+      "hexagram_id": "hex-012",
+      "position": 1,
+      "yin_yang": "yin",
+      "stem": "乙",
+      "branch": "未",
+      "gan_zhi": "乙未",
+      "branch_element": "土",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-012-line-2",
+      "hexagram_id": "hex-012",
+      "position": 2,
+      "yin_yang": "yin",
+      "stem": "乙",
+      "branch": "巳",
+      "gan_zhi": "乙巳",
+      "branch_element": "火",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-012-line-3",
+      "hexagram_id": "hex-012",
+      "position": 3,
+      "yin_yang": "yin",
+      "stem": "乙",
+      "branch": "卯",
+      "gan_zhi": "乙卯",
+      "branch_element": "木",
+      "six_relative": "妻财",
+      "is_shi": true,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-012-line-4",
+      "hexagram_id": "hex-012",
+      "position": 4,
+      "yin_yang": "yang",
+      "stem": "壬",
+      "branch": "午",
+      "gan_zhi": "壬午",
+      "branch_element": "火",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-012-line-5",
+      "hexagram_id": "hex-012",
+      "position": 5,
+      "yin_yang": "yang",
+      "stem": "壬",
+      "branch": "申",
+      "gan_zhi": "壬申",
+      "branch_element": "金",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-012-line-6",
+      "hexagram_id": "hex-012",
+      "position": 6,
+      "yin_yang": "yang",
+      "stem": "壬",
+      "branch": "戌",
+      "gan_zhi": "壬戌",
+      "branch_element": "土",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": true,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-013-line-1",
+      "hexagram_id": "hex-013",
+      "position": 1,
+      "yin_yang": "yang",
+      "stem": "己",
+      "branch": "卯",
+      "gan_zhi": "己卯",
+      "branch_element": "木",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-013-line-2",
+      "hexagram_id": "hex-013",
+      "position": 2,
+      "yin_yang": "yin",
+      "stem": "己",
+      "branch": "丑",
+      "gan_zhi": "己丑",
+      "branch_element": "土",
+      "six_relative": "子孙",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-013-line-3",
+      "hexagram_id": "hex-013",
+      "position": 3,
+      "yin_yang": "yang",
+      "stem": "己",
+      "branch": "亥",
+      "gan_zhi": "己亥",
+      "branch_element": "水",
+      "six_relative": "官鬼",
+      "is_shi": true,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-013-line-4",
+      "hexagram_id": "hex-013",
+      "position": 4,
+      "yin_yang": "yang",
+      "stem": "壬",
+      "branch": "午",
+      "gan_zhi": "壬午",
+      "branch_element": "火",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-013-line-5",
+      "hexagram_id": "hex-013",
+      "position": 5,
+      "yin_yang": "yang",
+      "stem": "壬",
+      "branch": "申",
+      "gan_zhi": "壬申",
+      "branch_element": "金",
+      "six_relative": "妻财",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-013-line-6",
+      "hexagram_id": "hex-013",
+      "position": 6,
+      "yin_yang": "yang",
+      "stem": "壬",
+      "branch": "戌",
+      "gan_zhi": "壬戌",
+      "branch_element": "土",
+      "six_relative": "子孙",
+      "is_shi": false,
+      "is_ying": true,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-014-line-1",
+      "hexagram_id": "hex-014",
+      "position": 1,
+      "yin_yang": "yang",
+      "stem": "甲",
+      "branch": "子",
+      "gan_zhi": "甲子",
+      "branch_element": "水",
+      "six_relative": "子孙",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-014-line-2",
+      "hexagram_id": "hex-014",
+      "position": 2,
+      "yin_yang": "yang",
+      "stem": "甲",
+      "branch": "寅",
+      "gan_zhi": "甲寅",
+      "branch_element": "木",
+      "six_relative": "妻财",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-014-line-3",
+      "hexagram_id": "hex-014",
+      "position": 3,
+      "yin_yang": "yang",
+      "stem": "甲",
+      "branch": "辰",
+      "gan_zhi": "甲辰",
+      "branch_element": "土",
+      "six_relative": "父母",
+      "is_shi": true,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-014-line-4",
+      "hexagram_id": "hex-014",
+      "position": 4,
+      "yin_yang": "yang",
+      "stem": "己",
+      "branch": "酉",
+      "gan_zhi": "己酉",
+      "branch_element": "金",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-014-line-5",
+      "hexagram_id": "hex-014",
+      "position": 5,
+      "yin_yang": "yin",
+      "stem": "己",
+      "branch": "未",
+      "gan_zhi": "己未",
+      "branch_element": "土",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-014-line-6",
+      "hexagram_id": "hex-014",
+      "position": 6,
+      "yin_yang": "yang",
+      "stem": "己",
+      "branch": "巳",
+      "gan_zhi": "己巳",
+      "branch_element": "火",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": true,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-015-line-1",
+      "hexagram_id": "hex-015",
+      "position": 1,
+      "yin_yang": "yin",
+      "stem": "丙",
+      "branch": "辰",
+      "gan_zhi": "丙辰",
+      "branch_element": "土",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-015-line-2",
+      "hexagram_id": "hex-015",
+      "position": 2,
+      "yin_yang": "yin",
+      "stem": "丙",
+      "branch": "午",
+      "gan_zhi": "丙午",
+      "branch_element": "火",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": true,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-015-line-3",
+      "hexagram_id": "hex-015",
+      "position": 3,
+      "yin_yang": "yang",
+      "stem": "丙",
+      "branch": "申",
+      "gan_zhi": "丙申",
+      "branch_element": "金",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-015-line-4",
+      "hexagram_id": "hex-015",
+      "position": 4,
+      "yin_yang": "yin",
+      "stem": "癸",
+      "branch": "丑",
+      "gan_zhi": "癸丑",
+      "branch_element": "土",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-015-line-5",
+      "hexagram_id": "hex-015",
+      "position": 5,
+      "yin_yang": "yin",
+      "stem": "癸",
+      "branch": "亥",
+      "gan_zhi": "癸亥",
+      "branch_element": "水",
+      "six_relative": "子孙",
+      "is_shi": true,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-015-line-6",
+      "hexagram_id": "hex-015",
+      "position": 6,
+      "yin_yang": "yin",
+      "stem": "癸",
+      "branch": "酉",
+      "gan_zhi": "癸酉",
+      "branch_element": "金",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-016-line-1",
+      "hexagram_id": "hex-016",
+      "position": 1,
+      "yin_yang": "yin",
+      "stem": "乙",
+      "branch": "未",
+      "gan_zhi": "乙未",
+      "branch_element": "土",
+      "six_relative": "妻财",
+      "is_shi": true,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-016-line-2",
+      "hexagram_id": "hex-016",
+      "position": 2,
+      "yin_yang": "yin",
+      "stem": "乙",
+      "branch": "巳",
+      "gan_zhi": "乙巳",
+      "branch_element": "火",
+      "six_relative": "子孙",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-016-line-3",
+      "hexagram_id": "hex-016",
+      "position": 3,
+      "yin_yang": "yin",
+      "stem": "乙",
+      "branch": "卯",
+      "gan_zhi": "乙卯",
+      "branch_element": "木",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-016-line-4",
+      "hexagram_id": "hex-016",
+      "position": 4,
+      "yin_yang": "yang",
+      "stem": "庚",
+      "branch": "午",
+      "gan_zhi": "庚午",
+      "branch_element": "火",
+      "six_relative": "子孙",
+      "is_shi": false,
+      "is_ying": true,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-016-line-5",
+      "hexagram_id": "hex-016",
+      "position": 5,
+      "yin_yang": "yin",
+      "stem": "庚",
+      "branch": "申",
+      "gan_zhi": "庚申",
+      "branch_element": "金",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-016-line-6",
+      "hexagram_id": "hex-016",
+      "position": 6,
+      "yin_yang": "yin",
+      "stem": "庚",
+      "branch": "戌",
+      "gan_zhi": "庚戌",
+      "branch_element": "土",
+      "six_relative": "妻财",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-017-line-1",
+      "hexagram_id": "hex-017",
+      "position": 1,
+      "yin_yang": "yang",
+      "stem": "庚",
+      "branch": "子",
+      "gan_zhi": "庚子",
+      "branch_element": "水",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-017-line-2",
+      "hexagram_id": "hex-017",
+      "position": 2,
+      "yin_yang": "yin",
+      "stem": "庚",
+      "branch": "寅",
+      "gan_zhi": "庚寅",
+      "branch_element": "木",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-017-line-3",
+      "hexagram_id": "hex-017",
+      "position": 3,
+      "yin_yang": "yin",
+      "stem": "庚",
+      "branch": "辰",
+      "gan_zhi": "庚辰",
+      "branch_element": "土",
+      "six_relative": "妻财",
+      "is_shi": true,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-017-line-4",
+      "hexagram_id": "hex-017",
+      "position": 4,
+      "yin_yang": "yang",
+      "stem": "丁",
+      "branch": "亥",
+      "gan_zhi": "丁亥",
+      "branch_element": "水",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-017-line-5",
+      "hexagram_id": "hex-017",
+      "position": 5,
+      "yin_yang": "yang",
+      "stem": "丁",
+      "branch": "酉",
+      "gan_zhi": "丁酉",
+      "branch_element": "金",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-017-line-6",
+      "hexagram_id": "hex-017",
+      "position": 6,
+      "yin_yang": "yin",
+      "stem": "丁",
+      "branch": "未",
+      "gan_zhi": "丁未",
+      "branch_element": "土",
+      "six_relative": "妻财",
+      "is_shi": false,
+      "is_ying": true,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-018-line-1",
+      "hexagram_id": "hex-018",
+      "position": 1,
+      "yin_yang": "yin",
+      "stem": "辛",
+      "branch": "丑",
+      "gan_zhi": "辛丑",
+      "branch_element": "土",
+      "six_relative": "妻财",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-018-line-2",
+      "hexagram_id": "hex-018",
+      "position": 2,
+      "yin_yang": "yang",
+      "stem": "辛",
+      "branch": "亥",
+      "gan_zhi": "辛亥",
+      "branch_element": "水",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-018-line-3",
+      "hexagram_id": "hex-018",
+      "position": 3,
+      "yin_yang": "yang",
+      "stem": "辛",
+      "branch": "酉",
+      "gan_zhi": "辛酉",
+      "branch_element": "金",
+      "six_relative": "官鬼",
+      "is_shi": true,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-018-line-4",
+      "hexagram_id": "hex-018",
+      "position": 4,
+      "yin_yang": "yin",
+      "stem": "丙",
+      "branch": "戌",
+      "gan_zhi": "丙戌",
+      "branch_element": "土",
+      "six_relative": "妻财",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-018-line-5",
+      "hexagram_id": "hex-018",
+      "position": 5,
+      "yin_yang": "yin",
+      "stem": "丙",
+      "branch": "子",
+      "gan_zhi": "丙子",
+      "branch_element": "水",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-018-line-6",
+      "hexagram_id": "hex-018",
+      "position": 6,
+      "yin_yang": "yang",
+      "stem": "丙",
+      "branch": "寅",
+      "gan_zhi": "丙寅",
+      "branch_element": "木",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": true,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-019-line-1",
+      "hexagram_id": "hex-019",
+      "position": 1,
+      "yin_yang": "yang",
+      "stem": "丁",
+      "branch": "巳",
+      "gan_zhi": "丁巳",
+      "branch_element": "火",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-019-line-2",
+      "hexagram_id": "hex-019",
+      "position": 2,
+      "yin_yang": "yang",
+      "stem": "丁",
+      "branch": "卯",
+      "gan_zhi": "丁卯",
+      "branch_element": "木",
+      "six_relative": "官鬼",
+      "is_shi": true,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-019-line-3",
+      "hexagram_id": "hex-019",
+      "position": 3,
+      "yin_yang": "yin",
+      "stem": "丁",
+      "branch": "丑",
+      "gan_zhi": "丁丑",
+      "branch_element": "土",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-019-line-4",
+      "hexagram_id": "hex-019",
+      "position": 4,
+      "yin_yang": "yin",
+      "stem": "癸",
+      "branch": "丑",
+      "gan_zhi": "癸丑",
+      "branch_element": "土",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-019-line-5",
+      "hexagram_id": "hex-019",
+      "position": 5,
+      "yin_yang": "yin",
+      "stem": "癸",
+      "branch": "亥",
+      "gan_zhi": "癸亥",
+      "branch_element": "水",
+      "six_relative": "妻财",
+      "is_shi": false,
+      "is_ying": true,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-019-line-6",
+      "hexagram_id": "hex-019",
+      "position": 6,
+      "yin_yang": "yin",
+      "stem": "癸",
+      "branch": "酉",
+      "gan_zhi": "癸酉",
+      "branch_element": "金",
+      "six_relative": "子孙",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-020-line-1",
+      "hexagram_id": "hex-020",
+      "position": 1,
+      "yin_yang": "yin",
+      "stem": "乙",
+      "branch": "未",
+      "gan_zhi": "乙未",
+      "branch_element": "土",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": true,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-020-line-2",
+      "hexagram_id": "hex-020",
+      "position": 2,
+      "yin_yang": "yin",
+      "stem": "乙",
+      "branch": "巳",
+      "gan_zhi": "乙巳",
+      "branch_element": "火",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-020-line-3",
+      "hexagram_id": "hex-020",
+      "position": 3,
+      "yin_yang": "yin",
+      "stem": "乙",
+      "branch": "卯",
+      "gan_zhi": "乙卯",
+      "branch_element": "木",
+      "six_relative": "妻财",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-020-line-4",
+      "hexagram_id": "hex-020",
+      "position": 4,
+      "yin_yang": "yin",
+      "stem": "辛",
+      "branch": "未",
+      "gan_zhi": "辛未",
+      "branch_element": "土",
+      "six_relative": "父母",
+      "is_shi": true,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-020-line-5",
+      "hexagram_id": "hex-020",
+      "position": 5,
+      "yin_yang": "yang",
+      "stem": "辛",
+      "branch": "巳",
+      "gan_zhi": "辛巳",
+      "branch_element": "火",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-020-line-6",
+      "hexagram_id": "hex-020",
+      "position": 6,
+      "yin_yang": "yang",
+      "stem": "辛",
+      "branch": "卯",
+      "gan_zhi": "辛卯",
+      "branch_element": "木",
+      "six_relative": "妻财",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-021-line-1",
+      "hexagram_id": "hex-021",
+      "position": 1,
+      "yin_yang": "yang",
+      "stem": "庚",
+      "branch": "子",
+      "gan_zhi": "庚子",
+      "branch_element": "水",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-021-line-2",
+      "hexagram_id": "hex-021",
+      "position": 2,
+      "yin_yang": "yin",
+      "stem": "庚",
+      "branch": "寅",
+      "gan_zhi": "庚寅",
+      "branch_element": "木",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": true,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-021-line-3",
+      "hexagram_id": "hex-021",
+      "position": 3,
+      "yin_yang": "yin",
+      "stem": "庚",
+      "branch": "辰",
+      "gan_zhi": "庚辰",
+      "branch_element": "土",
+      "six_relative": "妻财",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-021-line-4",
+      "hexagram_id": "hex-021",
+      "position": 4,
+      "yin_yang": "yang",
+      "stem": "己",
+      "branch": "酉",
+      "gan_zhi": "己酉",
+      "branch_element": "金",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-021-line-5",
+      "hexagram_id": "hex-021",
+      "position": 5,
+      "yin_yang": "yin",
+      "stem": "己",
+      "branch": "未",
+      "gan_zhi": "己未",
+      "branch_element": "土",
+      "six_relative": "妻财",
+      "is_shi": true,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-021-line-6",
+      "hexagram_id": "hex-021",
+      "position": 6,
+      "yin_yang": "yang",
+      "stem": "己",
+      "branch": "巳",
+      "gan_zhi": "己巳",
+      "branch_element": "火",
+      "six_relative": "子孙",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-022-line-1",
+      "hexagram_id": "hex-022",
+      "position": 1,
+      "yin_yang": "yang",
+      "stem": "己",
+      "branch": "卯",
+      "gan_zhi": "己卯",
+      "branch_element": "木",
+      "six_relative": "官鬼",
+      "is_shi": true,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-022-line-2",
+      "hexagram_id": "hex-022",
+      "position": 2,
+      "yin_yang": "yin",
+      "stem": "己",
+      "branch": "丑",
+      "gan_zhi": "己丑",
+      "branch_element": "土",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-022-line-3",
+      "hexagram_id": "hex-022",
+      "position": 3,
+      "yin_yang": "yang",
+      "stem": "己",
+      "branch": "亥",
+      "gan_zhi": "己亥",
+      "branch_element": "水",
+      "six_relative": "妻财",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-022-line-4",
+      "hexagram_id": "hex-022",
+      "position": 4,
+      "yin_yang": "yin",
+      "stem": "丙",
+      "branch": "戌",
+      "gan_zhi": "丙戌",
+      "branch_element": "土",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": true,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-022-line-5",
+      "hexagram_id": "hex-022",
+      "position": 5,
+      "yin_yang": "yin",
+      "stem": "丙",
+      "branch": "子",
+      "gan_zhi": "丙子",
+      "branch_element": "水",
+      "six_relative": "妻财",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-022-line-6",
+      "hexagram_id": "hex-022",
+      "position": 6,
+      "yin_yang": "yang",
+      "stem": "丙",
+      "branch": "寅",
+      "gan_zhi": "丙寅",
+      "branch_element": "木",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-023-line-1",
+      "hexagram_id": "hex-023",
+      "position": 1,
+      "yin_yang": "yin",
+      "stem": "乙",
+      "branch": "未",
+      "gan_zhi": "乙未",
+      "branch_element": "土",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-023-line-2",
+      "hexagram_id": "hex-023",
+      "position": 2,
+      "yin_yang": "yin",
+      "stem": "乙",
+      "branch": "巳",
+      "gan_zhi": "乙巳",
+      "branch_element": "火",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": true,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-023-line-3",
+      "hexagram_id": "hex-023",
+      "position": 3,
+      "yin_yang": "yin",
+      "stem": "乙",
+      "branch": "卯",
+      "gan_zhi": "乙卯",
+      "branch_element": "木",
+      "six_relative": "妻财",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-023-line-4",
+      "hexagram_id": "hex-023",
+      "position": 4,
+      "yin_yang": "yin",
+      "stem": "丙",
+      "branch": "戌",
+      "gan_zhi": "丙戌",
+      "branch_element": "土",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-023-line-5",
+      "hexagram_id": "hex-023",
+      "position": 5,
+      "yin_yang": "yin",
+      "stem": "丙",
+      "branch": "子",
+      "gan_zhi": "丙子",
+      "branch_element": "水",
+      "six_relative": "子孙",
+      "is_shi": true,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-023-line-6",
+      "hexagram_id": "hex-023",
+      "position": 6,
+      "yin_yang": "yang",
+      "stem": "丙",
+      "branch": "寅",
+      "gan_zhi": "丙寅",
+      "branch_element": "木",
+      "six_relative": "妻财",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-024-line-1",
+      "hexagram_id": "hex-024",
+      "position": 1,
+      "yin_yang": "yang",
+      "stem": "庚",
+      "branch": "子",
+      "gan_zhi": "庚子",
+      "branch_element": "水",
+      "six_relative": "妻财",
+      "is_shi": true,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-024-line-2",
+      "hexagram_id": "hex-024",
+      "position": 2,
+      "yin_yang": "yin",
+      "stem": "庚",
+      "branch": "寅",
+      "gan_zhi": "庚寅",
+      "branch_element": "木",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-024-line-3",
+      "hexagram_id": "hex-024",
+      "position": 3,
+      "yin_yang": "yin",
+      "stem": "庚",
+      "branch": "辰",
+      "gan_zhi": "庚辰",
+      "branch_element": "土",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-024-line-4",
+      "hexagram_id": "hex-024",
+      "position": 4,
+      "yin_yang": "yin",
+      "stem": "癸",
+      "branch": "丑",
+      "gan_zhi": "癸丑",
+      "branch_element": "土",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": true,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-024-line-5",
+      "hexagram_id": "hex-024",
+      "position": 5,
+      "yin_yang": "yin",
+      "stem": "癸",
+      "branch": "亥",
+      "gan_zhi": "癸亥",
+      "branch_element": "水",
+      "six_relative": "妻财",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-024-line-6",
+      "hexagram_id": "hex-024",
+      "position": 6,
+      "yin_yang": "yin",
+      "stem": "癸",
+      "branch": "酉",
+      "gan_zhi": "癸酉",
+      "branch_element": "金",
+      "six_relative": "子孙",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-025-line-1",
+      "hexagram_id": "hex-025",
+      "position": 1,
+      "yin_yang": "yang",
+      "stem": "庚",
+      "branch": "子",
+      "gan_zhi": "庚子",
+      "branch_element": "水",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": true,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-025-line-2",
+      "hexagram_id": "hex-025",
+      "position": 2,
+      "yin_yang": "yin",
+      "stem": "庚",
+      "branch": "寅",
+      "gan_zhi": "庚寅",
+      "branch_element": "木",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-025-line-3",
+      "hexagram_id": "hex-025",
+      "position": 3,
+      "yin_yang": "yin",
+      "stem": "庚",
+      "branch": "辰",
+      "gan_zhi": "庚辰",
+      "branch_element": "土",
+      "six_relative": "妻财",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-025-line-4",
+      "hexagram_id": "hex-025",
+      "position": 4,
+      "yin_yang": "yang",
+      "stem": "壬",
+      "branch": "午",
+      "gan_zhi": "壬午",
+      "branch_element": "火",
+      "six_relative": "子孙",
+      "is_shi": true,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-025-line-5",
+      "hexagram_id": "hex-025",
+      "position": 5,
+      "yin_yang": "yang",
+      "stem": "壬",
+      "branch": "申",
+      "gan_zhi": "壬申",
+      "branch_element": "金",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-025-line-6",
+      "hexagram_id": "hex-025",
+      "position": 6,
+      "yin_yang": "yang",
+      "stem": "壬",
+      "branch": "戌",
+      "gan_zhi": "壬戌",
+      "branch_element": "土",
+      "six_relative": "妻财",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-026-line-1",
+      "hexagram_id": "hex-026",
+      "position": 1,
+      "yin_yang": "yang",
+      "stem": "甲",
+      "branch": "子",
+      "gan_zhi": "甲子",
+      "branch_element": "水",
+      "six_relative": "妻财",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-026-line-2",
+      "hexagram_id": "hex-026",
+      "position": 2,
+      "yin_yang": "yang",
+      "stem": "甲",
+      "branch": "寅",
+      "gan_zhi": "甲寅",
+      "branch_element": "木",
+      "six_relative": "官鬼",
+      "is_shi": true,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-026-line-3",
+      "hexagram_id": "hex-026",
+      "position": 3,
+      "yin_yang": "yang",
+      "stem": "甲",
+      "branch": "辰",
+      "gan_zhi": "甲辰",
+      "branch_element": "土",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-026-line-4",
+      "hexagram_id": "hex-026",
+      "position": 4,
+      "yin_yang": "yin",
+      "stem": "丙",
+      "branch": "戌",
+      "gan_zhi": "丙戌",
+      "branch_element": "土",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-026-line-5",
+      "hexagram_id": "hex-026",
+      "position": 5,
+      "yin_yang": "yin",
+      "stem": "丙",
+      "branch": "子",
+      "gan_zhi": "丙子",
+      "branch_element": "水",
+      "six_relative": "妻财",
+      "is_shi": false,
+      "is_ying": true,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-026-line-6",
+      "hexagram_id": "hex-026",
+      "position": 6,
+      "yin_yang": "yang",
+      "stem": "丙",
+      "branch": "寅",
+      "gan_zhi": "丙寅",
+      "branch_element": "木",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-027-line-1",
+      "hexagram_id": "hex-027",
+      "position": 1,
+      "yin_yang": "yang",
+      "stem": "庚",
+      "branch": "子",
+      "gan_zhi": "庚子",
+      "branch_element": "水",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": true,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-027-line-2",
+      "hexagram_id": "hex-027",
+      "position": 2,
+      "yin_yang": "yin",
+      "stem": "庚",
+      "branch": "寅",
+      "gan_zhi": "庚寅",
+      "branch_element": "木",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-027-line-3",
+      "hexagram_id": "hex-027",
+      "position": 3,
+      "yin_yang": "yin",
+      "stem": "庚",
+      "branch": "辰",
+      "gan_zhi": "庚辰",
+      "branch_element": "土",
+      "six_relative": "妻财",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-027-line-4",
+      "hexagram_id": "hex-027",
+      "position": 4,
+      "yin_yang": "yin",
+      "stem": "丙",
+      "branch": "戌",
+      "gan_zhi": "丙戌",
+      "branch_element": "土",
+      "six_relative": "妻财",
+      "is_shi": true,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-027-line-5",
+      "hexagram_id": "hex-027",
+      "position": 5,
+      "yin_yang": "yin",
+      "stem": "丙",
+      "branch": "子",
+      "gan_zhi": "丙子",
+      "branch_element": "水",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-027-line-6",
+      "hexagram_id": "hex-027",
+      "position": 6,
+      "yin_yang": "yang",
+      "stem": "丙",
+      "branch": "寅",
+      "gan_zhi": "丙寅",
+      "branch_element": "木",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-028-line-1",
+      "hexagram_id": "hex-028",
+      "position": 1,
+      "yin_yang": "yin",
+      "stem": "辛",
+      "branch": "丑",
+      "gan_zhi": "辛丑",
+      "branch_element": "土",
+      "six_relative": "妻财",
+      "is_shi": false,
+      "is_ying": true,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-028-line-2",
+      "hexagram_id": "hex-028",
+      "position": 2,
+      "yin_yang": "yang",
+      "stem": "辛",
+      "branch": "亥",
+      "gan_zhi": "辛亥",
+      "branch_element": "水",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-028-line-3",
+      "hexagram_id": "hex-028",
+      "position": 3,
+      "yin_yang": "yang",
+      "stem": "辛",
+      "branch": "酉",
+      "gan_zhi": "辛酉",
+      "branch_element": "金",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-028-line-4",
+      "hexagram_id": "hex-028",
+      "position": 4,
+      "yin_yang": "yang",
+      "stem": "丁",
+      "branch": "亥",
+      "gan_zhi": "丁亥",
+      "branch_element": "水",
+      "six_relative": "父母",
+      "is_shi": true,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-028-line-5",
+      "hexagram_id": "hex-028",
+      "position": 5,
+      "yin_yang": "yang",
+      "stem": "丁",
+      "branch": "酉",
+      "gan_zhi": "丁酉",
+      "branch_element": "金",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-028-line-6",
+      "hexagram_id": "hex-028",
+      "position": 6,
+      "yin_yang": "yin",
+      "stem": "丁",
+      "branch": "未",
+      "gan_zhi": "丁未",
+      "branch_element": "土",
+      "six_relative": "妻财",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-029-line-1",
+      "hexagram_id": "hex-029",
+      "position": 1,
+      "yin_yang": "yin",
+      "stem": "戊",
+      "branch": "寅",
+      "gan_zhi": "戊寅",
+      "branch_element": "木",
+      "six_relative": "子孙",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-029-line-2",
+      "hexagram_id": "hex-029",
+      "position": 2,
+      "yin_yang": "yang",
+      "stem": "戊",
+      "branch": "辰",
+      "gan_zhi": "戊辰",
+      "branch_element": "土",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-029-line-3",
+      "hexagram_id": "hex-029",
+      "position": 3,
+      "yin_yang": "yin",
+      "stem": "戊",
+      "branch": "午",
+      "gan_zhi": "戊午",
+      "branch_element": "火",
+      "six_relative": "妻财",
+      "is_shi": false,
+      "is_ying": true,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-029-line-4",
+      "hexagram_id": "hex-029",
+      "position": 4,
+      "yin_yang": "yin",
+      "stem": "戊",
+      "branch": "申",
+      "gan_zhi": "戊申",
+      "branch_element": "金",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-029-line-5",
+      "hexagram_id": "hex-029",
+      "position": 5,
+      "yin_yang": "yang",
+      "stem": "戊",
+      "branch": "戌",
+      "gan_zhi": "戊戌",
+      "branch_element": "土",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-029-line-6",
+      "hexagram_id": "hex-029",
+      "position": 6,
+      "yin_yang": "yin",
+      "stem": "戊",
+      "branch": "子",
+      "gan_zhi": "戊子",
+      "branch_element": "水",
+      "six_relative": "兄弟",
+      "is_shi": true,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-030-line-1",
+      "hexagram_id": "hex-030",
+      "position": 1,
+      "yin_yang": "yang",
+      "stem": "己",
+      "branch": "卯",
+      "gan_zhi": "己卯",
+      "branch_element": "木",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-030-line-2",
+      "hexagram_id": "hex-030",
+      "position": 2,
+      "yin_yang": "yin",
+      "stem": "己",
+      "branch": "丑",
+      "gan_zhi": "己丑",
+      "branch_element": "土",
+      "six_relative": "子孙",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-030-line-3",
+      "hexagram_id": "hex-030",
+      "position": 3,
+      "yin_yang": "yang",
+      "stem": "己",
+      "branch": "亥",
+      "gan_zhi": "己亥",
+      "branch_element": "水",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": true,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-030-line-4",
+      "hexagram_id": "hex-030",
+      "position": 4,
+      "yin_yang": "yang",
+      "stem": "己",
+      "branch": "酉",
+      "gan_zhi": "己酉",
+      "branch_element": "金",
+      "six_relative": "妻财",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-030-line-5",
+      "hexagram_id": "hex-030",
+      "position": 5,
+      "yin_yang": "yin",
+      "stem": "己",
+      "branch": "未",
+      "gan_zhi": "己未",
+      "branch_element": "土",
+      "six_relative": "子孙",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-030-line-6",
+      "hexagram_id": "hex-030",
+      "position": 6,
+      "yin_yang": "yang",
+      "stem": "己",
+      "branch": "巳",
+      "gan_zhi": "己巳",
+      "branch_element": "火",
+      "six_relative": "兄弟",
+      "is_shi": true,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-031-line-1",
+      "hexagram_id": "hex-031",
+      "position": 1,
+      "yin_yang": "yin",
+      "stem": "丙",
+      "branch": "辰",
+      "gan_zhi": "丙辰",
+      "branch_element": "土",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-031-line-2",
+      "hexagram_id": "hex-031",
+      "position": 2,
+      "yin_yang": "yin",
+      "stem": "丙",
+      "branch": "午",
+      "gan_zhi": "丙午",
+      "branch_element": "火",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-031-line-3",
+      "hexagram_id": "hex-031",
+      "position": 3,
+      "yin_yang": "yang",
+      "stem": "丙",
+      "branch": "申",
+      "gan_zhi": "丙申",
+      "branch_element": "金",
+      "six_relative": "兄弟",
+      "is_shi": true,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-031-line-4",
+      "hexagram_id": "hex-031",
+      "position": 4,
+      "yin_yang": "yang",
+      "stem": "丁",
+      "branch": "亥",
+      "gan_zhi": "丁亥",
+      "branch_element": "水",
+      "six_relative": "子孙",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-031-line-5",
+      "hexagram_id": "hex-031",
+      "position": 5,
+      "yin_yang": "yang",
+      "stem": "丁",
+      "branch": "酉",
+      "gan_zhi": "丁酉",
+      "branch_element": "金",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-031-line-6",
+      "hexagram_id": "hex-031",
+      "position": 6,
+      "yin_yang": "yin",
+      "stem": "丁",
+      "branch": "未",
+      "gan_zhi": "丁未",
+      "branch_element": "土",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": true,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-032-line-1",
+      "hexagram_id": "hex-032",
+      "position": 1,
+      "yin_yang": "yin",
+      "stem": "辛",
+      "branch": "丑",
+      "gan_zhi": "辛丑",
+      "branch_element": "土",
+      "six_relative": "妻财",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-032-line-2",
+      "hexagram_id": "hex-032",
+      "position": 2,
+      "yin_yang": "yang",
+      "stem": "辛",
+      "branch": "亥",
+      "gan_zhi": "辛亥",
+      "branch_element": "水",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-032-line-3",
+      "hexagram_id": "hex-032",
+      "position": 3,
+      "yin_yang": "yang",
+      "stem": "辛",
+      "branch": "酉",
+      "gan_zhi": "辛酉",
+      "branch_element": "金",
+      "six_relative": "官鬼",
+      "is_shi": true,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-032-line-4",
+      "hexagram_id": "hex-032",
+      "position": 4,
+      "yin_yang": "yang",
+      "stem": "庚",
+      "branch": "午",
+      "gan_zhi": "庚午",
+      "branch_element": "火",
+      "six_relative": "子孙",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-032-line-5",
+      "hexagram_id": "hex-032",
+      "position": 5,
+      "yin_yang": "yin",
+      "stem": "庚",
+      "branch": "申",
+      "gan_zhi": "庚申",
+      "branch_element": "金",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-032-line-6",
+      "hexagram_id": "hex-032",
+      "position": 6,
+      "yin_yang": "yin",
+      "stem": "庚",
+      "branch": "戌",
+      "gan_zhi": "庚戌",
+      "branch_element": "土",
+      "six_relative": "妻财",
+      "is_shi": false,
+      "is_ying": true,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-033-line-1",
+      "hexagram_id": "hex-033",
+      "position": 1,
+      "yin_yang": "yin",
+      "stem": "丙",
+      "branch": "辰",
+      "gan_zhi": "丙辰",
+      "branch_element": "土",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-033-line-2",
+      "hexagram_id": "hex-033",
+      "position": 2,
+      "yin_yang": "yin",
+      "stem": "丙",
+      "branch": "午",
+      "gan_zhi": "丙午",
+      "branch_element": "火",
+      "six_relative": "官鬼",
+      "is_shi": true,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-033-line-3",
+      "hexagram_id": "hex-033",
+      "position": 3,
+      "yin_yang": "yang",
+      "stem": "丙",
+      "branch": "申",
+      "gan_zhi": "丙申",
+      "branch_element": "金",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-033-line-4",
+      "hexagram_id": "hex-033",
+      "position": 4,
+      "yin_yang": "yang",
+      "stem": "壬",
+      "branch": "午",
+      "gan_zhi": "壬午",
+      "branch_element": "火",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-033-line-5",
+      "hexagram_id": "hex-033",
+      "position": 5,
+      "yin_yang": "yang",
+      "stem": "壬",
+      "branch": "申",
+      "gan_zhi": "壬申",
+      "branch_element": "金",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": true,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-033-line-6",
+      "hexagram_id": "hex-033",
+      "position": 6,
+      "yin_yang": "yang",
+      "stem": "壬",
+      "branch": "戌",
+      "gan_zhi": "壬戌",
+      "branch_element": "土",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-034-line-1",
+      "hexagram_id": "hex-034",
+      "position": 1,
+      "yin_yang": "yang",
+      "stem": "甲",
+      "branch": "子",
+      "gan_zhi": "甲子",
+      "branch_element": "水",
+      "six_relative": "妻财",
+      "is_shi": false,
+      "is_ying": true,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-034-line-2",
+      "hexagram_id": "hex-034",
+      "position": 2,
+      "yin_yang": "yang",
+      "stem": "甲",
+      "branch": "寅",
+      "gan_zhi": "甲寅",
+      "branch_element": "木",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-034-line-3",
+      "hexagram_id": "hex-034",
+      "position": 3,
+      "yin_yang": "yang",
+      "stem": "甲",
+      "branch": "辰",
+      "gan_zhi": "甲辰",
+      "branch_element": "土",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-034-line-4",
+      "hexagram_id": "hex-034",
+      "position": 4,
+      "yin_yang": "yang",
+      "stem": "庚",
+      "branch": "午",
+      "gan_zhi": "庚午",
+      "branch_element": "火",
+      "six_relative": "父母",
+      "is_shi": true,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-034-line-5",
+      "hexagram_id": "hex-034",
+      "position": 5,
+      "yin_yang": "yin",
+      "stem": "庚",
+      "branch": "申",
+      "gan_zhi": "庚申",
+      "branch_element": "金",
+      "six_relative": "子孙",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-034-line-6",
+      "hexagram_id": "hex-034",
+      "position": 6,
+      "yin_yang": "yin",
+      "stem": "庚",
+      "branch": "戌",
+      "gan_zhi": "庚戌",
+      "branch_element": "土",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-035-line-1",
+      "hexagram_id": "hex-035",
+      "position": 1,
+      "yin_yang": "yin",
+      "stem": "乙",
+      "branch": "未",
+      "gan_zhi": "乙未",
+      "branch_element": "土",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": true,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-035-line-2",
+      "hexagram_id": "hex-035",
+      "position": 2,
+      "yin_yang": "yin",
+      "stem": "乙",
+      "branch": "巳",
+      "gan_zhi": "乙巳",
+      "branch_element": "火",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-035-line-3",
+      "hexagram_id": "hex-035",
+      "position": 3,
+      "yin_yang": "yin",
+      "stem": "乙",
+      "branch": "卯",
+      "gan_zhi": "乙卯",
+      "branch_element": "木",
+      "six_relative": "妻财",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-035-line-4",
+      "hexagram_id": "hex-035",
+      "position": 4,
+      "yin_yang": "yang",
+      "stem": "己",
+      "branch": "酉",
+      "gan_zhi": "己酉",
+      "branch_element": "金",
+      "six_relative": "兄弟",
+      "is_shi": true,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-035-line-5",
+      "hexagram_id": "hex-035",
+      "position": 5,
+      "yin_yang": "yin",
+      "stem": "己",
+      "branch": "未",
+      "gan_zhi": "己未",
+      "branch_element": "土",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-035-line-6",
+      "hexagram_id": "hex-035",
+      "position": 6,
+      "yin_yang": "yang",
+      "stem": "己",
+      "branch": "巳",
+      "gan_zhi": "己巳",
+      "branch_element": "火",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-036-line-1",
+      "hexagram_id": "hex-036",
+      "position": 1,
+      "yin_yang": "yang",
+      "stem": "己",
+      "branch": "卯",
+      "gan_zhi": "己卯",
+      "branch_element": "木",
+      "six_relative": "子孙",
+      "is_shi": false,
+      "is_ying": true,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-036-line-2",
+      "hexagram_id": "hex-036",
+      "position": 2,
+      "yin_yang": "yin",
+      "stem": "己",
+      "branch": "丑",
+      "gan_zhi": "己丑",
+      "branch_element": "土",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-036-line-3",
+      "hexagram_id": "hex-036",
+      "position": 3,
+      "yin_yang": "yang",
+      "stem": "己",
+      "branch": "亥",
+      "gan_zhi": "己亥",
+      "branch_element": "水",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-036-line-4",
+      "hexagram_id": "hex-036",
+      "position": 4,
+      "yin_yang": "yin",
+      "stem": "癸",
+      "branch": "丑",
+      "gan_zhi": "癸丑",
+      "branch_element": "土",
+      "six_relative": "官鬼",
+      "is_shi": true,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-036-line-5",
+      "hexagram_id": "hex-036",
+      "position": 5,
+      "yin_yang": "yin",
+      "stem": "癸",
+      "branch": "亥",
+      "gan_zhi": "癸亥",
+      "branch_element": "水",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-036-line-6",
+      "hexagram_id": "hex-036",
+      "position": 6,
+      "yin_yang": "yin",
+      "stem": "癸",
+      "branch": "酉",
+      "gan_zhi": "癸酉",
+      "branch_element": "金",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-037-line-1",
+      "hexagram_id": "hex-037",
+      "position": 1,
+      "yin_yang": "yang",
+      "stem": "己",
+      "branch": "卯",
+      "gan_zhi": "己卯",
+      "branch_element": "木",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-037-line-2",
+      "hexagram_id": "hex-037",
+      "position": 2,
+      "yin_yang": "yin",
+      "stem": "己",
+      "branch": "丑",
+      "gan_zhi": "己丑",
+      "branch_element": "土",
+      "six_relative": "妻财",
+      "is_shi": true,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-037-line-3",
+      "hexagram_id": "hex-037",
+      "position": 3,
+      "yin_yang": "yang",
+      "stem": "己",
+      "branch": "亥",
+      "gan_zhi": "己亥",
+      "branch_element": "水",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-037-line-4",
+      "hexagram_id": "hex-037",
+      "position": 4,
+      "yin_yang": "yin",
+      "stem": "辛",
+      "branch": "未",
+      "gan_zhi": "辛未",
+      "branch_element": "土",
+      "six_relative": "妻财",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-037-line-5",
+      "hexagram_id": "hex-037",
+      "position": 5,
+      "yin_yang": "yang",
+      "stem": "辛",
+      "branch": "巳",
+      "gan_zhi": "辛巳",
+      "branch_element": "火",
+      "six_relative": "子孙",
+      "is_shi": false,
+      "is_ying": true,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-037-line-6",
+      "hexagram_id": "hex-037",
+      "position": 6,
+      "yin_yang": "yang",
+      "stem": "辛",
+      "branch": "卯",
+      "gan_zhi": "辛卯",
+      "branch_element": "木",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-038-line-1",
+      "hexagram_id": "hex-038",
+      "position": 1,
+      "yin_yang": "yang",
+      "stem": "丁",
+      "branch": "巳",
+      "gan_zhi": "丁巳",
+      "branch_element": "火",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": true,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-038-line-2",
+      "hexagram_id": "hex-038",
+      "position": 2,
+      "yin_yang": "yang",
+      "stem": "丁",
+      "branch": "卯",
+      "gan_zhi": "丁卯",
+      "branch_element": "木",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-038-line-3",
+      "hexagram_id": "hex-038",
+      "position": 3,
+      "yin_yang": "yin",
+      "stem": "丁",
+      "branch": "丑",
+      "gan_zhi": "丁丑",
+      "branch_element": "土",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-038-line-4",
+      "hexagram_id": "hex-038",
+      "position": 4,
+      "yin_yang": "yang",
+      "stem": "己",
+      "branch": "酉",
+      "gan_zhi": "己酉",
+      "branch_element": "金",
+      "six_relative": "子孙",
+      "is_shi": true,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-038-line-5",
+      "hexagram_id": "hex-038",
+      "position": 5,
+      "yin_yang": "yin",
+      "stem": "己",
+      "branch": "未",
+      "gan_zhi": "己未",
+      "branch_element": "土",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-038-line-6",
+      "hexagram_id": "hex-038",
+      "position": 6,
+      "yin_yang": "yang",
+      "stem": "己",
+      "branch": "巳",
+      "gan_zhi": "己巳",
+      "branch_element": "火",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-039-line-1",
+      "hexagram_id": "hex-039",
+      "position": 1,
+      "yin_yang": "yin",
+      "stem": "丙",
+      "branch": "辰",
+      "gan_zhi": "丙辰",
+      "branch_element": "土",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": true,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-039-line-2",
+      "hexagram_id": "hex-039",
+      "position": 2,
+      "yin_yang": "yin",
+      "stem": "丙",
+      "branch": "午",
+      "gan_zhi": "丙午",
+      "branch_element": "火",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-039-line-3",
+      "hexagram_id": "hex-039",
+      "position": 3,
+      "yin_yang": "yang",
+      "stem": "丙",
+      "branch": "申",
+      "gan_zhi": "丙申",
+      "branch_element": "金",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-039-line-4",
+      "hexagram_id": "hex-039",
+      "position": 4,
+      "yin_yang": "yin",
+      "stem": "戊",
+      "branch": "申",
+      "gan_zhi": "戊申",
+      "branch_element": "金",
+      "six_relative": "兄弟",
+      "is_shi": true,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-039-line-5",
+      "hexagram_id": "hex-039",
+      "position": 5,
+      "yin_yang": "yang",
+      "stem": "戊",
+      "branch": "戌",
+      "gan_zhi": "戊戌",
+      "branch_element": "土",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-039-line-6",
+      "hexagram_id": "hex-039",
+      "position": 6,
+      "yin_yang": "yin",
+      "stem": "戊",
+      "branch": "子",
+      "gan_zhi": "戊子",
+      "branch_element": "水",
+      "six_relative": "子孙",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-040-line-1",
+      "hexagram_id": "hex-040",
+      "position": 1,
+      "yin_yang": "yin",
+      "stem": "戊",
+      "branch": "寅",
+      "gan_zhi": "戊寅",
+      "branch_element": "木",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-040-line-2",
+      "hexagram_id": "hex-040",
+      "position": 2,
+      "yin_yang": "yang",
+      "stem": "戊",
+      "branch": "辰",
+      "gan_zhi": "戊辰",
+      "branch_element": "土",
+      "six_relative": "妻财",
+      "is_shi": true,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-040-line-3",
+      "hexagram_id": "hex-040",
+      "position": 3,
+      "yin_yang": "yin",
+      "stem": "戊",
+      "branch": "午",
+      "gan_zhi": "戊午",
+      "branch_element": "火",
+      "six_relative": "子孙",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-040-line-4",
+      "hexagram_id": "hex-040",
+      "position": 4,
+      "yin_yang": "yang",
+      "stem": "庚",
+      "branch": "午",
+      "gan_zhi": "庚午",
+      "branch_element": "火",
+      "six_relative": "子孙",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-040-line-5",
+      "hexagram_id": "hex-040",
+      "position": 5,
+      "yin_yang": "yin",
+      "stem": "庚",
+      "branch": "申",
+      "gan_zhi": "庚申",
+      "branch_element": "金",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": true,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-040-line-6",
+      "hexagram_id": "hex-040",
+      "position": 6,
+      "yin_yang": "yin",
+      "stem": "庚",
+      "branch": "戌",
+      "gan_zhi": "庚戌",
+      "branch_element": "土",
+      "six_relative": "妻财",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-041-line-1",
+      "hexagram_id": "hex-041",
+      "position": 1,
+      "yin_yang": "yang",
+      "stem": "丁",
+      "branch": "巳",
+      "gan_zhi": "丁巳",
+      "branch_element": "火",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-041-line-2",
+      "hexagram_id": "hex-041",
+      "position": 2,
+      "yin_yang": "yang",
+      "stem": "丁",
+      "branch": "卯",
+      "gan_zhi": "丁卯",
+      "branch_element": "木",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-041-line-3",
+      "hexagram_id": "hex-041",
+      "position": 3,
+      "yin_yang": "yin",
+      "stem": "丁",
+      "branch": "丑",
+      "gan_zhi": "丁丑",
+      "branch_element": "土",
+      "six_relative": "兄弟",
+      "is_shi": true,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-041-line-4",
+      "hexagram_id": "hex-041",
+      "position": 4,
+      "yin_yang": "yin",
+      "stem": "丙",
+      "branch": "戌",
+      "gan_zhi": "丙戌",
+      "branch_element": "土",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-041-line-5",
+      "hexagram_id": "hex-041",
+      "position": 5,
+      "yin_yang": "yin",
+      "stem": "丙",
+      "branch": "子",
+      "gan_zhi": "丙子",
+      "branch_element": "水",
+      "six_relative": "妻财",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-041-line-6",
+      "hexagram_id": "hex-041",
+      "position": 6,
+      "yin_yang": "yang",
+      "stem": "丙",
+      "branch": "寅",
+      "gan_zhi": "丙寅",
+      "branch_element": "木",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": true,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-042-line-1",
+      "hexagram_id": "hex-042",
+      "position": 1,
+      "yin_yang": "yang",
+      "stem": "庚",
+      "branch": "子",
+      "gan_zhi": "庚子",
+      "branch_element": "水",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-042-line-2",
+      "hexagram_id": "hex-042",
+      "position": 2,
+      "yin_yang": "yin",
+      "stem": "庚",
+      "branch": "寅",
+      "gan_zhi": "庚寅",
+      "branch_element": "木",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-042-line-3",
+      "hexagram_id": "hex-042",
+      "position": 3,
+      "yin_yang": "yin",
+      "stem": "庚",
+      "branch": "辰",
+      "gan_zhi": "庚辰",
+      "branch_element": "土",
+      "six_relative": "妻财",
+      "is_shi": true,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-042-line-4",
+      "hexagram_id": "hex-042",
+      "position": 4,
+      "yin_yang": "yin",
+      "stem": "辛",
+      "branch": "未",
+      "gan_zhi": "辛未",
+      "branch_element": "土",
+      "six_relative": "妻财",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-042-line-5",
+      "hexagram_id": "hex-042",
+      "position": 5,
+      "yin_yang": "yang",
+      "stem": "辛",
+      "branch": "巳",
+      "gan_zhi": "辛巳",
+      "branch_element": "火",
+      "six_relative": "子孙",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-042-line-6",
+      "hexagram_id": "hex-042",
+      "position": 6,
+      "yin_yang": "yang",
+      "stem": "辛",
+      "branch": "卯",
+      "gan_zhi": "辛卯",
+      "branch_element": "木",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": true,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-043-line-1",
+      "hexagram_id": "hex-043",
+      "position": 1,
+      "yin_yang": "yang",
+      "stem": "甲",
+      "branch": "子",
+      "gan_zhi": "甲子",
+      "branch_element": "水",
+      "six_relative": "妻财",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-043-line-2",
+      "hexagram_id": "hex-043",
+      "position": 2,
+      "yin_yang": "yang",
+      "stem": "甲",
+      "branch": "寅",
+      "gan_zhi": "甲寅",
+      "branch_element": "木",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": true,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-043-line-3",
+      "hexagram_id": "hex-043",
+      "position": 3,
+      "yin_yang": "yang",
+      "stem": "甲",
+      "branch": "辰",
+      "gan_zhi": "甲辰",
+      "branch_element": "土",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-043-line-4",
+      "hexagram_id": "hex-043",
+      "position": 4,
+      "yin_yang": "yang",
+      "stem": "丁",
+      "branch": "亥",
+      "gan_zhi": "丁亥",
+      "branch_element": "水",
+      "six_relative": "妻财",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-043-line-5",
+      "hexagram_id": "hex-043",
+      "position": 5,
+      "yin_yang": "yang",
+      "stem": "丁",
+      "branch": "酉",
+      "gan_zhi": "丁酉",
+      "branch_element": "金",
+      "six_relative": "子孙",
+      "is_shi": true,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-043-line-6",
+      "hexagram_id": "hex-043",
+      "position": 6,
+      "yin_yang": "yin",
+      "stem": "丁",
+      "branch": "未",
+      "gan_zhi": "丁未",
+      "branch_element": "土",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-044-line-1",
+      "hexagram_id": "hex-044",
+      "position": 1,
+      "yin_yang": "yin",
+      "stem": "辛",
+      "branch": "丑",
+      "gan_zhi": "辛丑",
+      "branch_element": "土",
+      "six_relative": "父母",
+      "is_shi": true,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-044-line-2",
+      "hexagram_id": "hex-044",
+      "position": 2,
+      "yin_yang": "yang",
+      "stem": "辛",
+      "branch": "亥",
+      "gan_zhi": "辛亥",
+      "branch_element": "水",
+      "six_relative": "子孙",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-044-line-3",
+      "hexagram_id": "hex-044",
+      "position": 3,
+      "yin_yang": "yang",
+      "stem": "辛",
+      "branch": "酉",
+      "gan_zhi": "辛酉",
+      "branch_element": "金",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-044-line-4",
+      "hexagram_id": "hex-044",
+      "position": 4,
+      "yin_yang": "yang",
+      "stem": "壬",
+      "branch": "午",
+      "gan_zhi": "壬午",
+      "branch_element": "火",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": true,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-044-line-5",
+      "hexagram_id": "hex-044",
+      "position": 5,
+      "yin_yang": "yang",
+      "stem": "壬",
+      "branch": "申",
+      "gan_zhi": "壬申",
+      "branch_element": "金",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-044-line-6",
+      "hexagram_id": "hex-044",
+      "position": 6,
+      "yin_yang": "yang",
+      "stem": "壬",
+      "branch": "戌",
+      "gan_zhi": "壬戌",
+      "branch_element": "土",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-045-line-1",
+      "hexagram_id": "hex-045",
+      "position": 1,
+      "yin_yang": "yin",
+      "stem": "乙",
+      "branch": "未",
+      "gan_zhi": "乙未",
+      "branch_element": "土",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-045-line-2",
+      "hexagram_id": "hex-045",
+      "position": 2,
+      "yin_yang": "yin",
+      "stem": "乙",
+      "branch": "巳",
+      "gan_zhi": "乙巳",
+      "branch_element": "火",
+      "six_relative": "官鬼",
+      "is_shi": true,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-045-line-3",
+      "hexagram_id": "hex-045",
+      "position": 3,
+      "yin_yang": "yin",
+      "stem": "乙",
+      "branch": "卯",
+      "gan_zhi": "乙卯",
+      "branch_element": "木",
+      "six_relative": "妻财",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-045-line-4",
+      "hexagram_id": "hex-045",
+      "position": 4,
+      "yin_yang": "yang",
+      "stem": "丁",
+      "branch": "亥",
+      "gan_zhi": "丁亥",
+      "branch_element": "水",
+      "six_relative": "子孙",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-045-line-5",
+      "hexagram_id": "hex-045",
+      "position": 5,
+      "yin_yang": "yang",
+      "stem": "丁",
+      "branch": "酉",
+      "gan_zhi": "丁酉",
+      "branch_element": "金",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": true,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-045-line-6",
+      "hexagram_id": "hex-045",
+      "position": 6,
+      "yin_yang": "yin",
+      "stem": "丁",
+      "branch": "未",
+      "gan_zhi": "丁未",
+      "branch_element": "土",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-046-line-1",
+      "hexagram_id": "hex-046",
+      "position": 1,
+      "yin_yang": "yin",
+      "stem": "辛",
+      "branch": "丑",
+      "gan_zhi": "辛丑",
+      "branch_element": "土",
+      "six_relative": "妻财",
+      "is_shi": false,
+      "is_ying": true,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-046-line-2",
+      "hexagram_id": "hex-046",
+      "position": 2,
+      "yin_yang": "yang",
+      "stem": "辛",
+      "branch": "亥",
+      "gan_zhi": "辛亥",
+      "branch_element": "水",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-046-line-3",
+      "hexagram_id": "hex-046",
+      "position": 3,
+      "yin_yang": "yang",
+      "stem": "辛",
+      "branch": "酉",
+      "gan_zhi": "辛酉",
+      "branch_element": "金",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-046-line-4",
+      "hexagram_id": "hex-046",
+      "position": 4,
+      "yin_yang": "yin",
+      "stem": "癸",
+      "branch": "丑",
+      "gan_zhi": "癸丑",
+      "branch_element": "土",
+      "six_relative": "妻财",
+      "is_shi": true,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-046-line-5",
+      "hexagram_id": "hex-046",
+      "position": 5,
+      "yin_yang": "yin",
+      "stem": "癸",
+      "branch": "亥",
+      "gan_zhi": "癸亥",
+      "branch_element": "水",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-046-line-6",
+      "hexagram_id": "hex-046",
+      "position": 6,
+      "yin_yang": "yin",
+      "stem": "癸",
+      "branch": "酉",
+      "gan_zhi": "癸酉",
+      "branch_element": "金",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-047-line-1",
+      "hexagram_id": "hex-047",
+      "position": 1,
+      "yin_yang": "yin",
+      "stem": "戊",
+      "branch": "寅",
+      "gan_zhi": "戊寅",
+      "branch_element": "木",
+      "six_relative": "妻财",
+      "is_shi": true,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-047-line-2",
+      "hexagram_id": "hex-047",
+      "position": 2,
+      "yin_yang": "yang",
+      "stem": "戊",
+      "branch": "辰",
+      "gan_zhi": "戊辰",
+      "branch_element": "土",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-047-line-3",
+      "hexagram_id": "hex-047",
+      "position": 3,
+      "yin_yang": "yin",
+      "stem": "戊",
+      "branch": "午",
+      "gan_zhi": "戊午",
+      "branch_element": "火",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-047-line-4",
+      "hexagram_id": "hex-047",
+      "position": 4,
+      "yin_yang": "yang",
+      "stem": "丁",
+      "branch": "亥",
+      "gan_zhi": "丁亥",
+      "branch_element": "水",
+      "six_relative": "子孙",
+      "is_shi": false,
+      "is_ying": true,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-047-line-5",
+      "hexagram_id": "hex-047",
+      "position": 5,
+      "yin_yang": "yang",
+      "stem": "丁",
+      "branch": "酉",
+      "gan_zhi": "丁酉",
+      "branch_element": "金",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-047-line-6",
+      "hexagram_id": "hex-047",
+      "position": 6,
+      "yin_yang": "yin",
+      "stem": "丁",
+      "branch": "未",
+      "gan_zhi": "丁未",
+      "branch_element": "土",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-048-line-1",
+      "hexagram_id": "hex-048",
+      "position": 1,
+      "yin_yang": "yin",
+      "stem": "辛",
+      "branch": "丑",
+      "gan_zhi": "辛丑",
+      "branch_element": "土",
+      "six_relative": "妻财",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-048-line-2",
+      "hexagram_id": "hex-048",
+      "position": 2,
+      "yin_yang": "yang",
+      "stem": "辛",
+      "branch": "亥",
+      "gan_zhi": "辛亥",
+      "branch_element": "水",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": true,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-048-line-3",
+      "hexagram_id": "hex-048",
+      "position": 3,
+      "yin_yang": "yang",
+      "stem": "辛",
+      "branch": "酉",
+      "gan_zhi": "辛酉",
+      "branch_element": "金",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-048-line-4",
+      "hexagram_id": "hex-048",
+      "position": 4,
+      "yin_yang": "yin",
+      "stem": "戊",
+      "branch": "申",
+      "gan_zhi": "戊申",
+      "branch_element": "金",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-048-line-5",
+      "hexagram_id": "hex-048",
+      "position": 5,
+      "yin_yang": "yang",
+      "stem": "戊",
+      "branch": "戌",
+      "gan_zhi": "戊戌",
+      "branch_element": "土",
+      "six_relative": "妻财",
+      "is_shi": true,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-048-line-6",
+      "hexagram_id": "hex-048",
+      "position": 6,
+      "yin_yang": "yin",
+      "stem": "戊",
+      "branch": "子",
+      "gan_zhi": "戊子",
+      "branch_element": "水",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-049-line-1",
+      "hexagram_id": "hex-049",
+      "position": 1,
+      "yin_yang": "yang",
+      "stem": "己",
+      "branch": "卯",
+      "gan_zhi": "己卯",
+      "branch_element": "木",
+      "six_relative": "子孙",
+      "is_shi": false,
+      "is_ying": true,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-049-line-2",
+      "hexagram_id": "hex-049",
+      "position": 2,
+      "yin_yang": "yin",
+      "stem": "己",
+      "branch": "丑",
+      "gan_zhi": "己丑",
+      "branch_element": "土",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-049-line-3",
+      "hexagram_id": "hex-049",
+      "position": 3,
+      "yin_yang": "yang",
+      "stem": "己",
+      "branch": "亥",
+      "gan_zhi": "己亥",
+      "branch_element": "水",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-049-line-4",
+      "hexagram_id": "hex-049",
+      "position": 4,
+      "yin_yang": "yang",
+      "stem": "丁",
+      "branch": "亥",
+      "gan_zhi": "丁亥",
+      "branch_element": "水",
+      "six_relative": "兄弟",
+      "is_shi": true,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-049-line-5",
+      "hexagram_id": "hex-049",
+      "position": 5,
+      "yin_yang": "yang",
+      "stem": "丁",
+      "branch": "酉",
+      "gan_zhi": "丁酉",
+      "branch_element": "金",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-049-line-6",
+      "hexagram_id": "hex-049",
+      "position": 6,
+      "yin_yang": "yin",
+      "stem": "丁",
+      "branch": "未",
+      "gan_zhi": "丁未",
+      "branch_element": "土",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-050-line-1",
+      "hexagram_id": "hex-050",
+      "position": 1,
+      "yin_yang": "yin",
+      "stem": "辛",
+      "branch": "丑",
+      "gan_zhi": "辛丑",
+      "branch_element": "土",
+      "six_relative": "子孙",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-050-line-2",
+      "hexagram_id": "hex-050",
+      "position": 2,
+      "yin_yang": "yang",
+      "stem": "辛",
+      "branch": "亥",
+      "gan_zhi": "辛亥",
+      "branch_element": "水",
+      "six_relative": "官鬼",
+      "is_shi": true,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-050-line-3",
+      "hexagram_id": "hex-050",
+      "position": 3,
+      "yin_yang": "yang",
+      "stem": "辛",
+      "branch": "酉",
+      "gan_zhi": "辛酉",
+      "branch_element": "金",
+      "six_relative": "妻财",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-050-line-4",
+      "hexagram_id": "hex-050",
+      "position": 4,
+      "yin_yang": "yang",
+      "stem": "己",
+      "branch": "酉",
+      "gan_zhi": "己酉",
+      "branch_element": "金",
+      "six_relative": "妻财",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-050-line-5",
+      "hexagram_id": "hex-050",
+      "position": 5,
+      "yin_yang": "yin",
+      "stem": "己",
+      "branch": "未",
+      "gan_zhi": "己未",
+      "branch_element": "土",
+      "six_relative": "子孙",
+      "is_shi": false,
+      "is_ying": true,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-050-line-6",
+      "hexagram_id": "hex-050",
+      "position": 6,
+      "yin_yang": "yang",
+      "stem": "己",
+      "branch": "巳",
+      "gan_zhi": "己巳",
+      "branch_element": "火",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-051-line-1",
+      "hexagram_id": "hex-051",
+      "position": 1,
+      "yin_yang": "yang",
+      "stem": "庚",
+      "branch": "子",
+      "gan_zhi": "庚子",
+      "branch_element": "水",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-051-line-2",
+      "hexagram_id": "hex-051",
+      "position": 2,
+      "yin_yang": "yin",
+      "stem": "庚",
+      "branch": "寅",
+      "gan_zhi": "庚寅",
+      "branch_element": "木",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-051-line-3",
+      "hexagram_id": "hex-051",
+      "position": 3,
+      "yin_yang": "yin",
+      "stem": "庚",
+      "branch": "辰",
+      "gan_zhi": "庚辰",
+      "branch_element": "土",
+      "six_relative": "妻财",
+      "is_shi": false,
+      "is_ying": true,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-051-line-4",
+      "hexagram_id": "hex-051",
+      "position": 4,
+      "yin_yang": "yang",
+      "stem": "庚",
+      "branch": "午",
+      "gan_zhi": "庚午",
+      "branch_element": "火",
+      "six_relative": "子孙",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-051-line-5",
+      "hexagram_id": "hex-051",
+      "position": 5,
+      "yin_yang": "yin",
+      "stem": "庚",
+      "branch": "申",
+      "gan_zhi": "庚申",
+      "branch_element": "金",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-051-line-6",
+      "hexagram_id": "hex-051",
+      "position": 6,
+      "yin_yang": "yin",
+      "stem": "庚",
+      "branch": "戌",
+      "gan_zhi": "庚戌",
+      "branch_element": "土",
+      "six_relative": "妻财",
+      "is_shi": true,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-052-line-1",
+      "hexagram_id": "hex-052",
+      "position": 1,
+      "yin_yang": "yin",
+      "stem": "丙",
+      "branch": "辰",
+      "gan_zhi": "丙辰",
+      "branch_element": "土",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-052-line-2",
+      "hexagram_id": "hex-052",
+      "position": 2,
+      "yin_yang": "yin",
+      "stem": "丙",
+      "branch": "午",
+      "gan_zhi": "丙午",
+      "branch_element": "火",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-052-line-3",
+      "hexagram_id": "hex-052",
+      "position": 3,
+      "yin_yang": "yang",
+      "stem": "丙",
+      "branch": "申",
+      "gan_zhi": "丙申",
+      "branch_element": "金",
+      "six_relative": "子孙",
+      "is_shi": false,
+      "is_ying": true,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-052-line-4",
+      "hexagram_id": "hex-052",
+      "position": 4,
+      "yin_yang": "yin",
+      "stem": "丙",
+      "branch": "戌",
+      "gan_zhi": "丙戌",
+      "branch_element": "土",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-052-line-5",
+      "hexagram_id": "hex-052",
+      "position": 5,
+      "yin_yang": "yin",
+      "stem": "丙",
+      "branch": "子",
+      "gan_zhi": "丙子",
+      "branch_element": "水",
+      "six_relative": "妻财",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-052-line-6",
+      "hexagram_id": "hex-052",
+      "position": 6,
+      "yin_yang": "yang",
+      "stem": "丙",
+      "branch": "寅",
+      "gan_zhi": "丙寅",
+      "branch_element": "木",
+      "six_relative": "官鬼",
+      "is_shi": true,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-053-line-1",
+      "hexagram_id": "hex-053",
+      "position": 1,
+      "yin_yang": "yin",
+      "stem": "丙",
+      "branch": "辰",
+      "gan_zhi": "丙辰",
+      "branch_element": "土",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-053-line-2",
+      "hexagram_id": "hex-053",
+      "position": 2,
+      "yin_yang": "yin",
+      "stem": "丙",
+      "branch": "午",
+      "gan_zhi": "丙午",
+      "branch_element": "火",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-053-line-3",
+      "hexagram_id": "hex-053",
+      "position": 3,
+      "yin_yang": "yang",
+      "stem": "丙",
+      "branch": "申",
+      "gan_zhi": "丙申",
+      "branch_element": "金",
+      "six_relative": "子孙",
+      "is_shi": true,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-053-line-4",
+      "hexagram_id": "hex-053",
+      "position": 4,
+      "yin_yang": "yin",
+      "stem": "辛",
+      "branch": "未",
+      "gan_zhi": "辛未",
+      "branch_element": "土",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-053-line-5",
+      "hexagram_id": "hex-053",
+      "position": 5,
+      "yin_yang": "yang",
+      "stem": "辛",
+      "branch": "巳",
+      "gan_zhi": "辛巳",
+      "branch_element": "火",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-053-line-6",
+      "hexagram_id": "hex-053",
+      "position": 6,
+      "yin_yang": "yang",
+      "stem": "辛",
+      "branch": "卯",
+      "gan_zhi": "辛卯",
+      "branch_element": "木",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": true,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-054-line-1",
+      "hexagram_id": "hex-054",
+      "position": 1,
+      "yin_yang": "yang",
+      "stem": "丁",
+      "branch": "巳",
+      "gan_zhi": "丁巳",
+      "branch_element": "火",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-054-line-2",
+      "hexagram_id": "hex-054",
+      "position": 2,
+      "yin_yang": "yang",
+      "stem": "丁",
+      "branch": "卯",
+      "gan_zhi": "丁卯",
+      "branch_element": "木",
+      "six_relative": "妻财",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-054-line-3",
+      "hexagram_id": "hex-054",
+      "position": 3,
+      "yin_yang": "yin",
+      "stem": "丁",
+      "branch": "丑",
+      "gan_zhi": "丁丑",
+      "branch_element": "土",
+      "six_relative": "父母",
+      "is_shi": true,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-054-line-4",
+      "hexagram_id": "hex-054",
+      "position": 4,
+      "yin_yang": "yang",
+      "stem": "庚",
+      "branch": "午",
+      "gan_zhi": "庚午",
+      "branch_element": "火",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-054-line-5",
+      "hexagram_id": "hex-054",
+      "position": 5,
+      "yin_yang": "yin",
+      "stem": "庚",
+      "branch": "申",
+      "gan_zhi": "庚申",
+      "branch_element": "金",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-054-line-6",
+      "hexagram_id": "hex-054",
+      "position": 6,
+      "yin_yang": "yin",
+      "stem": "庚",
+      "branch": "戌",
+      "gan_zhi": "庚戌",
+      "branch_element": "土",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": true,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-055-line-1",
+      "hexagram_id": "hex-055",
+      "position": 1,
+      "yin_yang": "yang",
+      "stem": "己",
+      "branch": "卯",
+      "gan_zhi": "己卯",
+      "branch_element": "木",
+      "six_relative": "子孙",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-055-line-2",
+      "hexagram_id": "hex-055",
+      "position": 2,
+      "yin_yang": "yin",
+      "stem": "己",
+      "branch": "丑",
+      "gan_zhi": "己丑",
+      "branch_element": "土",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": true,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-055-line-3",
+      "hexagram_id": "hex-055",
+      "position": 3,
+      "yin_yang": "yang",
+      "stem": "己",
+      "branch": "亥",
+      "gan_zhi": "己亥",
+      "branch_element": "水",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-055-line-4",
+      "hexagram_id": "hex-055",
+      "position": 4,
+      "yin_yang": "yang",
+      "stem": "庚",
+      "branch": "午",
+      "gan_zhi": "庚午",
+      "branch_element": "火",
+      "six_relative": "妻财",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-055-line-5",
+      "hexagram_id": "hex-055",
+      "position": 5,
+      "yin_yang": "yin",
+      "stem": "庚",
+      "branch": "申",
+      "gan_zhi": "庚申",
+      "branch_element": "金",
+      "six_relative": "父母",
+      "is_shi": true,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-055-line-6",
+      "hexagram_id": "hex-055",
+      "position": 6,
+      "yin_yang": "yin",
+      "stem": "庚",
+      "branch": "戌",
+      "gan_zhi": "庚戌",
+      "branch_element": "土",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-056-line-1",
+      "hexagram_id": "hex-056",
+      "position": 1,
+      "yin_yang": "yin",
+      "stem": "丙",
+      "branch": "辰",
+      "gan_zhi": "丙辰",
+      "branch_element": "土",
+      "six_relative": "子孙",
+      "is_shi": true,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-056-line-2",
+      "hexagram_id": "hex-056",
+      "position": 2,
+      "yin_yang": "yin",
+      "stem": "丙",
+      "branch": "午",
+      "gan_zhi": "丙午",
+      "branch_element": "火",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-056-line-3",
+      "hexagram_id": "hex-056",
+      "position": 3,
+      "yin_yang": "yang",
+      "stem": "丙",
+      "branch": "申",
+      "gan_zhi": "丙申",
+      "branch_element": "金",
+      "six_relative": "妻财",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-056-line-4",
+      "hexagram_id": "hex-056",
+      "position": 4,
+      "yin_yang": "yang",
+      "stem": "己",
+      "branch": "酉",
+      "gan_zhi": "己酉",
+      "branch_element": "金",
+      "six_relative": "妻财",
+      "is_shi": false,
+      "is_ying": true,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-056-line-5",
+      "hexagram_id": "hex-056",
+      "position": 5,
+      "yin_yang": "yin",
+      "stem": "己",
+      "branch": "未",
+      "gan_zhi": "己未",
+      "branch_element": "土",
+      "six_relative": "子孙",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-056-line-6",
+      "hexagram_id": "hex-056",
+      "position": 6,
+      "yin_yang": "yang",
+      "stem": "己",
+      "branch": "巳",
+      "gan_zhi": "己巳",
+      "branch_element": "火",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-057-line-1",
+      "hexagram_id": "hex-057",
+      "position": 1,
+      "yin_yang": "yin",
+      "stem": "辛",
+      "branch": "丑",
+      "gan_zhi": "辛丑",
+      "branch_element": "土",
+      "six_relative": "妻财",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-057-line-2",
+      "hexagram_id": "hex-057",
+      "position": 2,
+      "yin_yang": "yang",
+      "stem": "辛",
+      "branch": "亥",
+      "gan_zhi": "辛亥",
+      "branch_element": "水",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-057-line-3",
+      "hexagram_id": "hex-057",
+      "position": 3,
+      "yin_yang": "yang",
+      "stem": "辛",
+      "branch": "酉",
+      "gan_zhi": "辛酉",
+      "branch_element": "金",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": true,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-057-line-4",
+      "hexagram_id": "hex-057",
+      "position": 4,
+      "yin_yang": "yin",
+      "stem": "辛",
+      "branch": "未",
+      "gan_zhi": "辛未",
+      "branch_element": "土",
+      "six_relative": "妻财",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-057-line-5",
+      "hexagram_id": "hex-057",
+      "position": 5,
+      "yin_yang": "yang",
+      "stem": "辛",
+      "branch": "巳",
+      "gan_zhi": "辛巳",
+      "branch_element": "火",
+      "six_relative": "子孙",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-057-line-6",
+      "hexagram_id": "hex-057",
+      "position": 6,
+      "yin_yang": "yang",
+      "stem": "辛",
+      "branch": "卯",
+      "gan_zhi": "辛卯",
+      "branch_element": "木",
+      "six_relative": "兄弟",
+      "is_shi": true,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-058-line-1",
+      "hexagram_id": "hex-058",
+      "position": 1,
+      "yin_yang": "yang",
+      "stem": "丁",
+      "branch": "巳",
+      "gan_zhi": "丁巳",
+      "branch_element": "火",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-058-line-2",
+      "hexagram_id": "hex-058",
+      "position": 2,
+      "yin_yang": "yang",
+      "stem": "丁",
+      "branch": "卯",
+      "gan_zhi": "丁卯",
+      "branch_element": "木",
+      "six_relative": "妻财",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-058-line-3",
+      "hexagram_id": "hex-058",
+      "position": 3,
+      "yin_yang": "yin",
+      "stem": "丁",
+      "branch": "丑",
+      "gan_zhi": "丁丑",
+      "branch_element": "土",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": true,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-058-line-4",
+      "hexagram_id": "hex-058",
+      "position": 4,
+      "yin_yang": "yang",
+      "stem": "丁",
+      "branch": "亥",
+      "gan_zhi": "丁亥",
+      "branch_element": "水",
+      "six_relative": "子孙",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-058-line-5",
+      "hexagram_id": "hex-058",
+      "position": 5,
+      "yin_yang": "yang",
+      "stem": "丁",
+      "branch": "酉",
+      "gan_zhi": "丁酉",
+      "branch_element": "金",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-058-line-6",
+      "hexagram_id": "hex-058",
+      "position": 6,
+      "yin_yang": "yin",
+      "stem": "丁",
+      "branch": "未",
+      "gan_zhi": "丁未",
+      "branch_element": "土",
+      "six_relative": "父母",
+      "is_shi": true,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-059-line-1",
+      "hexagram_id": "hex-059",
+      "position": 1,
+      "yin_yang": "yin",
+      "stem": "戊",
+      "branch": "寅",
+      "gan_zhi": "戊寅",
+      "branch_element": "木",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-059-line-2",
+      "hexagram_id": "hex-059",
+      "position": 2,
+      "yin_yang": "yang",
+      "stem": "戊",
+      "branch": "辰",
+      "gan_zhi": "戊辰",
+      "branch_element": "土",
+      "six_relative": "子孙",
+      "is_shi": false,
+      "is_ying": true,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-059-line-3",
+      "hexagram_id": "hex-059",
+      "position": 3,
+      "yin_yang": "yin",
+      "stem": "戊",
+      "branch": "午",
+      "gan_zhi": "戊午",
+      "branch_element": "火",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-059-line-4",
+      "hexagram_id": "hex-059",
+      "position": 4,
+      "yin_yang": "yin",
+      "stem": "辛",
+      "branch": "未",
+      "gan_zhi": "辛未",
+      "branch_element": "土",
+      "six_relative": "子孙",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-059-line-5",
+      "hexagram_id": "hex-059",
+      "position": 5,
+      "yin_yang": "yang",
+      "stem": "辛",
+      "branch": "巳",
+      "gan_zhi": "辛巳",
+      "branch_element": "火",
+      "six_relative": "兄弟",
+      "is_shi": true,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-059-line-6",
+      "hexagram_id": "hex-059",
+      "position": 6,
+      "yin_yang": "yang",
+      "stem": "辛",
+      "branch": "卯",
+      "gan_zhi": "辛卯",
+      "branch_element": "木",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-060-line-1",
+      "hexagram_id": "hex-060",
+      "position": 1,
+      "yin_yang": "yang",
+      "stem": "丁",
+      "branch": "巳",
+      "gan_zhi": "丁巳",
+      "branch_element": "火",
+      "six_relative": "妻财",
+      "is_shi": true,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-060-line-2",
+      "hexagram_id": "hex-060",
+      "position": 2,
+      "yin_yang": "yang",
+      "stem": "丁",
+      "branch": "卯",
+      "gan_zhi": "丁卯",
+      "branch_element": "木",
+      "six_relative": "子孙",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-060-line-3",
+      "hexagram_id": "hex-060",
+      "position": 3,
+      "yin_yang": "yin",
+      "stem": "丁",
+      "branch": "丑",
+      "gan_zhi": "丁丑",
+      "branch_element": "土",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-060-line-4",
+      "hexagram_id": "hex-060",
+      "position": 4,
+      "yin_yang": "yin",
+      "stem": "戊",
+      "branch": "申",
+      "gan_zhi": "戊申",
+      "branch_element": "金",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": true,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-060-line-5",
+      "hexagram_id": "hex-060",
+      "position": 5,
+      "yin_yang": "yang",
+      "stem": "戊",
+      "branch": "戌",
+      "gan_zhi": "戊戌",
+      "branch_element": "土",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-060-line-6",
+      "hexagram_id": "hex-060",
+      "position": 6,
+      "yin_yang": "yin",
+      "stem": "戊",
+      "branch": "子",
+      "gan_zhi": "戊子",
+      "branch_element": "水",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-061-line-1",
+      "hexagram_id": "hex-061",
+      "position": 1,
+      "yin_yang": "yang",
+      "stem": "丁",
+      "branch": "巳",
+      "gan_zhi": "丁巳",
+      "branch_element": "火",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": true,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-061-line-2",
+      "hexagram_id": "hex-061",
+      "position": 2,
+      "yin_yang": "yang",
+      "stem": "丁",
+      "branch": "卯",
+      "gan_zhi": "丁卯",
+      "branch_element": "木",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-061-line-3",
+      "hexagram_id": "hex-061",
+      "position": 3,
+      "yin_yang": "yin",
+      "stem": "丁",
+      "branch": "丑",
+      "gan_zhi": "丁丑",
+      "branch_element": "土",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-061-line-4",
+      "hexagram_id": "hex-061",
+      "position": 4,
+      "yin_yang": "yin",
+      "stem": "辛",
+      "branch": "未",
+      "gan_zhi": "辛未",
+      "branch_element": "土",
+      "six_relative": "兄弟",
+      "is_shi": true,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-061-line-5",
+      "hexagram_id": "hex-061",
+      "position": 5,
+      "yin_yang": "yang",
+      "stem": "辛",
+      "branch": "巳",
+      "gan_zhi": "辛巳",
+      "branch_element": "火",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-061-line-6",
+      "hexagram_id": "hex-061",
+      "position": 6,
+      "yin_yang": "yang",
+      "stem": "辛",
+      "branch": "卯",
+      "gan_zhi": "辛卯",
+      "branch_element": "木",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-062-line-1",
+      "hexagram_id": "hex-062",
+      "position": 1,
+      "yin_yang": "yin",
+      "stem": "丙",
+      "branch": "辰",
+      "gan_zhi": "丙辰",
+      "branch_element": "土",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": true,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-062-line-2",
+      "hexagram_id": "hex-062",
+      "position": 2,
+      "yin_yang": "yin",
+      "stem": "丙",
+      "branch": "午",
+      "gan_zhi": "丙午",
+      "branch_element": "火",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-062-line-3",
+      "hexagram_id": "hex-062",
+      "position": 3,
+      "yin_yang": "yang",
+      "stem": "丙",
+      "branch": "申",
+      "gan_zhi": "丙申",
+      "branch_element": "金",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-062-line-4",
+      "hexagram_id": "hex-062",
+      "position": 4,
+      "yin_yang": "yang",
+      "stem": "庚",
+      "branch": "午",
+      "gan_zhi": "庚午",
+      "branch_element": "火",
+      "six_relative": "官鬼",
+      "is_shi": true,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-062-line-5",
+      "hexagram_id": "hex-062",
+      "position": 5,
+      "yin_yang": "yin",
+      "stem": "庚",
+      "branch": "申",
+      "gan_zhi": "庚申",
+      "branch_element": "金",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-062-line-6",
+      "hexagram_id": "hex-062",
+      "position": 6,
+      "yin_yang": "yin",
+      "stem": "庚",
+      "branch": "戌",
+      "gan_zhi": "庚戌",
+      "branch_element": "土",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-063-line-1",
+      "hexagram_id": "hex-063",
+      "position": 1,
+      "yin_yang": "yang",
+      "stem": "己",
+      "branch": "卯",
+      "gan_zhi": "己卯",
+      "branch_element": "木",
+      "six_relative": "子孙",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-063-line-2",
+      "hexagram_id": "hex-063",
+      "position": 2,
+      "yin_yang": "yin",
+      "stem": "己",
+      "branch": "丑",
+      "gan_zhi": "己丑",
+      "branch_element": "土",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-063-line-3",
+      "hexagram_id": "hex-063",
+      "position": 3,
+      "yin_yang": "yang",
+      "stem": "己",
+      "branch": "亥",
+      "gan_zhi": "己亥",
+      "branch_element": "水",
+      "six_relative": "兄弟",
+      "is_shi": true,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-063-line-4",
+      "hexagram_id": "hex-063",
+      "position": 4,
+      "yin_yang": "yin",
+      "stem": "戊",
+      "branch": "申",
+      "gan_zhi": "戊申",
+      "branch_element": "金",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-063-line-5",
+      "hexagram_id": "hex-063",
+      "position": 5,
+      "yin_yang": "yang",
+      "stem": "戊",
+      "branch": "戌",
+      "gan_zhi": "戊戌",
+      "branch_element": "土",
+      "six_relative": "官鬼",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-063-line-6",
+      "hexagram_id": "hex-063",
+      "position": 6,
+      "yin_yang": "yin",
+      "stem": "戊",
+      "branch": "子",
+      "gan_zhi": "戊子",
+      "branch_element": "水",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": true,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-064-line-1",
+      "hexagram_id": "hex-064",
+      "position": 1,
+      "yin_yang": "yin",
+      "stem": "戊",
+      "branch": "寅",
+      "gan_zhi": "戊寅",
+      "branch_element": "木",
+      "six_relative": "父母",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-064-line-2",
+      "hexagram_id": "hex-064",
+      "position": 2,
+      "yin_yang": "yang",
+      "stem": "戊",
+      "branch": "辰",
+      "gan_zhi": "戊辰",
+      "branch_element": "土",
+      "six_relative": "子孙",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-064-line-3",
+      "hexagram_id": "hex-064",
+      "position": 3,
+      "yin_yang": "yin",
+      "stem": "戊",
+      "branch": "午",
+      "gan_zhi": "戊午",
+      "branch_element": "火",
+      "six_relative": "兄弟",
+      "is_shi": true,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-064-line-4",
+      "hexagram_id": "hex-064",
+      "position": 4,
+      "yin_yang": "yang",
+      "stem": "己",
+      "branch": "酉",
+      "gan_zhi": "己酉",
+      "branch_element": "金",
+      "six_relative": "妻财",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-064-line-5",
+      "hexagram_id": "hex-064",
+      "position": 5,
+      "yin_yang": "yin",
+      "stem": "己",
+      "branch": "未",
+      "gan_zhi": "己未",
+      "branch_element": "土",
+      "six_relative": "子孙",
+      "is_shi": false,
+      "is_ying": false,
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "id": "hex-064-line-6",
+      "hexagram_id": "hex-064",
+      "position": 6,
+      "yin_yang": "yang",
+      "stem": "己",
+      "branch": "巳",
+      "gan_zhi": "己巳",
+      "branch_element": "火",
+      "six_relative": "兄弟",
+      "is_shi": false,
+      "is_ying": true,
+      "source_ids": [
+        "S001"
+      ]
+    }
+  ]
+}

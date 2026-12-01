@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "records": [
+    {
+      "id": "MEM-0006",
+      "type": "correction",
+      "status": "active",
+      "created_at": "2026-11-28",
+      "summary": "Quarantine classical text fields in data/hex64_full.json.",
+      "rationale": "The file mixes engineering tags with severely cross-hexagram misaligned classical text; 山地剥 carries text belonging to 复.",
+      "evidence": ["data/hex64_full.json:483-511", "data/knowledge/validation-report.json:quarantined"],
+      "source_ids": ["S013"],
+      "review": "machine-proposed"
+    },
+    {
+      "id": "MEM-0007",
+      "type": "correction",
+      "status": "active",
+      "created_at": "2026-11-28",
+      "summary": "Exclude data/train_hex64.jsonl and data/test_result_v1.jsonl from knowledge and evaluation truth.",
+      "rationale": "The training file has extreme duplication and the result file marks empty outputs as hits, so neither measures classical or structural competence.",
+      "evidence": ["data/knowledge/validation-report.json:quarantined"],
+      "source_ids": ["S013"],
+      "review": "machine-proposed"
+    },
+    {
+      "id": "MEM-0008",
+      "type": "correction",
+      "status": "active",
+      "created_at": "2026-11-28",
+      "summary": "Do not promote Johnson-Jia/liuyao-divination text data to canonical without collation.",
+      "rationale": "data/zhouyi.json contains at least one line-label error in 地山谦, where 六三 and 九三 are swapped.",
+      "evidence": ["https://github.com/Johnson-Jia/liuyao-divination/blob/main/data/zhouyi.json", "data/knowledge/source-registry.json:S006"],
+      "source_ids": ["S006"],
+      "review": "machine-proposed"
+    },
+    {
+      "id": "MEM-0009",
+      "type": "correction",
+      "status": "active",
+      "created_at": "2026-11-28",
+      "summary": "Normalize the CC0 source chain to the Zenodo DOI while retaining local file hashes.",
+      "rationale": "The local raw files identify thehexagrams.com as source, while the derived reference cites Zenodo; both are recorded to preserve provenance.",
+      "evidence": ["data/reference/zenodo-hexagrams-cc0.json:meta", "data/yijing_reference.json:meta.sources", "data/knowledge/source-registry.json:S001"],
+      "source_ids": ["S001", "S002", "S014"],
+      "review": "machine-proposed"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schema": "hexlang.text-candidates-manifest/1.0",
+  "status": "candidate",
+  "source": {
+    "id": "S013",
+    "path": "data/hex64_full.json",
+    "sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+    "license": "CC BY-NC 4.0",
+    "upstream_status": "quarantined-for-classical-text"
+  },
+  "canonical": {
+    "path": "data/knowledge/canonical/hexagrams.json",
+    "sha256": "48d8945a0f78194a7d64a81d59f9c336294ddd62f2006871294da24879cf1473"
+  },
+  "review_baseline": {
+    "path": "data/text-candidates/review-baseline.json",
+    "sha256": "b266cb35891d798af196249c23062053c5bd07b019fbb4f1c9cd1dd69021d979",
+    "status": "reviewed"
+  },
+  "counts": {
+    "hexagrams": 64,
+    "gua_ci": 63,
+    "modern_explanations": 61,
+    "missing_gua_ci": 1,
+    "missing_modern_explanations": 3,
+    "binding_conflicts": 55
+  },
+  "artifacts": {
+    "hexagram-texts.json": "f821f9e64ff6552c9b88da666d2b49983440060299f741eaaf31d578a366bea2",
+    "attribution-report.json": "27b6624cd2e0fe3eac56fbfaeede4dc00d763cdc7c2a8245b0653dfb74418023"
+  }
+}

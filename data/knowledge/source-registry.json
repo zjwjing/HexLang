@@ -1,0 +1,196 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-11-28",
+  "sources": [
+    {
+      "id": "S001",
+      "title": "I Ching hexagram dataset: 64 hexagrams and 384 lines with najia stems, six relatives and shi/ying positions",
+      "kind": "dataset",
+      "author": "Chen, Yanfan",
+      "url": "https://doi.org/10.5281/zenodo.23971953",
+      "repository": "https://github.com/frankchen-sketch/iching-dataset",
+      "revision": "v1.0.0",
+      "upstream_commit": "782e11909a87740be54da224d5979538d5ebebba",
+      "license": "CC0-1.0",
+      "license_url": "https://github.com/frankchen-sketch/iching-dataset/blob/main/LICENSE",
+      "role": "canonical-structure",
+      "status": "accepted",
+      "coverage": ["8 trigram keys", "64 hexagrams", "384 najia lines", "palace", "shi/ying", "six relatives"],
+      "attribution": "Chen, Yanfan. I Ching hexagram dataset. Zenodo. https://doi.org/10.5281/zenodo.23971953",
+      "local_paths": [
+        "data/reference/zenodo-hexagrams-cc0.json",
+        "data/reference/zenodo-lines-cc0.json"
+      ],
+      "sha256": {
+        "data/reference/zenodo-hexagrams-cc0.json": "0517b1af05df39db37ea9d2f096244df74e450e41465ebf826af24593bb222fa",
+        "data/reference/zenodo-lines-cc0.json": "20fde919e53ace400320ce5f038b9720f7cab595a2fb700dcd09ecaabdc45d98"
+      },
+      "notes": "Primary structural truth source. Binaries are bottom-to-top. Six Gods are intentionally omitted because they depend on the casting day stem."
+    },
+    {
+      "id": "S002",
+      "title": "The Hexagrams — I Ching Data",
+      "kind": "dataset-page",
+      "url": "https://thehexagrams.com/iching-data/",
+      "license": "CC0-1.0",
+      "role": "upstream-documentation",
+      "status": "accepted",
+      "coverage": ["generation method", "binary convention", "najia and six-relative definitions"],
+      "notes": "Documentation for the deterministic engine behind S001; not an independent text witness."
+    },
+    {
+      "id": "S003",
+      "title": "Deterministic I Ching (Liu Yao / 六爻) engine",
+      "kind": "repository",
+      "url": "https://github.com/yaomancy/liuyao-engine",
+      "revision": "a8659bdf8a893fcef1b5563bdd7f41f1392b6334",
+      "license": "Apache-2.0",
+      "license_url": "https://github.com/yaomancy/liuyao-engine/blob/main/LICENSE",
+      "role": "rule-reference",
+      "status": "accepted-with-validation",
+      "coverage": ["najia tables", "eight palaces", "shi/ying", "hidden spirits", "strength", "void", "public-domain classics"],
+      "attribution": "yaomancy/liuyao-engine, Apache-2.0; see upstream NOTICE and licenses/ directory.",
+      "notes": "The najia table is marked unaudited_draft upstream. Use as a cross-check, not as sole authority."
+    },
+    {
+      "id": "S004",
+      "title": "Classic System — hexagram relation implementation",
+      "kind": "repository",
+      "url": "https://github.com/DaviRain-Su/classic_system",
+      "revision": "23c409aad4d732747cfdbf3ae860b49ba0ddfb3c",
+      "license": "MIT",
+      "license_url": "https://github.com/DaviRain-Su/classic_system/blob/main/LICENSE",
+      "role": "implementation-reference",
+      "status": "accepted-with-validation",
+      "coverage": ["cuo", "zong", "hu", "jiao", "changing lines"],
+      "notes": "Code is MIT. Its line array is top-to-bottom, opposite to S001; convert before comparison. Text licensing is mixed and must be checked per file."
+    },
+    {
+      "id": "S005",
+      "title": "I Ching Wilhelm/Baynes translation dataset",
+      "kind": "dataset",
+      "url": "https://github.com/adamblvck/iching-wilhelm-dataset",
+      "revision": "3a398b51451cdd9632f87b43ca51be79a777b3e7",
+      "license": "MIT",
+      "license_url": "https://github.com/adamblvck/iching-wilhelm-dataset/blob/master/LICENSE",
+      "role": "translation-reference",
+      "status": "conditional",
+      "coverage": ["English judgment", "English image", "English line texts", "Wilhelm commentary"],
+      "attribution": "Adam Blvck, iching-wilhelm-dataset, MIT. Richard Wilhelm translation, English by Cary F. Baynes.",
+      "notes": "Repository states the 1950 English translation entered the public domain in 2020. Confirm jurisdiction and edition before redistribution."
+    },
+    {
+      "id": "S006",
+      "title": "六爻占卜 AI Agent skill and programmable toolkit",
+      "kind": "repository",
+      "url": "https://github.com/Johnson-Jia/liuyao-divination",
+      "revision": "a6ea4f975e226ee3553ae3470782ae49d9739346",
+      "license": "MIT",
+      "license_url": "https://github.com/Johnson-Jia/liuyao-divination/blob/main/LICENSE",
+      "role": "text-candidate-and-rule-reference",
+      "status": "candidate",
+      "coverage": ["64 gua-ci", "385 yao-ci including yong jiu/yong liu", "najia", "six gods", "liuyao method notes"],
+      "attribution": "Johnson-Jia/liuyao-divination, MIT.",
+      "local_paths": [],
+      "notes": "Public-domain classical text claim, but data/zhouyi.json has at least one line-label error: 地山谦 lists 六三 before 九三 with swapped text. Do not promote to canonical before multi-source collation."
+    },
+    {
+      "id": "S007",
+      "title": "openqt/gua",
+      "kind": "repository",
+      "url": "https://github.com/openqt/gua",
+      "revision": "7f9321229b427796613e0d53ad98684aebc4bbc0",
+      "license": "GPL-3.0",
+      "role": "reference-only",
+      "status": "blocked-for-bundling",
+      "coverage": ["classical text", "divination rules"],
+      "notes": "Copyleft license. Use for human comparison only; do not copy data or code into the MIT/CC0 knowledge base."
+    },
+    {
+      "id": "S008",
+      "title": "bollwarm/ZHOUYI",
+      "kind": "repository",
+      "url": "https://github.com/bollwarm/ZHOUYI",
+      "license": "NOASSERTION",
+      "role": "reference-only",
+      "status": "blocked-for-bundling",
+      "coverage": ["classical text and commentary"],
+      "notes": "No license file found. Classical originals may be public domain, but the transcription and editorial additions are not cleared."
+    },
+    {
+      "id": "S009",
+      "title": "muyen/meihua-yishu",
+      "kind": "repository",
+      "url": "https://github.com/muyen/meihua-yishu",
+      "license": "CC-BY-NC-SA-4.0",
+      "role": "reference-only",
+      "status": "blocked-for-commercial-bundling",
+      "coverage": ["Plum Blossom numerology"],
+      "notes": "Non-commercial and share-alike terms. Keep outside the distributable core."
+    },
+    {
+      "id": "S010",
+      "title": "Open I' Ching",
+      "kind": "repository",
+      "url": "https://github.com/john-walks-slow/open-iching",
+      "revision": "4c5f00f8cb62c6e0d2471243d28150b473ef592f",
+      "license": "NOASSERTION",
+      "role": "reference-only",
+      "status": "blocked-for-bundling",
+      "coverage": ["structured I Ching", "Ten Wings"],
+      "notes": "No license file found. Sample text includes errors such as 见龙再田; use only to identify collation work."
+    },
+    {
+      "id": "S011",
+      "title": "liujuntao123/yijing",
+      "kind": "repository",
+      "url": "https://github.com/liujuntao123/yijing",
+      "license": "NOASSERTION",
+      "role": "reference-only",
+      "status": "blocked-for-bundling",
+      "coverage": ["64 hexagram JSON and Markdown", "modern explanations"],
+      "notes": "No license file found; source points to a third-party site. Do not bundle."
+    },
+    {
+      "id": "S012",
+      "title": "Chinese Text Project",
+      "kind": "reference-site",
+      "url": "https://ctext.org/",
+      "license": "terms-restricted",
+      "role": "manual-reference",
+      "status": "manual-only",
+      "coverage": ["classical Chinese texts", "variants", "commentaries"],
+      "notes": "Automated scraping violates the site terms. Use institutional access or manual reference; do not bypass access controls."
+    },
+    {
+      "id": "S013",
+      "title": "HexLang hex64_full.json",
+      "kind": "local-project-data",
+      "url": "data/hex64_full.json",
+      "license": "CC BY-NC 4.0",
+      "role": "engineering-semantics",
+      "status": "quarantined-for-classical-text",
+      "coverage": ["443 tag mappings", "engineering tags", "weights", "mixed classical fields"],
+      "local_paths": ["data/hex64_full.json"],
+      "sha256": {
+        "data/hex64_full.json": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae"
+      },
+      "notes": "Engineering tags may be reused after validation. Classical text fields are cross-hexagram misaligned and must not be used as truth."
+    },
+    {
+      "id": "S014",
+      "title": "HexLang YiJing Reference Library",
+      "kind": "local-derived-data",
+      "url": "data/yijing_reference.json",
+      "license": "CC0-1.0 + MIT-project-metadata",
+      "role": "normalized-structure",
+      "status": "accepted-as-derived",
+      "coverage": ["8 trigrams", "64 hexagrams", "384 najia lines"],
+      "local_paths": ["data/yijing_reference.json"],
+      "sha256": {
+        "data/yijing_reference.json": "c110fef51ac9b75867a6729ec6a40ef8fd27371eb344c2f3f7f5285519ecd307"
+      },
+      "notes": "Derived from S001 plus project trigram metadata. Canonical build records S001 as the structural authority and S014 for trigram attributes."
+    }
+  ]
+}

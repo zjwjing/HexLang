@@ -1,0 +1,225 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-11-28",
+  "principles": [
+    "Structure, classical text, school-specific rules, engineering semantics, evaluation, and memory are separate layers.",
+    "Every canonical record carries source IDs, a license, a revision, and a content hash.",
+    "No modern interpretation or feedback is promoted to canonical without review.",
+    "Binaries are always bottom-to-top; line position 1 is the bottom line.",
+    "Prediction is out of scope; the knowledge base supports deterministic symbolic computation and cultural interpretation."
+  ],
+  "items": [
+    {
+      "id": "KB-001",
+      "domain": "basic-symbols",
+      "title": "两仪、四象、八卦",
+      "priority": "P0",
+      "required": true,
+      "status": "complete",
+      "artifacts": ["data/knowledge/canonical/trigrams.json"],
+      "acceptance": ["8 unique trigrams", "binary, symbol, nature, element, direction, family and image present", "binary convention explicit"],
+      "source_ids": ["S001", "S014"]
+    },
+    {
+      "id": "KB-002",
+      "domain": "hexagram-structure",
+      "title": "六十四卦结构",
+      "priority": "P0",
+      "required": true,
+      "status": "complete",
+      "artifacts": ["data/knowledge/canonical/hexagrams.json"],
+      "acceptance": ["64 unique King Wen numbers", "64 unique binaries", "64 unique Unicode glyphs", "upper/lower composition consistent"],
+      "source_ids": ["S001"]
+    },
+    {
+      "id": "KB-003",
+      "domain": "najia",
+      "title": "384 爻纳甲、六亲、世应",
+      "priority": "P0",
+      "required": true,
+      "status": "complete",
+      "artifacts": ["data/knowledge/canonical/najia-lines.json", "data/knowledge/rules/najia.json"],
+      "acceptance": ["384 unique hexagram+position records", "gan-zhi matches trigram table", "six-relative derived from palace element", "shi/ying flags consistent"],
+      "source_ids": ["S001", "S003", "S006"]
+    },
+    {
+      "id": "KB-004",
+      "domain": "relations",
+      "title": "错、综、互、交、变卦关系",
+      "priority": "P0",
+      "required": true,
+      "status": "complete",
+      "artifacts": ["data/knowledge/canonical/relations.json", "data/knowledge/eval/golden-vectors.json"],
+      "acceptance": ["64 base relation records", "6 single-line changes per hexagram", "all targets resolve to valid hexagrams", "golden vectors pass"],
+      "source_ids": ["S001", "S004"]
+    },
+    {
+      "id": "KB-005",
+      "domain": "casting",
+      "title": "三钱起卦概率与动爻规则",
+      "priority": "P0",
+      "required": true,
+      "status": "complete",
+      "artifacts": ["data/knowledge/rules/casting.json"],
+      "acceptance": ["6/7/8/9 probabilities sum to 1", "moving lines identified", "change direction explicit"],
+      "source_ids": ["S003"]
+    },
+    {
+      "id": "KB-006",
+      "domain": "classical-text",
+      "title": "64 卦卦辞",
+      "priority": "P0",
+      "required": true,
+      "status": "partial",
+      "artifacts": [],
+      "acceptance": ["64 records", "at least two independent witnesses", "variant notes", "source edition and public-domain status recorded"],
+      "candidate_source_ids": ["S006", "S010", "S011"],
+      "blocked_source_ids": ["S007", "S008"]
+    },
+    {
+      "id": "KB-007",
+      "domain": "classical-text",
+      "title": "384 爻爻辞 + 用九/用六",
+      "priority": "P0",
+      "required": true,
+      "status": "partial",
+      "artifacts": [],
+      "acceptance": ["384 line records plus 2 special yong records", "line labels match yin/yang", "no cross-hexagram text", "variants retained separately"],
+      "candidate_source_ids": ["S006", "S010", "S011"],
+      "known_issue": "S006 swaps 六三/九三 labels in 地山谦 and must not be canonical as-is."
+    },
+    {
+      "id": "KB-008",
+      "domain": "classical-text",
+      "title": "彖传、象传、文言",
+      "priority": "P1",
+      "required": true,
+      "status": "missing",
+      "artifacts": [],
+      "acceptance": ["per-hexagram tuan and xiang where applicable", "wenyan for 乾 and 坤", "paragraph IDs stable", "edition and variants recorded"],
+      "candidate_source_ids": ["S010", "S012"]
+    },
+    {
+      "id": "KB-009",
+      "domain": "classical-text",
+      "title": "十翼完整结构",
+      "priority": "P1",
+      "required": false,
+      "status": "missing",
+      "artifacts": [],
+      "acceptance": ["彖上传/下传", "象上传/下传", "文言传", "系辞上传/下传", "说卦传", "序卦传", "杂卦传", "stable paragraph IDs"],
+      "candidate_source_ids": ["S010", "S012"]
+    },
+    {
+      "id": "KB-010",
+      "domain": "school-rules",
+      "title": "六爻规则库",
+      "priority": "P1",
+      "required": true,
+      "status": "partial",
+      "artifacts": ["data/knowledge/rules/najia.json", "data/knowledge/rules/wuxing.json"],
+      "acceptance": ["najia", "six gods", "shi/ying", "wang/shuai", "void", "hidden spirits", "advance/retreat", "combinations", "tombs", "school and version metadata"],
+      "source_ids": ["S003", "S006"]
+    },
+    {
+      "id": "KB-011",
+      "domain": "school-rules",
+      "title": "梅花易数规则库",
+      "priority": "P2",
+      "required": false,
+      "status": "missing",
+      "artifacts": [],
+      "acceptance": ["time-based trigram method", "number-based trigram method", "sound-based trigram method", "body/application relation", "school and version metadata"],
+      "candidate_source_ids": ["S009"],
+      "notes": "S009 is non-commercial/share-alike; keep as reference only unless separately licensed."
+    },
+    {
+      "id": "KB-012",
+      "domain": "calendar",
+      "title": "干支历法与时间上下文",
+      "priority": "P1",
+      "required": true,
+      "status": "missing",
+      "artifacts": [],
+      "acceptance": ["solar-term boundary rules", "sexagenary day cycle", "month pillar convention", "timezone explicit", "golden date vectors"],
+      "candidate_source_ids": ["S003"]
+    },
+    {
+      "id": "KB-013",
+      "domain": "engineering-semantics",
+      "title": "HexLang 工程语义与标签",
+      "priority": "P1",
+      "required": true,
+      "status": "partial",
+      "artifacts": ["data/hex64_full.json"],
+      "acceptance": ["tag-to-op registry validated", "weights documented", "classical fields removed or quarantined", "engineering and classical layers never mixed"],
+      "source_ids": ["S013"]
+    },
+    {
+      "id": "KB-014",
+      "domain": "evaluation",
+      "title": "黄金向量与回归评估集",
+      "priority": "P0",
+      "required": true,
+      "status": "partial",
+      "artifacts": ["data/knowledge/eval/golden-vectors.json", "data/knowledge/validation-report.json"],
+      "acceptance": ["structural vectors", "najia vectors", "relation vectors", "text-attribution vectors", "negative tests for known bad data", "regression gate fails on mutation"],
+      "source_ids": ["S001", "S003", "S004"]
+    },
+    {
+      "id": "KB-015",
+      "domain": "memory",
+      "title": "自进化记忆与纠错账本",
+      "priority": "P0",
+      "required": true,
+      "status": "seeded",
+      "artifacts": ["data/knowledge/memory/decisions.json", "data/knowledge/memory/corrections.json", "data/knowledge/schemas/memory-record.schema.json"],
+      "acceptance": ["decision log", "correction log", "source evidence", "human review state", "no automatic canonical promotion"],
+      "source_ids": ["S001", "S013"]
+    },
+    {
+      "id": "KB-016",
+      "domain": "provenance",
+      "title": "来源、许可、版本与哈希",
+      "priority": "P0",
+      "required": true,
+      "status": "complete",
+      "artifacts": ["data/knowledge/source-registry.json", "data/knowledge/manifest.json"],
+      "acceptance": ["all canonical source IDs resolve", "license present", "revision or retrieval date present", "local source hashes match"],
+      "source_ids": ["S001", "S002", "S003", "S004", "S005", "S006", "S007", "S008", "S009", "S010", "S011", "S012", "S013", "S014"]
+    },
+    {
+      "id": "KB-017",
+      "domain": "variants",
+      "title": "异文与版本校勘",
+      "priority": "P1",
+      "required": true,
+      "status": "missing",
+      "artifacts": [],
+      "acceptance": ["received text variants", "variant type", "witness list", "editorial decision", "no silent normalization"],
+      "candidate_source_ids": ["S006", "S010", "S012"]
+    },
+    {
+      "id": "KB-018",
+      "domain": "translation",
+      "title": "现代汉语与英译参考",
+      "priority": "P2",
+      "required": false,
+      "status": "partial",
+      "artifacts": [],
+      "acceptance": ["translator and edition", "license", "segment alignment", "never merged into original-text field"],
+      "candidate_source_ids": ["S005"]
+    },
+    {
+      "id": "KB-019",
+      "domain": "extended-systems",
+      "title": "太玄、元会、禹步",
+      "priority": "P2",
+      "required": false,
+      "status": "missing",
+      "artifacts": [],
+      "acceptance": ["canonical tables", "algorithm specification", "source edition", "golden vectors"],
+      "notes": "Existing prototypes are not a knowledge base."
+    }
+  ]
+}

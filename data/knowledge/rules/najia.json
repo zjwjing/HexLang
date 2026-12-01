@@ -1,0 +1,174 @@
+{
+  "schema_version": "1.0.0",
+  "trigram_najia": {
+    "qian": {
+      "inner_stem": "甲",
+      "outer_stem": "壬",
+      "inner_branches": [
+        "子",
+        "寅",
+        "辰"
+      ],
+      "outer_branches": [
+        "午",
+        "申",
+        "戌"
+      ]
+    },
+    "dui": {
+      "inner_stem": "丁",
+      "outer_stem": "丁",
+      "inner_branches": [
+        "巳",
+        "卯",
+        "丑"
+      ],
+      "outer_branches": [
+        "亥",
+        "酉",
+        "未"
+      ]
+    },
+    "li": {
+      "inner_stem": "己",
+      "outer_stem": "己",
+      "inner_branches": [
+        "卯",
+        "丑",
+        "亥"
+      ],
+      "outer_branches": [
+        "酉",
+        "未",
+        "巳"
+      ]
+    },
+    "zhen": {
+      "inner_stem": "庚",
+      "outer_stem": "庚",
+      "inner_branches": [
+        "子",
+        "寅",
+        "辰"
+      ],
+      "outer_branches": [
+        "午",
+        "申",
+        "戌"
+      ]
+    },
+    "xun": {
+      "inner_stem": "辛",
+      "outer_stem": "辛",
+      "inner_branches": [
+        "丑",
+        "亥",
+        "酉"
+      ],
+      "outer_branches": [
+        "未",
+        "巳",
+        "卯"
+      ]
+    },
+    "kan": {
+      "inner_stem": "戊",
+      "outer_stem": "戊",
+      "inner_branches": [
+        "寅",
+        "辰",
+        "午"
+      ],
+      "outer_branches": [
+        "申",
+        "戌",
+        "子"
+      ]
+    },
+    "gen": {
+      "inner_stem": "丙",
+      "outer_stem": "丙",
+      "inner_branches": [
+        "辰",
+        "午",
+        "申"
+      ],
+      "outer_branches": [
+        "戌",
+        "子",
+        "寅"
+      ]
+    },
+    "kun": {
+      "inner_stem": "乙",
+      "outer_stem": "癸",
+      "inner_branches": [
+        "未",
+        "巳",
+        "卯"
+      ],
+      "outer_branches": [
+        "丑",
+        "亥",
+        "酉"
+      ]
+    }
+  },
+  "six_gods": {
+    "order": [
+      "青龙",
+      "朱雀",
+      "勾陈",
+      "螣蛇",
+      "白虎",
+      "玄武"
+    ],
+    "first_line_by_day_stem": {
+      "甲": "青龙",
+      "乙": "青龙",
+      "丙": "朱雀",
+      "丁": "朱雀",
+      "戊": "勾陈",
+      "己": "螣蛇",
+      "庚": "白虎",
+      "辛": "白虎",
+      "壬": "玄武",
+      "癸": "玄武"
+    },
+    "source_ids": [
+      "S003",
+      "S006"
+    ]
+  },
+  "line_names": {
+    "1": {
+      "0": "初六",
+      "1": "初九"
+    },
+    "2": {
+      "0": "六二",
+      "1": "九二"
+    },
+    "3": {
+      "0": "六三",
+      "1": "九三"
+    },
+    "4": {
+      "0": "六四",
+      "1": "九四"
+    },
+    "5": {
+      "0": "六五",
+      "1": "九五"
+    },
+    "6": {
+      "0": "上六",
+      "1": "上九"
+    }
+  },
+  "source_ids": [
+    "S001",
+    "S003",
+    "S006"
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "schema": "hexlang.evaluation-role-correction/1.0",
+  "created_at": "2026-11-30T02:47:31.821170+00:00",
+  "status": "corrected",
+  "model_rerun": false,
+  "training_rerun": false,
+  "original_reports_modified": false,
+  "production_parity_verified": false,
+  "training_manifest": {
+    "path": "adapters/hex64-qwen3.5-4b-v13/training_manifest.json",
+    "sha256": "267ced5ff1cb6c6ef5a96bc4904cb08d8eff24c3d4fb91731a2e23853810f85b",
+    "selection_metric": "eval_loss",
+    "load_best_model_at_end": true
+  },
+  "data_manifest": {
+    "path": "data/training/hex64_tool_sft_v13/manifest.json",
+    "sha256": "ba7ad1ba630a84575be0bd8316f16e693445c1929d5ac3bb248201a459a5407e",
+    "schema": "hexlang.tool-sft-data/2.0",
+    "source_unchanged_sha256_verified": true
+  },
+  "template_metadata_sidecar": {
+    "path": "data/test_hex64.roles.jsonl",
+    "sha256": "ef548403b3a72404a743f527c34631c7229f3674638a200938e87263bab70708",
+    "declared_after_training": true,
+    "purpose": "declare manually authored independent-test template families without changing source inputs"
+  },
+  "role_isolation": {
+    "status": "pass",
+    "roles": {
+      "train": {
+        "count": 5696,
+        "template_count": 60
+      },
+      "checkpoint-selection": {
+        "count": 408,
+        "template_count": 10
+      },
+      "independent-test": {
+        "count": 20,
+        "template_count": 4
+      }
+    },
+    "pairs": {
+      "train--checkpoint-selection": {
+        "exact_input_overlap_count": 0,
+        "template_overlap_count": 0
+      },
+      "train--independent-test": {
+        "exact_input_overlap_count": 0,
+        "template_overlap_count": 0
+      },
+      "checkpoint-selection--independent-test": {
+        "exact_input_overlap_count": 0,
+        "template_overlap_count": 0
+      }
+    }
+  },
+  "evaluations": {
+    "408_record": {
+      "original_report": "data/training/hex64_tool_sft_v13/eval_v13_holdout_408_report.json",
+      "corrected_data_role": "checkpoint-selection",
+      "used_for_checkpoint_selection": true,
+      "independent_test": false,
+      "interpretation": "408/408 is selection-set fit evidence, not independent generalization evidence",
+      "evidence": "inputs and order exactly equal eval.jsonl",
+      "report": {
+        "artifact_verification": "pass",
+        "verified": {
+          "report_sha256": "3252fecc3c9358c7781ef5eaf0228414b825d1127f1706e4ac5f8565c44d4c61",
+          "model_config_sha256": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670",
+          "adapter_sha256": "f62529f24a21b036f1136047e340f5cb2ea4c5d0ff4349f6237304689c94f4f1",
+          "evaluation_data_sha256": "9638b05a923aade595247057aaa0e27a4891450f2050e9b3bebc5ac9f849f921",
+          "details_sha256": "e67e0efa33d8e7b08079630e13a347e81eaf6341d4410c85b8366351aa668275"
+        },
+        "recorded_evaluator_sha256": "d83ee559d76a58b2a744989c867c85540745553e313c3bb2c2985997dcfd011c",
+        "evaluator_hash_matches_current": false,
+        "details_match_declared_data": true
+      }
+    },
+    "20_record": {
+      "original_report": "data/training/hex64_tool_sft_v13/eval_v13_strict_20_report.json",
+      "corrected_data_role": "independent-test",
+      "used_for_checkpoint_selection": false,
+      "independent_test": true,
+      "interpretation": "20/20 independent exact-input and declared-template-family test evidence",
+      "evidence": "test inputs and declared manual-independent template families are disjoint from train and checkpoint-selection",
+      "report": {
+        "artifact_verification": "pass",
+        "verified": {
+          "report_sha256": "3db39d5ec40899db2dc3b065989dadd9cf5043c5858371cababd530226cc9706",
+          "model_config_sha256": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670",
+          "adapter_sha256": "f62529f24a21b036f1136047e340f5cb2ea4c5d0ff4349f6237304689c94f4f1",
+          "evaluation_data_sha256": "10b4cfb050f37d74ea0feee065f822975d2ee5bbe26276e02afdc1b30a2e3fc4",
+          "details_sha256": "0de0d381cb5c39a061f5cc0db951b6345230ddb19306ca910d51a5064a311234"
+        },
+        "recorded_evaluator_sha256": "d83ee559d76a58b2a744989c867c85540745553e313c3bb2c2985997dcfd011c",
+        "evaluator_hash_matches_current": false,
+        "details_match_declared_data": true
+      }
+    }
+  },
+  "limitations": [
+    "No model inference or training was rerun.",
+    "The 408-record evaluator hash is historical and does not match the current role-gated evaluator.",
+    "Independent-test template families are explicitly declared in a sidecar added after training; original test inputs and source hash are unchanged."
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "schema": "hexlang.tool-sft-data/2.1",
+  "created_at": "2026-11-30T04:37:05.469300+00:00",
+  "seed": 42,
+  "eval_ratio": 0.1,
+  "git_commit": "b76ff9d648cd2617363b63521294d8e41a716b77",
+  "code_sha256": "40a4ab0dbd97c3fa4787e997c20531df6d66ea3c69c7faff892c31f593ba02af",
+  "encoder_sha256": "57b22bac1d87ecc22cb0b1b3dd3bc6a9abda9ca99cb9fe609a178637e81db23d",
+  "source_sha256": {
+    "expand_data": "c239bd60008b8818c90750911137db04d01614336131cba0f3053a4d3df400a1",
+    "hexagrams": "76aaab352b5844a7e8fb1f249ff1b99dee71ffa60b1f9e38d6b975cc03f5f120",
+    "hex64_full": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae"
+  },
+  "test_source": "data/test_hex64.jsonl",
+  "test_source_sha256": "b557889dabb96f9eed9f9292e56f906172178005c9f29868e50856a2e6dc4a80",
+  "test_metadata": "data\\test_hex64.roles.jsonl",
+  "test_metadata_sha256": "ef548403b3a72404a743f527c34631c7229f3674638a200938e87263bab70708",
+  "files": {
+    "train": {
+      "role": "train",
+      "path": "train.jsonl",
+      "sha256": "bc18189e552aa6ad99b7206767fc819f773c924bf6c4577a3e7228fe83c18da1"
+    },
+    "checkpoint-selection": {
+      "role": "checkpoint-selection",
+      "path": "eval.jsonl",
+      "sha256": "54ade7c95c4678ef6abb52dc743953b0eeadb8974b756b72d8338fd84484af64"
+    },
+    "independent-test": {
+      "role": "independent-test",
+      "path": "test_hex64_engine.jsonl",
+      "sha256": "03bf34f8a762c7bc0c29fc7bc3e4f32215912c60396f41f12eb7cd0ccd5ebe4d"
+    }
+  },
+  "migration": {
+    "source_schema": "hexlang.tool-sft-data/2.0",
+    "source_manifest": "../hex64_tool_sft_v13/manifest.json",
+    "source_manifest_sha256": "ba7ad1ba630a84575be0bd8316f16e693445c1929d5ac3bb248201a459a5407e",
+    "record_transform": "add_role_and_template_metadata_only",
+    "files": {
+      "train": {
+        "source_path": "../hex64_tool_sft_v13/train.jsonl",
+        "source_sha256": "7557f8d22c4d3a06bf3fc26a71cf69ddaa9f7cfbdcb52702b1c157e6008bb03b"
+      },
+      "checkpoint-selection": {
+        "source_path": "../hex64_tool_sft_v13/eval.jsonl",
+        "source_sha256": "12f6366c1dc46b93d1ca392e29eff73fa7e0b832fcae67c74baf4343a42d6e8f"
+      },
+      "independent-test": {
+        "source_path": "../hex64_tool_sft_v13/test_hex64_engine.jsonl",
+        "source_sha256": "10b4cfb050f37d74ea0feee065f822975d2ee5bbe26276e02afdc1b30a2e3fc4"
+      }
+    }
+  },
+  "quality": {
+    "status": "pass",
+    "prompt_count": 6104,
+    "train_count": 5696,
+    "eval_count": 408,
+    "fidelity_count": 3200,
+    "eval_test_count": 20,
+    "prompt_leak_count": 0,
+    "record_error_count": 0,
+    "group_overlap_count": 0,
+    "template_body_overlap_count": 0,
+    "eval_scene_count": 10,
+    "missing_eval_scenes": [],
+    "role_isolation": {
+      "status": "pass",
+      "roles": {
+        "train": {
+          "count": 5696,
+          "template_count": 60
+        },
+        "checkpoint-selection": {
+          "count": 408,
+          "template_count": 10
+        },
+        "independent-test": {
+          "count": 20,
+          "template_count": 4
+        }
+      },
+      "pairs": {
+        "train--checkpoint-selection": {
+          "exact_input_overlap_count": 0,
+          "template_overlap_count": 0
+        },
+        "train--independent-test": {
+          "exact_input_overlap_count": 0,
+          "template_overlap_count": 0
+        },
+        "checkpoint-selection--independent-test": {
+          "exact_input_overlap_count": 0,
+          "template_overlap_count": 0
+        }
+      }
+    },
+    "gold_source": "Hex64Encoder"
+  }
+}

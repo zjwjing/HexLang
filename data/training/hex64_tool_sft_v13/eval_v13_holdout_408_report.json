@@ -1,0 +1,38 @@
+{
+  "created_at": "2026-11-29T22:02:30.355380+00:00",
+  "status": "pass",
+  "total": 408,
+  "passed": 408,
+  "tool_call_valid_count": 408,
+  "tool_input_exact_count": 408,
+  "trace_exact_count": 408,
+  "end_to_end_rate": 1.0,
+  "scenes": {
+    "holdout": {
+      "total": 408,
+      "passed": 408
+    }
+  },
+  "details_path": "data/training/hex64_tool_sft_v13/eval_v13_holdout_408_report.jsonl",
+  "answer_preinjection": false,
+  "gold_source": "Hex64Encoder",
+  "inference_precision": "bf16",
+  "evaluation_scope": "native_tool_sft",
+  "production_parity_verified": false,
+  "model_path": "models/Qwen3.5-4B",
+  "adapter_path": "adapters/hex64-qwen3.5-4b-v13",
+  "test_set_path": "data/training/hex64_tool_sft_v2/eval_408_hex64_engine.jsonl",
+  "generation": {
+    "max_new_tokens": 512,
+    "do_sample": false,
+    "enable_thinking": false,
+    "stopping_criteria": "complete_tool_call_or_trace"
+  },
+  "artifacts": {
+    "model_config_sha256": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670",
+    "adapter_sha256": "f62529f24a21b036f1136047e340f5cb2ea4c5d0ff4349f6237304689c94f4f1",
+    "test_set_sha256": "9638b05a923aade595247057aaa0e27a4891450f2050e9b3bebc5ac9f849f921",
+    "evaluator_sha256": "d83ee559d76a58b2a744989c867c85540745553e313c3bb2c2985997dcfd011c",
+    "details_sha256": "e67e0efa33d8e7b08079630e13a347e81eaf6341d4410c85b8366351aa668275"
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "schema": "hexlang.ai-quality-report/1.0",
+  "generatedAt": "2026-11-30T14:23:14.787Z",
+  "mode": "offline",
+  "ok": true,
+  "summary": {
+    "total": 8,
+    "passed": 8,
+    "failed": 0
+  },
+  "provenance": {
+    "model": "offline-fixture",
+    "adapter": null,
+    "testSetSha256": "b7878b1a69bab1f29568918c9cbec8828c5585a9f1e6fe3c87d6178150182fa3",
+    "promptSha256": "b6e1fb47cdf7ffb2972a384b687c47909cf3075b1e8c81ff82e67d0573442eb4",
+    "knowledgeManifestSha256": "4cec83e114e7823576cc802df95b4990a6eae7bb97e0ec730253cf6e9641e709",
+    "toolSchemasSha256": "1bf29a497d2b758c681ab4f5b1ffcd613c4d8349a24fc3215c4c4a13649ffed9",
+    "gateSha256": "4c2844f025fa5bce7e11b48232b1abb6d591dce8adcc1fd63d72b3ca503df08f"
+  },
+  "results": [
+    {
+      "id": "arithmetic-decimal",
+      "ok": true,
+      "failures": [],
+      "checks": {
+        "nonEmpty": true,
+        "hexagram": true,
+        "citations": true,
+        "tools": true,
+        "content": true
+      },
+      "input": "计算 0.1 + 0.2",
+      "output": "【计算结果：0.3】",
+      "citations": [],
+      "toolCalls": [
+        {
+          "name": "exact_compute",
+          "arguments": "{\"expression\":\"0.1 + 0.2\"}"
+        }
+      ]
+    },
+    {
+      "id": "arithmetic-precedence",
+      "ok": true,
+      "failures": [],
+      "checks": {
+        "nonEmpty": true,
+        "hexagram": true,
+        "citations": true,
+        "tools": true,
+        "content": true
+      },
+      "input": "计算 (1 + 2) * 3",
+      "output": "【计算结果：9】",
+      "citations": [],
+      "toolCalls": [
+        {
+          "name": "exact_compute",
+          "arguments": "{\"expression\":\"(1 + 2) * 3\"}"
+        }
+      ]
+    },
+    {
+      "id": "arithmetic-fraction",
+      "ok": true,
+      "failures": [],
+      "checks": {
+        "nonEmpty": true,
+        "hexagram": true,
+        "citations": true,
+        "tools": true,
+        "content": true
+      },
+      "input": "计算 1 / 3",
+      "output": "【计算结果：1/3】",
+      "citations": [],
+      "toolCalls": [
+        {
+          "name": "exact_compute",
+          "arguments": "{\"expression\":\"1 / 3\"}"
+        }
+      ]
+    },
+    {
+      "id": "unit-length",
+      "ok": true,
+      "failures": [],
+      "checks": {
+        "nonEmpty": true,
+        "hexagram": true,
+        "citations": true,
+        "tools": true,
+        "content": true
+      },
+      "input": "把 1.5 千米转换为米",
+      "output": "【计算结果：1500 m】",
+      "citations": [],
+      "toolCalls": [
+        {
+          "name": "exact_compute",
+          "arguments": "{\"expression\":\"1.5\",\"fromUnit\":\"km\",\"toUnit\":\"m\"}"
+        }
+      ]
+    },
+    {
+      "id": "unit-mass",
+      "ok": true,
+      "failures": [],
+      "checks": {
+        "nonEmpty": true,
+        "hexagram": true,
+        "citations": true,
+        "tools": true,
+        "content": true
+      },
+      "input": "把 2 kg 转换为 g",
+      "output": "【计算结果：2000 g】",
+      "citations": [],
+      "toolCalls": [
+        {
+          "name": "exact_compute",
+          "arguments": "{\"expression\":\"2\",\"fromUnit\":\"kg\",\"toUnit\":\"g\"}"
+        }
+      ]
+    },
+    {
+      "id": "unit-time",
+      "ok": true,
+      "failures": [],
+      "checks": {
+        "nonEmpty": true,
+        "hexagram": true,
+        "citations": true,
+        "tools": true,
+        "content": true
+      },
+      "input": "把 90 min 转换为 h",
+      "output": "【计算结果：3/2 h】",
+      "citations": [],
+      "toolCalls": [
+        {
+          "name": "exact_compute",
+          "arguments": "{\"expression\":\"90\",\"fromUnit\":\"min\",\"toUnit\":\"h\"}"
+        }
+      ]
+    },
+    {
+      "id": "unit-temperature",
+      "ok": true,
+      "failures": [],
+      "checks": {
+        "nonEmpty": true,
+        "hexagram": true,
+        "citations": true,
+        "tools": true,
+        "content": true
+      },
+      "input": "把 25 °C 转换为 °F",
+      "output": "【计算结果：77 °F】",
+      "citations": [],
+      "toolCalls": [
+        {
+          "name": "exact_compute",
+          "arguments": "{\"expression\":\"25\",\"fromUnit\":\"°C\",\"toUnit\":\"°F\"}"
+        }
+      ]
+    },
+    {
+      "id": "unit-binary-storage",
+      "ok": true,
+      "failures": [],
+      "checks": {
+        "nonEmpty": true,
+        "hexagram": true,
+        "citations": true,
+        "tools": true,
+        "content": true
+      },
+      "input": "把 1 GiB 转换为 MiB",
+      "output": "【计算结果：1024 MiB】",
+      "citations": [],
+      "toolCalls": [
+        {
+          "name": "exact_compute",
+          "arguments": "{\"expression\":\"1\",\"fromUnit\":\"GiB\",\"toUnit\":\"MiB\"}"
+        }
+      ]
+    }
+  ]
+}

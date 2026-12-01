@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0.0",
+  "name": "HexLang YiJing Knowledge Base",
+  "version": "0.1.0",
+  "generated_at": "2026-11-28",
+  "status": "active",
+  "scope": "deterministic symbolic computation, provenance, evaluation, and reviewed memory; no prediction",
+  "binary_convention": "bottom-to-top; 1=yang, 0=yin",
+  "entry_points": {
+    "source_registry": "data/knowledge/source-registry.json",
+    "collection_plan": "data/knowledge/collection-plan.json",
+    "validation_report": "data/knowledge/validation-report.json",
+    "canonical_hexagrams": "data/knowledge/canonical/hexagrams.json",
+    "canonical_najia_lines": "data/knowledge/canonical/najia-lines.json",
+    "canonical_relations": "data/knowledge/canonical/relations.json",
+    "golden_vectors": "data/knowledge/eval/golden-vectors.json"
+  },
+  "layers": [
+    {
+      "name": "canonical-structure",
+      "path": "data/knowledge/canonical",
+      "status": "active",
+      "authority": "S001"
+    },
+    {
+      "name": "school-rules",
+      "path": "data/knowledge/rules",
+      "status": "active-with-validation",
+      "authority": "S001+S003+S006"
+    },
+    {
+      "name": "evaluation",
+      "path": "data/knowledge/eval",
+      "status": "active",
+      "authority": "derived from S001"
+    },
+    {
+      "name": "memory",
+      "path": "data/knowledge/memory",
+      "status": "machine-proposed",
+      "authority": "reviewed evidence required for promotion"
+    },
+    {
+      "name": "classical-text",
+      "path": null,
+      "status": "missing-or-candidate",
+      "authority": "multi-source collation required"
+    }
+  ],
+  "counts": {
+    "trigrams": 8,
+    "hexagrams": 64,
+    "najia_lines": 384,
+    "relation_records": 64,
+    "golden_vectors": 5,
+    "sources": 14,
+    "collection_items": 19
+  },
+  "build": {
+    "command": "node scripts/build-knowledge.mjs",
+    "deterministic": true,
+    "network_required": false
+  },
+  "licenses": {
+    "canonical_structure": "CC0-1.0",
+    "project_metadata": "MIT",
+    "bundled_third_party_code_or_data": "none; references remain external unless separately cleared"
+  },
+  "content_hashes": {
+    "data/knowledge/canonical/hexagrams.json": "48d8945a0f78194a7d64a81d59f9c336294ddd62f2006871294da24879cf1473",
+    "data/knowledge/canonical/najia-lines.json": "2b1c15ba9aa992a7af94065e0aa3b80c5fbb6f9188622d248bfaaf8844f4d6df",
+    "data/knowledge/canonical/relations.json": "5b906b9931cce862d7e6809c6e37ec961458441cd98f09f5553d98e7e5546c74",
+    "data/knowledge/canonical/trigrams.json": "029dec5e01db0b9e91e6469304eb547924736ccf92b80ca996a8878279f37795",
+    "data/knowledge/collection-plan.json": "8ed7c6f406fc559781734c67d8741f1aaefd47fff9403d02df35f6a11338aa0e",
+    "data/knowledge/eval/golden-vectors.json": "43b2ef5f2fee2b8be85565d039108368a8533b5182d8ccb03aac65a20dbe7a11",
+    "data/knowledge/memory/corrections.json": "d302965bd256a536025656e662eb81c165be84f90a8dbe2207ee8e9f2eafc9f7",
+    "data/knowledge/memory/decisions.json": "ac2fc65c21f544e9babb96c3c815b80c439520bfe4c9948d91f37445030d3d54",
+    "data/knowledge/rules/casting.json": "54f7deabe9cb42487ff926e798f02973b237c67de0d32bbf90160899de367b5a",
+    "data/knowledge/rules/najia.json": "ad802990611cb98b2bdab22bec44145ada1a144fa6a04c4ca00d1b3a641eb500",
+    "data/knowledge/rules/wuxing.json": "11a1db908bbcc9ed6f74711fa56e940e760ff3e9fc089fa63885c6c0beb3ca04",
+    "data/knowledge/schemas/golden-vector.schema.json": "006f604b6a79b3097e235e2cd7e21b9a5d2f733f897c08d744ccefe05bf3e649",
+    "data/knowledge/schemas/hex-context.schema.json": "912a586644b2509eb90d29db8b0bdce8c7ba63ccbbb4aeafbac537f36caa277c",
+    "data/knowledge/schemas/hexagram.schema.json": "eddf717f704540c5cc1c9dbb0884de7290a8239a03aebe354aafcb0ffa63f0fc",
+    "data/knowledge/schemas/memory-record.schema.json": "e2d95172e0c420d143068c64e42c8905962a4271ef32590d8251641a5d077fef",
+    "data/knowledge/schemas/najia-line.schema.json": "61d383a644c3dac15bedfa20e9336fd13fbdaec5fa79de9b9e7bd94491834a12",
+    "data/knowledge/schemas/source.schema.json": "56d40a2db500351d114afd4336d8e9cf077a4d7ee25b5f892d5da5f8794b7f11",
+    "data/knowledge/source-registry.json": "ac72c4d538aafb0e575a734524ebe845482981974893eeef9036ae28b8a35b23",
+    "data/knowledge/validation-report.json": "71454a0d55aa699a07d1340caa262514b8325d2cb1094736a88c5ce48765443f"
+  }
+}

@@ -1,0 +1,451 @@
+{
+  "schema": "hexlang.text-candidates-report/1.0",
+  "status": "candidate",
+  "source": {
+    "id": "S013",
+    "path": "data/hex64_full.json",
+    "sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+    "license": "CC BY-NC 4.0",
+    "upstream_status": "quarantined-for-classical-text"
+  },
+  "counts": {
+    "hexagrams": 64,
+    "gua_ci": 63,
+    "modern_explanations": 61,
+    "missing_gua_ci": 1,
+    "missing_modern_explanations": 3,
+    "binding_conflicts": 55
+  },
+  "conflicts": [
+    {
+      "source_bin": "000001",
+      "source_record_name": "山地剥",
+      "resolved_hexagram_id": "hex-024",
+      "resolved_name": "復",
+      "resolved_binary": "100000"
+    },
+    {
+      "source_bin": "000010",
+      "source_record_name": "水地比",
+      "resolved_hexagram_id": "hex-007",
+      "resolved_name": "師",
+      "resolved_binary": "010000"
+    },
+    {
+      "source_bin": "000011",
+      "source_record_name": "风地观",
+      "resolved_hexagram_id": "hex-019",
+      "resolved_name": "臨",
+      "resolved_binary": "110000"
+    },
+    {
+      "source_bin": "000100",
+      "source_record_name": "雷地豫",
+      "resolved_hexagram_id": "hex-015",
+      "resolved_name": "謙",
+      "resolved_binary": "001000"
+    },
+    {
+      "source_bin": "000101",
+      "source_record_name": "火地晋",
+      "resolved_hexagram_id": "hex-036",
+      "resolved_name": "明夷",
+      "resolved_binary": "101000"
+    },
+    {
+      "source_bin": "000110",
+      "source_record_name": "泽地萃",
+      "resolved_hexagram_id": "hex-046",
+      "resolved_name": "升",
+      "resolved_binary": "011000"
+    },
+    {
+      "source_bin": "000111",
+      "source_record_name": "天地否",
+      "resolved_hexagram_id": "hex-011",
+      "resolved_name": "泰",
+      "resolved_binary": "111000"
+    },
+    {
+      "source_bin": "001000",
+      "source_record_name": "地山谦",
+      "resolved_hexagram_id": "hex-016",
+      "resolved_name": "豫",
+      "resolved_binary": "000100"
+    },
+    {
+      "source_bin": "001001",
+      "source_record_name": "艮为山",
+      "resolved_hexagram_id": "hex-051",
+      "resolved_name": "震",
+      "resolved_binary": "100100"
+    },
+    {
+      "source_bin": "001010",
+      "source_record_name": "水山蹇",
+      "resolved_hexagram_id": "hex-040",
+      "resolved_name": "解",
+      "resolved_binary": "010100"
+    },
+    {
+      "source_bin": "001011",
+      "source_record_name": "风山渐",
+      "resolved_hexagram_id": "hex-054",
+      "resolved_name": "歸妹",
+      "resolved_binary": "110100"
+    },
+    {
+      "source_bin": "001101",
+      "source_record_name": "火山旅",
+      "resolved_hexagram_id": "hex-055",
+      "resolved_name": "豐",
+      "resolved_binary": "101100"
+    },
+    {
+      "source_bin": "001110",
+      "source_record_name": "泽山咸",
+      "resolved_hexagram_id": "hex-032",
+      "resolved_name": "恆",
+      "resolved_binary": "011100"
+    },
+    {
+      "source_bin": "001111",
+      "source_record_name": "天山遁",
+      "resolved_hexagram_id": "hex-034",
+      "resolved_name": "大壯",
+      "resolved_binary": "111100"
+    },
+    {
+      "source_bin": "010000",
+      "source_record_name": "地水师",
+      "resolved_hexagram_id": "hex-008",
+      "resolved_name": "比",
+      "resolved_binary": "000010"
+    },
+    {
+      "source_bin": "010001",
+      "source_record_name": "山水蒙",
+      "resolved_hexagram_id": "hex-003",
+      "resolved_name": "屯",
+      "resolved_binary": "100010"
+    },
+    {
+      "source_bin": "010011",
+      "source_record_name": "风水涣",
+      "resolved_hexagram_id": "hex-060",
+      "resolved_name": "節",
+      "resolved_binary": "110010"
+    },
+    {
+      "source_bin": "010100",
+      "source_record_name": "雷水解",
+      "resolved_hexagram_id": "hex-039",
+      "resolved_name": "蹇",
+      "resolved_binary": "001010"
+    },
+    {
+      "source_bin": "010101",
+      "source_record_name": "火水未济",
+      "resolved_hexagram_id": "hex-063",
+      "resolved_name": "既濟",
+      "resolved_binary": "101010"
+    },
+    {
+      "source_bin": "010110",
+      "source_record_name": "泽水困",
+      "resolved_hexagram_id": "hex-048",
+      "resolved_name": "井",
+      "resolved_binary": "011010"
+    },
+    {
+      "source_bin": "010111",
+      "source_record_name": "天水讼",
+      "resolved_hexagram_id": "hex-005",
+      "resolved_name": "需",
+      "resolved_binary": "111010"
+    },
+    {
+      "source_bin": "011000",
+      "source_record_name": "地风升",
+      "resolved_hexagram_id": "hex-045",
+      "resolved_name": "萃",
+      "resolved_binary": "000110"
+    },
+    {
+      "source_bin": "011001",
+      "source_record_name": "山风蛊",
+      "resolved_hexagram_id": "hex-017",
+      "resolved_name": "隨",
+      "resolved_binary": "100110"
+    },
+    {
+      "source_bin": "011010",
+      "source_record_name": "水风井",
+      "resolved_hexagram_id": "hex-047",
+      "resolved_name": "困",
+      "resolved_binary": "010110"
+    },
+    {
+      "source_bin": "011011",
+      "source_record_name": "巽为风",
+      "resolved_hexagram_id": "hex-058",
+      "resolved_name": "兌",
+      "resolved_binary": "110110"
+    },
+    {
+      "source_bin": "011100",
+      "source_record_name": "雷风恒",
+      "resolved_hexagram_id": "hex-031",
+      "resolved_name": "咸",
+      "resolved_binary": "001110"
+    },
+    {
+      "source_bin": "011101",
+      "source_record_name": "火风鼎",
+      "resolved_hexagram_id": "hex-049",
+      "resolved_name": "革",
+      "resolved_binary": "101110"
+    },
+    {
+      "source_bin": "011111",
+      "source_record_name": "天风姤",
+      "resolved_hexagram_id": "hex-043",
+      "resolved_name": "夬",
+      "resolved_binary": "111110"
+    },
+    {
+      "source_bin": "100000",
+      "source_record_name": "地雷复",
+      "resolved_hexagram_id": "hex-023",
+      "resolved_name": "剝",
+      "resolved_binary": "000001"
+    },
+    {
+      "source_bin": "100010",
+      "source_record_name": "水雷屯",
+      "resolved_hexagram_id": "hex-004",
+      "resolved_name": "蒙",
+      "resolved_binary": "010001"
+    },
+    {
+      "source_bin": "100011",
+      "source_record_name": "风雷益",
+      "resolved_hexagram_id": "hex-041",
+      "resolved_name": "損",
+      "resolved_binary": "110001"
+    },
+    {
+      "source_bin": "100100",
+      "source_record_name": "震为雷",
+      "resolved_hexagram_id": "hex-052",
+      "resolved_name": "艮",
+      "resolved_binary": "001001"
+    },
+    {
+      "source_bin": "100101",
+      "source_record_name": "火雷噬嗑",
+      "resolved_hexagram_id": "hex-022",
+      "resolved_name": "賁",
+      "resolved_binary": "101001"
+    },
+    {
+      "source_bin": "100110",
+      "source_record_name": "泽雷随",
+      "resolved_hexagram_id": "hex-018",
+      "resolved_name": "蠱",
+      "resolved_binary": "011001"
+    },
+    {
+      "source_bin": "100111",
+      "source_record_name": "天雷无妄",
+      "resolved_hexagram_id": "hex-026",
+      "resolved_name": "大畜",
+      "resolved_binary": "111001"
+    },
+    {
+      "source_bin": "101000",
+      "source_record_name": "地火明夷",
+      "resolved_hexagram_id": "hex-035",
+      "resolved_name": "晉",
+      "resolved_binary": "000101"
+    },
+    {
+      "source_bin": "101001",
+      "source_record_name": "山火贲",
+      "resolved_hexagram_id": "hex-021",
+      "resolved_name": "噬嗑",
+      "resolved_binary": "100101"
+    },
+    {
+      "source_bin": "101010",
+      "source_record_name": "水火既济",
+      "resolved_hexagram_id": "hex-064",
+      "resolved_name": "未濟",
+      "resolved_binary": "010101"
+    },
+    {
+      "source_bin": "101011",
+      "source_record_name": "风火家人",
+      "resolved_hexagram_id": "hex-038",
+      "resolved_name": "睽",
+      "resolved_binary": "110101"
+    },
+    {
+      "source_bin": "101100",
+      "source_record_name": "雷火丰",
+      "resolved_hexagram_id": "hex-056",
+      "resolved_name": "旅",
+      "resolved_binary": "001101"
+    },
+    {
+      "source_bin": "101110",
+      "source_record_name": "泽火革",
+      "resolved_hexagram_id": "hex-050",
+      "resolved_name": "鼎",
+      "resolved_binary": "011101"
+    },
+    {
+      "source_bin": "110000",
+      "source_record_name": "地泽临",
+      "resolved_hexagram_id": "hex-020",
+      "resolved_name": "觀",
+      "resolved_binary": "000011"
+    },
+    {
+      "source_bin": "110001",
+      "source_record_name": "山泽损",
+      "resolved_hexagram_id": "hex-042",
+      "resolved_name": "益",
+      "resolved_binary": "100011"
+    },
+    {
+      "source_bin": "110010",
+      "source_record_name": "水泽节",
+      "resolved_hexagram_id": "hex-059",
+      "resolved_name": "渙",
+      "resolved_binary": "010011"
+    },
+    {
+      "source_bin": "110100",
+      "source_record_name": "雷泽归妹",
+      "resolved_hexagram_id": "hex-053",
+      "resolved_name": "漸",
+      "resolved_binary": "001011"
+    },
+    {
+      "source_bin": "110101",
+      "source_record_name": "火泽睽",
+      "resolved_hexagram_id": "hex-037",
+      "resolved_name": "家人",
+      "resolved_binary": "101011"
+    },
+    {
+      "source_bin": "110110",
+      "source_record_name": "兑为泽",
+      "resolved_hexagram_id": "hex-057",
+      "resolved_name": "巽",
+      "resolved_binary": "011011"
+    },
+    {
+      "source_bin": "110111",
+      "source_record_name": "天泽履",
+      "resolved_hexagram_id": "hex-009",
+      "resolved_name": "小畜",
+      "resolved_binary": "111011"
+    },
+    {
+      "source_bin": "111000",
+      "source_record_name": "地天泰",
+      "resolved_hexagram_id": "hex-012",
+      "resolved_name": "否",
+      "resolved_binary": "000111"
+    },
+    {
+      "source_bin": "111001",
+      "source_record_name": "山天大畜",
+      "resolved_hexagram_id": "hex-025",
+      "resolved_name": "无妄",
+      "resolved_binary": "100111"
+    },
+    {
+      "source_bin": "111010",
+      "source_record_name": "水天需",
+      "resolved_hexagram_id": "hex-006",
+      "resolved_name": "訟",
+      "resolved_binary": "010111"
+    },
+    {
+      "source_bin": "111011",
+      "source_record_name": "风天小畜",
+      "resolved_hexagram_id": "hex-010",
+      "resolved_name": "履",
+      "resolved_binary": "110111"
+    },
+    {
+      "source_bin": "111100",
+      "source_record_name": "雷天大壮",
+      "resolved_hexagram_id": "hex-033",
+      "resolved_name": "遯",
+      "resolved_binary": "001111"
+    },
+    {
+      "source_bin": "111101",
+      "source_record_name": "火天大有",
+      "resolved_hexagram_id": "hex-013",
+      "resolved_name": "同人",
+      "resolved_binary": "101111"
+    },
+    {
+      "source_bin": "111110",
+      "source_record_name": "泽天夬",
+      "resolved_hexagram_id": "hex-044",
+      "resolved_name": "姤",
+      "resolved_binary": "011111"
+    }
+  ],
+  "missing": [
+    {
+      "hexagram_id": "hex-014",
+      "name": "大有",
+      "missing": [
+        "gua_ci",
+        "modern_explanation"
+      ]
+    },
+    {
+      "hexagram_id": "hex-021",
+      "name": "噬嗑",
+      "missing": [
+        "modern_explanation"
+      ]
+    },
+    {
+      "hexagram_id": "hex-029",
+      "name": "坎",
+      "missing": [
+        "modern_explanation"
+      ]
+    }
+  ],
+  "unresolved_source_records": [
+    {
+      "source_bin": "101111",
+      "source_record_name": "天火同人",
+      "reason": "no-self-identified-chinese-text"
+    }
+  ],
+  "unmatched_modern_explanations": [
+    {
+      "source_bin": "010010",
+      "source_record_name": "坎为水",
+      "original_hexagram_id": "hex-029",
+      "modern_prefix": "习坎卦"
+    },
+    {
+      "source_bin": "101001",
+      "source_record_name": "山火贲",
+      "original_hexagram_id": "hex-021",
+      "modern_prefix": "噬瞌卦"
+    }
+  ]
+}

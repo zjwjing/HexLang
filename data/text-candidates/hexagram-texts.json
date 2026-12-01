@@ -1,0 +1,1851 @@
+{
+  "schema": "hexlang.text-candidates/1.0",
+  "status": "candidate",
+  "notice": "Quarantined-source candidates only; not canonical knowledge and not approved for RAG or prediction.",
+  "source": {
+    "id": "S013",
+    "path": "data/hex64_full.json",
+    "sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+    "license": "CC BY-NC 4.0",
+    "upstream_status": "quarantined-for-classical-text"
+  },
+  "canonical": {
+    "path": "data/knowledge/canonical/hexagrams.json",
+    "sha256": "48d8945a0f78194a7d64a81d59f9c336294ddd62f2006871294da24879cf1473"
+  },
+  "review_baseline": {
+    "path": "data/text-candidates/review-baseline.json",
+    "sha256": "b266cb35891d798af196249c23062053c5bd07b019fbb4f1c9cd1dd69021d979",
+    "status": "reviewed"
+  },
+  "counts": {
+    "hexagrams": 64,
+    "gua_ci": 63,
+    "modern_explanations": 61,
+    "missing_gua_ci": 1,
+    "missing_modern_explanations": 3,
+    "binding_conflicts": 55
+  },
+  "hexagrams": [
+    {
+      "hexagram_id": "hex-001",
+      "king_wen": 1,
+      "name": "乾",
+      "binary": "111111",
+      "gua_ci": {
+        "text": "乾乾。元，亨，利，贞。象曰：天行健，君子以自强不息。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "modern_explanation": {
+        "text": "乾卦：大吉大利，吉利的贞卜。《象辞》说：天道刚健，运行不已。君子观此卦象，从而以天为法，自强不息。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "source_binding": {
+        "source_bin": "111111",
+        "source_record_name": "乾为天",
+        "conflicts_with_binary": false
+      }
+    },
+    {
+      "hexagram_id": "hex-002",
+      "king_wen": 2,
+      "name": "坤",
+      "binary": "000000",
+      "gua_ci": {
+        "text": "坤坤。元，亨，利牝马之贞。君子有攸往，先迷后得主。利西南得朋，东北丧朋。安贞，吉。象曰：地势坤，君子以厚德载物。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "modern_explanation": {
+        "text": "坤卦：大吉大利。占问雌马得到吉兆。君子前去旅行，先迷失路途，后来找到主人，吉利。西南行获得财物，东北行丧失财物。占问定居，得到吉兆。《象辞》说：大地的形势平铺舒展，顺承天道。君子观此卦象，取法于地，以深厚的德行来承担重大的责任。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "source_binding": {
+        "source_bin": "000000",
+        "source_record_name": "坤为地",
+        "conflicts_with_binary": false
+      }
+    },
+    {
+      "hexagram_id": "hex-003",
+      "king_wen": 3,
+      "name": "屯",
+      "binary": "100010",
+      "gua_ci": {
+        "text": "屯屯。元，亨，利，贞。勿用，有攸往，利建侯。象曰：云，雷，屯；君子以经纶。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "modern_explanation": {
+        "text": "屯卦。大吉大利，吉利的占卜。不利于出门。有利于建国封侯。《象辞》说：屯的上卦为坎，坎为云，下卦为震，震为雷。云行于上，雷动于下，是屯卦的卦象。君子观此卦象，取法于云雷，用云的恩泽，雷的威严来治理国事。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "source_binding": {
+        "source_bin": "010001",
+        "source_record_name": "山水蒙",
+        "conflicts_with_binary": true
+      }
+    },
+    {
+      "hexagram_id": "hex-004",
+      "king_wen": 4,
+      "name": "蒙",
+      "binary": "010001",
+      "gua_ci": {
+        "text": "蒙蒙。亨。匪我求童蒙，童蒙求我。初筮告，再三渎，渎则不告。利贞。象曰：山下出泉，蒙。君子以果行育德。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "modern_explanation": {
+        "text": "蒙卦：通泰。不是我有求于幼稚愚昧的人，而是幼稚愚昧的人有求于我。第一次占筮，神灵告诉了他。轻慢不敬的再三占筮，轻慢不敬的占筮，神灵就不会告诉他。但还是吉利的卜问。《象辞》说：上卦为艮，象征山；下卦为坎，象征泉。山下有泉，泉水喷涌而出，这是蒙卦的卦象。君子观此卦象，取法于一往无前的山泉，从而以果敢坚毅的行动来培养自身的品德。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "source_binding": {
+        "source_bin": "100010",
+        "source_record_name": "水雷屯",
+        "conflicts_with_binary": true
+      }
+    },
+    {
+      "hexagram_id": "hex-005",
+      "king_wen": 5,
+      "name": "需",
+      "binary": "111010",
+      "gua_ci": {
+        "text": "需需。有孚，光亨，贞吉。利涉大川。象曰：云上于天，需；君子以饮食宴乐。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "modern_explanation": {
+        "text": "需卦：抓到俘虏。大吉大利，吉利的卜问。有利于涉水渡河。《象辞》说：需的上卦为坎，表示云；下卦为乾，表示天。云浮聚于天上，待时降雨是需卦的卦象。君子观此卦象，可以宴饮安乐，待时而动。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "source_binding": {
+        "source_bin": "010111",
+        "source_record_name": "天水讼",
+        "conflicts_with_binary": true
+      }
+    },
+    {
+      "hexagram_id": "hex-006",
+      "king_wen": 6,
+      "name": "訟",
+      "binary": "010111",
+      "gua_ci": {
+        "text": "讼讼。有孚，窒惕，中吉，终凶。利见大人，不利涉大川。象曰：天与水违行，讼。君子以做事谋始。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "modern_explanation": {
+        "text": "讼卦：虽有利可图(获得俘虏)，但要警惕戒惧。其事中间吉利，后来凶险。占筮得此爻，有利于会见贵族王公，不利于涉水渡河。《象辞》说：上卦为乾，乾为天；下卦为坎，坎为水，天水隔绝，流向相背，事理乖舛，这是讼卦的卦象。君子观此卦象，以杜绝争讼为意，从而在谋事之初必须慎之又慎。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "source_binding": {
+        "source_bin": "111010",
+        "source_record_name": "水天需",
+        "conflicts_with_binary": true
+      }
+    },
+    {
+      "hexagram_id": "hex-007",
+      "king_wen": 7,
+      "name": "師",
+      "binary": "010000",
+      "gua_ci": {
+        "text": "师师。贞，丈人吉，无咎。象曰：地中有水，师。君子以容民畜众。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "modern_explanation": {
+        "text": "师卦：占问总指挥的军情，没有灾祸。《象辞》说：下卦为坎，坎为水；上卦为坤，坤为地，像“地中有水”，这是师卦的卦象。君子观此卦象，取法于容纳江河的大地，收容和畜养大众。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "source_binding": {
+        "source_bin": "000010",
+        "source_record_name": "水地比",
+        "conflicts_with_binary": true
+      }
+    },
+    {
+      "hexagram_id": "hex-008",
+      "king_wen": 8,
+      "name": "比",
+      "binary": "000010",
+      "gua_ci": {
+        "text": "比比。吉。原筮，元永贞，无咎。不宁方来，后夫凶。象曰：地上有水，比。先王以建万国，亲诸侯。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "modern_explanation": {
+        "text": "比卦：吉利。同时再卜筮，仍然大吉大利。卜问长时期的吉凶，也没有灾祸。不愿臣服的邦国来朝，迟迟不来者有难。《象辞》说：下卦为坤，上卦为坎，坤为地，坎为水，像地上有水，这是比卦的卦象。先王观此卦象，取法于水附大地，地纳江河之象，封建万国，亲近诸侯。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "source_binding": {
+        "source_bin": "010000",
+        "source_record_name": "地水师",
+        "conflicts_with_binary": true
+      }
+    },
+    {
+      "hexagram_id": "hex-009",
+      "king_wen": 9,
+      "name": "小畜",
+      "binary": "111011",
+      "gua_ci": {
+        "text": "小畜小畜。亨。密云不雨，自我西郊。象曰：风行天上，小畜。君子以懿文德。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "modern_explanation": {
+        "text": "小畜卦：吉利。在西郊一带浓云密布，但雨没有下来。《象辞》说：上卦为巽，巽为风；下卦为乾，乾为天，和风拂地，草木低昂，勃勃滋生，这是小畜的卦象。君子观此卦象，取法催发万物的和风，自励风范，推行德教。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "source_binding": {
+        "source_bin": "110111",
+        "source_record_name": "天泽履",
+        "conflicts_with_binary": true
+      }
+    },
+    {
+      "hexagram_id": "hex-010",
+      "king_wen": 10,
+      "name": "履",
+      "binary": "110111",
+      "gua_ci": {
+        "text": "履履。履虎尾，不咥人，亨。象曰：上天下泽，履。君子以辨上下，定民志。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "modern_explanation": {
+        "text": "履卦：踩着虎尾巴，老虎不咬人，吉利。《象辞》说：本卦上卦为乾，为天，下卦为兑，为泽，上天下泽，尊卑显别，这是履卦的卦象。君子观此卦象，从而分别上下尊卑，使人民循规蹈矩，安份守纪。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "source_binding": {
+        "source_bin": "111011",
+        "source_record_name": "风天小畜",
+        "conflicts_with_binary": true
+      }
+    },
+    {
+      "hexagram_id": "hex-011",
+      "king_wen": 11,
+      "name": "泰",
+      "binary": "111000",
+      "gua_ci": {
+        "text": "泰泰。小往大来，吉亨。象曰：天地交，泰。后以财（裁）成天地之道，辅相天地之宜，以左右民。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "modern_explanation": {
+        "text": "泰卦：由小而大，由微而盛，吉利，亨通。《象辞》说：天地交感，是泰卦的卦象。君子观此卦象，裁度天地运行的规律，辅助天地的造化，从而支配天下万民。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "source_binding": {
+        "source_bin": "000111",
+        "source_record_name": "天地否",
+        "conflicts_with_binary": true
+      }
+    },
+    {
+      "hexagram_id": "hex-012",
+      "king_wen": 12,
+      "name": "否",
+      "binary": "000111",
+      "gua_ci": {
+        "text": "否否。否之匪人。不利君子贞。大往小来。象曰：天地不交，否。君子以俭德辟难，不可荣以禄。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "modern_explanation": {
+        "text": "否卦：为小人所隔阂，这是不利于君子的占卜，事业也将由盛转衰。《象辞》说：天地隔阂不能交感，万物咽窒不能畅釜，这是否卦的卦象。君子观此卦象，从而在国家政治否塞之时，应思隐居不仕，以崇尚俭约来躲避灾难，不要以利禄为荣。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "source_binding": {
+        "source_bin": "111000",
+        "source_record_name": "地天泰",
+        "conflicts_with_binary": true
+      }
+    },
+    {
+      "hexagram_id": "hex-013",
+      "king_wen": 13,
+      "name": "同人",
+      "binary": "101111",
+      "gua_ci": {
+        "text": "同人同人。同人于野，亨。利涉大川，利君子贞。象曰：天与火，同人；君子以类族辨物。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "modern_explanation": {
+        "text": "同人卦：聚众于郊外，将行大事，吉利。有利于涉水渡河，有利于君子的卜问。《象辞》说：同人之卦，上卦为乾为天为君王，下卦为离为火为臣民，上乾下离象征君王上情下达，臣民下情上达，君臣意志和同，这是同人的卦象。君子观此卦象，取法于火，明烛天地，照亮幽隐，从而去分析物类，辨明情状。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "source_binding": {
+        "source_bin": "111101",
+        "source_record_name": "火天大有",
+        "conflicts_with_binary": true
+      }
+    },
+    {
+      "hexagram_id": "hex-014",
+      "king_wen": 14,
+      "name": "大有",
+      "binary": "111101",
+      "gua_ci": null,
+      "modern_explanation": null,
+      "source_binding": null
+    },
+    {
+      "hexagram_id": "hex-015",
+      "king_wen": 15,
+      "name": "謙",
+      "binary": "001000",
+      "gua_ci": {
+        "text": "谦谦。亨，君子有终。象曰：地中有山，谦。君子以裒多益寡，称物平施。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "modern_explanation": {
+        "text": "谦卦：通泰。筮遇此卦，君子将有所成就。《象辞》说：本卦外卦为坤为地，内卦为艮为山，地中有山，内高外卑，居高不傲，这是谦卦的卦象。君子观此卦象，以谦让为怀，裁取多余昀，增益缺乏的，衡量财物的多寡而公平施予。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "source_binding": {
+        "source_bin": "000100",
+        "source_record_name": "雷地豫",
+        "conflicts_with_binary": true
+      }
+    },
+    {
+      "hexagram_id": "hex-016",
+      "king_wen": 16,
+      "name": "豫",
+      "binary": "000100",
+      "gua_ci": {
+        "text": "豫豫。利建侯行师。象曰：雷出地奋，豫。先王以作乐崇德，殷荐之上帝，以配祖考。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "modern_explanation": {
+        "text": "豫卦：有利于封侯建国，出兵打仗。《象辞》说：本卦上卦为震，震为雷，下卦为坤，坤为地。春雷轰鸣，大地震动，催发万物，这是豫卦的卦象。先王观此卦象，取法于声满大地的雷鸣，制作音乐，歌功颂德，光荣归于上帝，光荣归于祖考。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "source_binding": {
+        "source_bin": "001000",
+        "source_record_name": "地山谦",
+        "conflicts_with_binary": true
+      }
+    },
+    {
+      "hexagram_id": "hex-017",
+      "king_wen": 17,
+      "name": "隨",
+      "binary": "100110",
+      "gua_ci": {
+        "text": "随随。元亨，利贞，无咎。象曰：泽中有雷，随。君子以向晦入宴息。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "modern_explanation": {
+        "text": "随卦：大吉大利，卜得吉兆，没有灾害。《象辞》说：本卦下卦为震，震为雷，上卦为兑，兑为泽；雷入泽中，大地寒凝，万物蛰伏，是随卦的卦象。君子观此卦象，取法于随天时而沉寂的雷声，随时作息，向晚则入室休息。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "source_binding": {
+        "source_bin": "011001",
+        "source_record_name": "山风蛊",
+        "conflicts_with_binary": true
+      }
+    },
+    {
+      "hexagram_id": "hex-018",
+      "king_wen": 18,
+      "name": "蠱",
+      "binary": "011001",
+      "gua_ci": {
+        "text": "蛊蛊。元亨，利涉大川。先甲三日，后甲三日。象曰：山下有风，蛊。君子以振民育德。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "modern_explanation": {
+        "text": "蛊卦：大吉大利。利于涉水渡河，但须在甲前三日之辛日与甲后三日之丁日启程。《象辞》说：本卦上卦为艮为山，下卦为巽为风，贤人如山居于上，宣布德教施于下，所谓山下有风，这是巽卦盼卦象。君子观此卦象，取法于吹拂万物的风，从而振救万民，施行德教。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "source_binding": {
+        "source_bin": "100110",
+        "source_record_name": "泽雷随",
+        "conflicts_with_binary": true
+      }
+    },
+    {
+      "hexagram_id": "hex-019",
+      "king_wen": 19,
+      "name": "臨",
+      "binary": "110000",
+      "gua_ci": {
+        "text": "临临。元，亨，利，贞。至于八月有凶。象曰：泽上有地，临。君子以教思无穷，客保民无疆。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "modern_explanation": {
+        "text": "临卦：大吉大利，吉利的卜问。到了八月，可能有凶险。《象辞》说：本卦下卦为兑为泽，上卦为坤为地，堤岸高出大泽，河泽容于大地，这是临卦的卦象。君子观此卦象，君临天下，教化万民，覃恩极虑，保容万民，德业无疆。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "source_binding": {
+        "source_bin": "000011",
+        "source_record_name": "风地观",
+        "conflicts_with_binary": true
+      }
+    },
+    {
+      "hexagram_id": "hex-020",
+      "king_wen": 20,
+      "name": "觀",
+      "binary": "000011",
+      "gua_ci": {
+        "text": "观观。盥而不荐，有孚顒若。象曰：风行地上，观。先王以省方，观民设教。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "modern_explanation": {
+        "text": "观卦：祭祀时灌酒降神而不献人牲，因为用作祭祀的俘虏的头部肿了，不能用作祭品。《象辞》说：本卦上卦为巽为风，下卦为坤为地，风行大地吹拂万物，这是观的卦象。先王观此卦象取法于周流八方的风，从而巡视邦国，观察民情，推行教化。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "source_binding": {
+        "source_bin": "110000",
+        "source_record_name": "地泽临",
+        "conflicts_with_binary": true
+      }
+    },
+    {
+      "hexagram_id": "hex-021",
+      "king_wen": 21,
+      "name": "噬嗑",
+      "binary": "100101",
+      "gua_ci": {
+        "text": "噬嗑噬嗑。亨。利用狱。象曰：雷电噬嗑。先王以明罚敕法。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "modern_explanation": null,
+      "source_binding": {
+        "source_bin": "101001",
+        "source_record_name": "山火贲",
+        "conflicts_with_binary": true
+      }
+    },
+    {
+      "hexagram_id": "hex-022",
+      "king_wen": 22,
+      "name": "賁",
+      "binary": "101001",
+      "gua_ci": {
+        "text": "贲贲。亨。小利有攸往。象曰：山下有火，贲。君子以明庶政，无敢折狱。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "modern_explanation": {
+        "text": "贲卦：通达。有所往则有小利。《象辞》说：本卦上卦为艮为山，下卦为离为火，山下有火，火燎群山，这是贲卦的卦象。君子观此卦象，思及猛火燎山，玉石俱焚，草木皆尽，以此为戒，从而明察各项政事，不敢以威猛断狱。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "source_binding": {
+        "source_bin": "100101",
+        "source_record_name": "火雷噬嗑",
+        "conflicts_with_binary": true
+      }
+    },
+    {
+      "hexagram_id": "hex-023",
+      "king_wen": 23,
+      "name": "剝",
+      "binary": "000001",
+      "gua_ci": {
+        "text": "剥剥。不利有攸往。象曰：山附于地，剥。上以厚下，安宅。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "modern_explanation": {
+        "text": "剥卦：有所往则不利。《象辞》说：本卦上卦为艮为山，下卦为坤为地，山在地上，风雨剥蚀，这是剥卦的卦象。君子观此卦象，以山石剥落，岩角崩塌为戒，从而厚结民心，使人民安居乐业。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "source_binding": {
+        "source_bin": "100000",
+        "source_record_name": "地雷复",
+        "conflicts_with_binary": true
+      }
+    },
+    {
+      "hexagram_id": "hex-024",
+      "king_wen": 24,
+      "name": "復",
+      "binary": "100000",
+      "gua_ci": {
+        "text": "复复。亨。出入无疾，朋来无咎。反复其道，七日来复，利有攸往。象曰：雷在地中，复。先王以至日闭关，商旅不行，后不省方。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "modern_explanation": {
+        "text": "复卦：通泰。出门、居处均无疾病。有钱可赚而可以无灾祸。往返途中，七日可归。有所往则有所利。《象辞》说：本卦内卦为震为雷，外卦为坤为地，天寒地冻，雷返归地中，往而有复，依时回归，这是复卦的卦象。先王观此卦象，取法于雷，在冬至之日关闭城门，不接纳商旅，君王也不巡视邦国。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "source_binding": {
+        "source_bin": "000001",
+        "source_record_name": "山地剥",
+        "conflicts_with_binary": true
+      }
+    },
+    {
+      "hexagram_id": "hex-025",
+      "king_wen": 25,
+      "name": "无妄",
+      "binary": "100111",
+      "gua_ci": {
+        "text": "无妄无妄。元，亨，利，贞。其匪正有眚，不利有攸往。象曰：天下雷行，物与无妄。先王以茂对时，育万物。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "modern_explanation": {
+        "text": "无妄卦：嘉美通泰，卜问得吉兆。行为不正当，则有灾殃，有所往则不利。《象辞》说：本卦上卦为乾为天，下卦为震为雷，天宇之下，春雷滚动，万物萌发，孳生繁衍，这是无妄的卦象。先王观此卦象，从而奋勉努力，顺应时令，保育万物。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "source_binding": {
+        "source_bin": "111001",
+        "source_record_name": "山天大畜",
+        "conflicts_with_binary": true
+      }
+    },
+    {
+      "hexagram_id": "hex-026",
+      "king_wen": 26,
+      "name": "大畜",
+      "binary": "111001",
+      "gua_ci": {
+        "text": "大畜大畜。利贞，不家食，吉。利涉大川。象曰：天在山中，大畜。君子以多识前言往行，以畜其德。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "modern_explanation": {
+        "text": "大畜卦：吉利的贞兆。不食于家，食于朝廷，吉利。筮遇此卦，有利于涉水渡河。《象辞》说：内卦为乾为天，外卦为艮为山，太阳照耀于山中，万物摄取阳光雨露，各遂其生，这是大畜的卦象。君子观此卦象，从而广泛地了解古人的嘉言善行，来培养自己的德行。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "source_binding": {
+        "source_bin": "100111",
+        "source_record_name": "天雷无妄",
+        "conflicts_with_binary": true
+      }
+    },
+    {
+      "hexagram_id": "hex-027",
+      "king_wen": 27,
+      "name": "頤",
+      "binary": "100001",
+      "gua_ci": {
+        "text": "颐颐。贞吉。观颐，自求口实。象曰：山下有雷，颐。君子以慎言语，节饮食。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "modern_explanation": {
+        "text": "颐卦：占卜得吉兆。研究颐养之道，在于自食其力。《象辞》说：本卦上卦为艮为山，下卦为震为雷，雷出山中，万物萌发，这是颐卦的卦象。君子观此卦象，思生养之不易，从而谨慎言语，避免灾祸。节制饮食，修身养性。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "source_binding": {
+        "source_bin": "100001",
+        "source_record_name": "山雷颐",
+        "conflicts_with_binary": false
+      }
+    },
+    {
+      "hexagram_id": "hex-028",
+      "king_wen": 28,
+      "name": "大過",
+      "binary": "011110",
+      "gua_ci": {
+        "text": "大过大过。栋桡。利有攸往，亨。象曰：泽灭木，大过。君子以独立不惧，遁世无闷。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "modern_explanation": {
+        "text": "大过卦：屋粱压得弯曲了。有所往则有利，通泰。《象辞》说：本卦上卦为兑为泽，下卦为巽为木，上兑下巽，泽水淹没木舟，这是大过的卦象。君子观此卦象，以舟重则覆为戒，领悟到遭逢祸变，应守节不屈，稳居不仕，清静淡泊。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "source_binding": {
+        "source_bin": "011110",
+        "source_record_name": "泽风大过",
+        "conflicts_with_binary": false
+      }
+    },
+    {
+      "hexagram_id": "hex-029",
+      "king_wen": 29,
+      "name": "坎",
+      "binary": "010010",
+      "gua_ci": {
+        "text": "坎坎。习坎，有孚，维心亨，行有尚。象曰：水洊至，习坎。君子以常德行，习教事。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "modern_explanation": null,
+      "source_binding": {
+        "source_bin": "010010",
+        "source_record_name": "坎为水",
+        "conflicts_with_binary": false
+      }
+    },
+    {
+      "hexagram_id": "hex-030",
+      "king_wen": 30,
+      "name": "離",
+      "binary": "101101",
+      "gua_ci": {
+        "text": "离离。利贞，亨。畜牝牛，吉。象曰：明两作，离。大人以继明照四方。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "modern_explanation": {
+        "text": "离卦：吉利的占问，通泰。饲养母牛，吉利。《象辞》说：今朝太阳升，明朝太阳升，相继不停顿，这是离卦的卦象。贵族王公观此卦象，从而以源源不断的光明照临四方。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "source_binding": {
+        "source_bin": "101101",
+        "source_record_name": "离为火",
+        "conflicts_with_binary": false
+      }
+    },
+    {
+      "hexagram_id": "hex-031",
+      "king_wen": 31,
+      "name": "咸",
+      "binary": "001110",
+      "gua_ci": {
+        "text": "咸咸。亨，利贞。取女吉。象曰：山上有泽，咸。君子以虚受人。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "modern_explanation": {
+        "text": "咸卦：通达，吉利的贞卜。娶女，吉利。《象辞》说：本卦下卦为艮，艮为山，上卦为兑，兑为泽，山中有泽，山气水息，互相感应，是咸卦的卦象。君子观此卦象，取法于深邃的山谷，深广的大泽，从而虚怀若谷，以谦虚的态度，接受他人的教益。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "source_binding": {
+        "source_bin": "011100",
+        "source_record_name": "雷风恒",
+        "conflicts_with_binary": true
+      }
+    },
+    {
+      "hexagram_id": "hex-032",
+      "king_wen": 32,
+      "name": "恆",
+      "binary": "011100",
+      "gua_ci": {
+        "text": "恒恒。亨，无咎，利贞。利有攸往。象曰：雷风，恒。君子以立不易方。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "modern_explanation": {
+        "text": "恒卦：通达，没有过失，吉利的卜问。有所往则有利。《象辞》说：本卦上卦为震，震为雷，下卦为巽，巽为风，风雷荡涤，宇宙常新，这是恒卦的卦象。君子观此卦象，从而立于正道，坚守不易。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "source_binding": {
+        "source_bin": "001110",
+        "source_record_name": "泽山咸",
+        "conflicts_with_binary": true
+      }
+    },
+    {
+      "hexagram_id": "hex-033",
+      "king_wen": 33,
+      "name": "遯",
+      "binary": "001111",
+      "gua_ci": {
+        "text": "遁遁。亨。小利贞。象曰：天下有山，遁。君子以远小人，不恶而严。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "modern_explanation": {
+        "text": "遁卦：通达。小有利之占问。《象辞》说：本卦上卦为乾，乾为天，下卦为艮，艮为山，天下有山，天高山远，是遁卦的卦象。君子观此卦象，从而不用以恶报恶的方法对付小人，而是采取严厉的态度，挂冠悬笏，自甘退隐，远离小人。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "source_binding": {
+        "source_bin": "111100",
+        "source_record_name": "雷天大壮",
+        "conflicts_with_binary": true
+      }
+    },
+    {
+      "hexagram_id": "hex-034",
+      "king_wen": 34,
+      "name": "大壯",
+      "binary": "111100",
+      "gua_ci": {
+        "text": "大壮大壮。利贞。象曰：雷在天上，大壮。君子以非礼弗履。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "modern_explanation": {
+        "text": "大壮卦：吉利的卜问。《象辞》说：本卦上卦为震，震为雷，下卦为乾，乾为天，天上鸣雷是大壮的卦象。君子观此卦象，以迅雷可畏，礼法森严，从而畏威知惧，唯礼是遵。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "source_binding": {
+        "source_bin": "001111",
+        "source_record_name": "天山遁",
+        "conflicts_with_binary": true
+      }
+    },
+    {
+      "hexagram_id": "hex-035",
+      "king_wen": 35,
+      "name": "晉",
+      "binary": "000101",
+      "gua_ci": {
+        "text": "晋晋。康侯用锡马蕃庶，昼日三接。象曰：明出地上，晋。君子以自昭明德。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "modern_explanation": {
+        "text": "晋卦：康侯用成王赐予的良马来繁殖马匹，一天多次配种。《象辞》说：“本卦上卦为离，离为日；下卦为坤，坤为地。太阳照大地，万物沐光辉”，是晋卦的卦象。君子观此卦象，从而光大自身的光明之德。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "source_binding": {
+        "source_bin": "101000",
+        "source_record_name": "地火明夷",
+        "conflicts_with_binary": true
+      }
+    },
+    {
+      "hexagram_id": "hex-036",
+      "king_wen": 36,
+      "name": "明夷",
+      "binary": "101000",
+      "gua_ci": {
+        "text": "明夷明夷。利艰贞。象曰：明入地中，明夷。君子以莅众，用晦而明。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "modern_explanation": {
+        "text": "明夷卦：卜问艰难之事则利。《象辞》说：本卦内卦为离，离为日，外卦为坤，坤为地。太阳没入地中，是明夷的卦象。君子观此卦象，治民理政，不以苛察为明，而是外愚内慧，容物亲众。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "source_binding": {
+        "source_bin": "000101",
+        "source_record_name": "火地晋",
+        "conflicts_with_binary": true
+      }
+    },
+    {
+      "hexagram_id": "hex-037",
+      "king_wen": 37,
+      "name": "家人",
+      "binary": "101011",
+      "gua_ci": {
+        "text": "家人家人。利女贞。象曰：风自火出，家人。君子以言有物，而行有恒。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "modern_explanation": {
+        "text": "家人卦：卜问妇女之事吉利。《象辞》说：本卦外卦为巽，巽为风；内卦为离，离为火，内火外风，风助火势，火助风威，相辅相成，是家人的卦象。君子观此卦象，从而省悟到言辞须有内容才不致于空洞，德行须持之以恒才能充沛。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "source_binding": {
+        "source_bin": "110101",
+        "source_record_name": "火泽睽",
+        "conflicts_with_binary": true
+      }
+    },
+    {
+      "hexagram_id": "hex-038",
+      "king_wen": 38,
+      "name": "睽",
+      "binary": "110101",
+      "gua_ci": {
+        "text": "睽睽。小事吉。象曰：上火下泽，睽。君子以同而异。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "modern_explanation": {
+        "text": "睽卦：筮遇此卦，小事吉利。《象辞》说：本卦上卦为离，离为火；下卦为兑，兑为泽。上火下泽，两相乖离，是睽卦的卦象。君子观此卦象，从而综合万物之所同，分析万物之所异。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "source_binding": {
+        "source_bin": "101011",
+        "source_record_name": "风火家人",
+        "conflicts_with_binary": true
+      }
+    },
+    {
+      "hexagram_id": "hex-039",
+      "king_wen": 39,
+      "name": "蹇",
+      "binary": "001010",
+      "gua_ci": {
+        "text": "蹇蹇。利西南，不利东北。利见大人，贞吉。象曰：山上有水，蹇。君子以反身修德。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "modern_explanation": {
+        "text": "蹇卦：筮遇此卦，利西南行，不利东北行。利见贵族王公，获吉祥之兆。《象辞》说：上卦为坎，坎为水；下卦为艮，艮为山，山石磷峋，水流曲折，是蹇卦的卦象。君子观此卦象，悟行道之不易，从而反求诸己，修养德行。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "source_binding": {
+        "source_bin": "010100",
+        "source_record_name": "雷水解",
+        "conflicts_with_binary": true
+      }
+    },
+    {
+      "hexagram_id": "hex-040",
+      "king_wen": 40,
+      "name": "解",
+      "binary": "010100",
+      "gua_ci": {
+        "text": "解解。利西南。无所往，其来复吉。有攸往，夙吉。象曰：雷雨作，解。君子以赦过宥罪。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "modern_explanation": {
+        "text": "解卦：利于西南行，但是，若没有确定的目标，则不如返回，返回吉利。如果有确定的目标，则宜早行，早行吉利。《象辞》说：本卦上卦为震，震为雷；下卦为坎，坎为雨，雷雨并作，化育万物，是解卦的卦象。君子观此卦象，从而赦免过失，宽宥罪人。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "source_binding": {
+        "source_bin": "001010",
+        "source_record_name": "水山蹇",
+        "conflicts_with_binary": true
+      }
+    },
+    {
+      "hexagram_id": "hex-041",
+      "king_wen": 41,
+      "name": "損",
+      "binary": "110001",
+      "gua_ci": {
+        "text": "损损。有孚，元吉，无咎，可贞。利有攸往。曷之用？二簋可用享。象曰：山下有泽，损。君子以征忿窒欲。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "modern_explanation": {
+        "text": "损卦：筮遇此卦，将有所俘获，大吉大利，没有灾难，是称心的卜问。而且所往将获利。将有人送来两盆食物，可享口福。《象辞》说：本卦上卦为艮，艮为山；下卦为兑，兑为泽，可见山下有泽是损卦的卦象。君子观此卦象，以泽水浸蚀山脚为戒，从而制止其忿怒，杜塞其贪欲。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "source_binding": {
+        "source_bin": "100011",
+        "source_record_name": "风雷益",
+        "conflicts_with_binary": true
+      }
+    },
+    {
+      "hexagram_id": "hex-042",
+      "king_wen": 42,
+      "name": "益",
+      "binary": "100011",
+      "gua_ci": {
+        "text": "益益。利有攸往，利涉大川。象曰：风雷，益。君子以见善则迁，有过则改。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "modern_explanation": {
+        "text": "益卦：筮遇此爻，利于有所往，利于涉水渡河。《象辞》说：本卦上卦为巽，巽为风；下卦为震，震为雷，风雷激荡，是益卦的卦象。君子观此卦象，惊恐于风雷的威力，从而见善则从之，有过则改之。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "source_binding": {
+        "source_bin": "110001",
+        "source_record_name": "山泽损",
+        "conflicts_with_binary": true
+      }
+    },
+    {
+      "hexagram_id": "hex-043",
+      "king_wen": 43,
+      "name": "夬",
+      "binary": "111110",
+      "gua_ci": {
+        "text": "夬夬。扬于王庭，孚号，有厉。告自邑，不利即戎，利有攸往。象曰：泽上于天，夬。君子以施禄及下，居德则忌。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "modern_explanation": {
+        "text": "夬卦：王庭里正跳舞作乐。有人呼告：“有敌人来犯。”邑中传来命令：“出击不利，要严阵以待。”筮遇此爻，出外旅行则吉利。《象辞》说：本卦上卦为兑，兑为泽；下卦为乾，乾为天，可见泽水上涨，浇灌大地，是夬卦的卦象。君子观此卦象，从而泽惠下施，不敢居功自傲，并以此为忌。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "source_binding": {
+        "source_bin": "011111",
+        "source_record_name": "天风姤",
+        "conflicts_with_binary": true
+      }
+    },
+    {
+      "hexagram_id": "hex-044",
+      "king_wen": 44,
+      "name": "姤",
+      "binary": "011111",
+      "gua_ci": {
+        "text": "姤姤。女壮，勿用取女。象曰：天下有风，姤。后以施命诰四方。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "modern_explanation": {
+        "text": "姤卦：梦见女子受伤。筮遇此卦，不利于娶女。《象辞》说：本卦上卦为乾，乾为天；下卦为巽，巽为风，可见天下有风，是姤卦的卦象，君王观此卦象，从而效法于风之吹拂万物，施教化于天下，昭告四方。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "source_binding": {
+        "source_bin": "111110",
+        "source_record_name": "泽天夬",
+        "conflicts_with_binary": true
+      }
+    },
+    {
+      "hexagram_id": "hex-045",
+      "king_wen": 45,
+      "name": "萃",
+      "binary": "000110",
+      "gua_ci": {
+        "text": "萃萃。亨，王假有庙。利见大人，亨，利贞。用大牲吉。利有攸往。象曰：泽上于地，萃。君子以除戎器，戒不虞。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "modern_explanation": {
+        "text": "萃卦：通泰。王到宗庙举行祭祀。占得此卦，利于会见贵族王公，亨通，这是吉利的贞兆。用牛牲祭祀，也很吉利，并且出行吉利。《象辞》说：本卦上卦为兑，兑为泽；下卦为坤，坤为地。泽水淹地，是萃卦的卦象。君子观此卦象，以洪水横流，祸乱丛聚为戒，从而修治兵器，戒备意外的变乱。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "source_binding": {
+        "source_bin": "011000",
+        "source_record_name": "地风升",
+        "conflicts_with_binary": true
+      }
+    },
+    {
+      "hexagram_id": "hex-046",
+      "king_wen": 46,
+      "name": "升",
+      "binary": "011000",
+      "gua_ci": {
+        "text": "升升。元亨。用见大人，勿恤，南征吉。象曰：地中生木，升。君子以顺德，积小以高大。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "modern_explanation": {
+        "text": "升卦：非常亨通，有利于会见王公贵族，不用担忧。占得此爻，出征南方吉利。《象辞》说：本卦外卦为坤，坤为地；内卦为巽，巽为木。可见木植于地中，是升卦的卦象。君子观此卦象，从而遵循德义，加强修养，从细小起步，逐步培育崇高的品德。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "source_binding": {
+        "source_bin": "000110",
+        "source_record_name": "泽地萃",
+        "conflicts_with_binary": true
+      }
+    },
+    {
+      "hexagram_id": "hex-047",
+      "king_wen": 47,
+      "name": "困",
+      "binary": "010110",
+      "gua_ci": {
+        "text": "困困。亨，贞，大人吉，无咎。有言不信。象曰：泽无水，困。君子以致命遂志。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "modern_explanation": {
+        "text": "困卦：通泰。卜问王公贵族之事吉利，没有灾难。筮遇此爻，有罪之人无法申辩清楚。《象辞》说：本卦上卦为兑，兑为泽；下卦为坎，坎为水，水渗泽底，泽中干涸，是困卦的卦象。君子观此卦象，以处境艰难自励，穷且益坚，舍身捐命，以行其夙志。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "source_binding": {
+        "source_bin": "011010",
+        "source_record_name": "水风井",
+        "conflicts_with_binary": true
+      }
+    },
+    {
+      "hexagram_id": "hex-048",
+      "king_wen": 48,
+      "name": "井",
+      "binary": "011010",
+      "gua_ci": {
+        "text": "井井。改邑不改井，无丧无得。往来井井。汔至，亦未繘井，羸其瓶，凶。象曰：木上有水，井。君子以劳民劝相。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "modern_explanation": {
+        "text": "井卦：改建邑落而不改建水井，等于什么也没有干。人们往来井边汲水，水井干涸淤塞，不去加以淘洗，反而将吊水罐打破，这是凶险之象。《象辞》说：本卦下卦为巽，巽为木；上卦为坎，坎为水。水下浸而树木生长，这是井卦的卦象。君子观此卦象，取法于井水养人，从而鼓励人民勤劳而互相劝勉。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "source_binding": {
+        "source_bin": "010110",
+        "source_record_name": "泽水困",
+        "conflicts_with_binary": true
+      }
+    },
+    {
+      "hexagram_id": "hex-049",
+      "king_wen": 49,
+      "name": "革",
+      "binary": "101110",
+      "gua_ci": {
+        "text": "革革。己日乃孚。元亨利贞。悔亡。象曰：泽中有火，革。君子以治历明时。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "modern_explanation": {
+        "text": "革卦：祭祀之日用俘虏作人牲，亨通，吉利的卜问。没有悔恨。《象辞》说：本卦外卦为兑，兑为泽；内卦为离，离为火。内蒸外煏，水涸草枯，如同水泽之中，大火燃烧，这是革卦的卦象。君子观此卦象，了解到泽水涨落，草木枯荣的周期变化，从而修治历法，明确时令。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "source_binding": {
+        "source_bin": "011101",
+        "source_record_name": "火风鼎",
+        "conflicts_with_binary": true
+      }
+    },
+    {
+      "hexagram_id": "hex-050",
+      "king_wen": 50,
+      "name": "鼎",
+      "binary": "011101",
+      "gua_ci": {
+        "text": "鼎鼎。元吉，亨。象曰：木上有火，鼎。君子以正位凝命。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "modern_explanation": {
+        "text": "鼎卦：大吉大利，亨通。《象辞》说：本卦下卦为巽，巽为木；上卦为离，离为火。可见木上有火，以鼎烹物，这是《鼎》卦的卦象。君子观此卦象，取法于鼎足三分，正立不倚，从而持正守位，为君上所倚重，不负使命。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "source_binding": {
+        "source_bin": "101110",
+        "source_record_name": "泽火革",
+        "conflicts_with_binary": true
+      }
+    },
+    {
+      "hexagram_id": "hex-051",
+      "king_wen": 51,
+      "name": "震",
+      "binary": "100100",
+      "gua_ci": {
+        "text": "震震。亨。震来虩虩，笑言哑哑。震惊百里，不丧匕鬯。象曰：洊雷，震。君子以恐惧修省。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "modern_explanation": {
+        "text": "震卦：临祭之时，雷声传来，有的人吓得浑身发抖，片刻之后，才能谈笑如常。巨雷猝响，震惊百里，有的人却神态自若，手里拿着酒勺子，连一滴酒都没有洒出来。《象辞》说：本卦上下卦都为震，震为雷。可见巨雷连击，是震卦的卦象。君子观此卦象，从而戒惧恐惧，修省其身。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "source_binding": {
+        "source_bin": "001001",
+        "source_record_name": "艮为山",
+        "conflicts_with_binary": true
+      }
+    },
+    {
+      "hexagram_id": "hex-052",
+      "king_wen": 52,
+      "name": "艮",
+      "binary": "001001",
+      "gua_ci": {
+        "text": "艮艮。艮其背，不获其身。行其庭，不见其人。无咎。象曰：兼山，艮。君子以思不出其位。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "modern_explanation": {
+        "text": "艮卦：卸掉责任，挂笏隐退，朝列之中已看不到他的身影，在他的庭院中寻找，也没有找到。其人远走高飞，自无灾祸。《象辞》说：本卦为两艮卦相重，艮为山，可见艮卦的卦象是高山重立，渊深稳重。君子观此卦象，以此为戒，谋不踰位，明哲保身。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "source_binding": {
+        "source_bin": "100100",
+        "source_record_name": "震为雷",
+        "conflicts_with_binary": true
+      }
+    },
+    {
+      "hexagram_id": "hex-053",
+      "king_wen": 53,
+      "name": "漸",
+      "binary": "001011",
+      "gua_ci": {
+        "text": "渐渐。女归吉，利贞。象曰：山上有木，渐。君子以居贤德善俗。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "modern_explanation": {
+        "text": "渐卦：女大当嫁，这是好事。这是吉利的贞卜。《象辞》说：本卦下卦为艮，艮为山；上卦为巽，巽为木，木植山上，不断生长，是渐卦的卦象。君子观此卦象，取法于山之育林，从而以贤德自居，担负起改善风俗的社会责任。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "source_binding": {
+        "source_bin": "110100",
+        "source_record_name": "雷泽归妹",
+        "conflicts_with_binary": true
+      }
+    },
+    {
+      "hexagram_id": "hex-054",
+      "king_wen": 54,
+      "name": "歸妹",
+      "binary": "110100",
+      "gua_ci": {
+        "text": "归妹归妹。征凶，无攸利。象曰：泽上有雷，归妹。君子以永终知敝。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "modern_explanation": {
+        "text": "归妹卦：筮遇此爻，出征凶险。无所利。《象辞》说：归妹之卦，下卦为兑，兑为泽；上卦为震，震为雷。可见泽上雷鸣，雷鸣水动，用以喻男女心动相爱而成眷属。这是归妹卦的卦象。君子观此卦象，从而在长期的婚姻生活中，体察到婚姻的成功与失败。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "source_binding": {
+        "source_bin": "001011",
+        "source_record_name": "风山渐",
+        "conflicts_with_binary": true
+      }
+    },
+    {
+      "hexagram_id": "hex-055",
+      "king_wen": 55,
+      "name": "豐",
+      "binary": "101100",
+      "gua_ci": {
+        "text": "丰丰。亨。王假之，勿忧，宜日中。象曰：雷电皆至，丰。君子以折狱致刑。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "modern_explanation": {
+        "text": "丰卦：举行祭祀，君王将亲临宗庙。不要担心，最佳时刻当在正午时分。《象辞》说：本卦上卦为震，震为雷；下卦为离，离为电。电闪雷鸣，是上天垂示的重大天象，这也是丰卦的卦象。君子观此卦象，有感于电光雷鸣的精明和威严，从而裁断讼狱，施行刑罚。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "source_binding": {
+        "source_bin": "001101",
+        "source_record_name": "火山旅",
+        "conflicts_with_binary": true
+      }
+    },
+    {
+      "hexagram_id": "hex-056",
+      "king_wen": 56,
+      "name": "旅",
+      "binary": "001101",
+      "gua_ci": {
+        "text": "旅旅。小亨，旅贞吉。象曰：山上有火，旅。君子以明慎用刑，而不留狱。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "modern_explanation": {
+        "text": "旅卦：稍见亨通。贞卜旅行，吉利。《象辞》说：本卦上卦为离，离为火；下卦为艮，艮为山。山上有火，洞照幽隐，这是旅卦的卦象。君子观此卦象，从而明察刑狱，慎重判决，既不敢滥施刑罚，也不敢延宕滞留。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "source_binding": {
+        "source_bin": "101100",
+        "source_record_name": "雷火丰",
+        "conflicts_with_binary": true
+      }
+    },
+    {
+      "hexagram_id": "hex-057",
+      "king_wen": 57,
+      "name": "巽",
+      "binary": "011011",
+      "gua_ci": {
+        "text": "巽巽。小亨。利有攸往，利见大人。象曰：随风，巽。君子以申命行事。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "modern_explanation": {
+        "text": "巽卦：稍见亨通。利于出行，利于会见王公贵族。《象辞》说：本卦为巽卦相迭而成，巽为风，因而长风相随，吹拂不断，是巽卦的卦象。君子观此卦象，取法于长吹不断的风，从而不断地申明教义，反复地颁行政令，灌输纲常大义。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "source_binding": {
+        "source_bin": "110110",
+        "source_record_name": "兑为泽",
+        "conflicts_with_binary": true
+      }
+    },
+    {
+      "hexagram_id": "hex-058",
+      "king_wen": 58,
+      "name": "兌",
+      "binary": "110110",
+      "gua_ci": {
+        "text": "兑兑。亨，利，贞。象曰：丽泽，兑。君子以朋友讲习。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "modern_explanation": {
+        "text": "兑卦：亨通。吉利的贞卜。《象辞》说：本卦为两兑相叠，兑为泽，两泽相连，两水交流是兑卦的卦象。君子观此卦象，从而广交朋友，讲习探索，推广见闻。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "source_binding": {
+        "source_bin": "011011",
+        "source_record_name": "巽为风",
+        "conflicts_with_binary": true
+      }
+    },
+    {
+      "hexagram_id": "hex-059",
+      "king_wen": 59,
+      "name": "渙",
+      "binary": "010011",
+      "gua_ci": {
+        "text": "涣涣。亨，王假有庙。利涉大川，利贞。象曰：风行水上，涣。先王以享于帝，立庙。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "modern_explanation": {
+        "text": "涣卦：亨通，因为君王亲临宗庙，禳灾祈福。利于涉水过江河。这是吉利的贞卜《象辞》说：本卦上卦为巽，巽为风；下卦为坎，坎为水。风行水上，是涣卦的卦象。先王观此卦象，从而享祭天帝，建立宗庙，推行尊天孝祖的“德教”。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "source_binding": {
+        "source_bin": "110010",
+        "source_record_name": "水泽节",
+        "conflicts_with_binary": true
+      }
+    },
+    {
+      "hexagram_id": "hex-060",
+      "king_wen": 60,
+      "name": "節",
+      "binary": "110010",
+      "gua_ci": {
+        "text": "节节。亨，苦节不可贞。象曰：泽上有水，节。君子以制数度，议德行。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "modern_explanation": {
+        "text": "节卦：亨通。如果以节制为苦，其凶吉则不可卜问。《象辞》说：本卦下卦为兑，兑为泽；上卦为坎，坎为水。泽中水满，因而须高筑堤防，这是节卦的卦象。君子观此卦象，从而建立政纲制度，确立伦理原则。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "source_binding": {
+        "source_bin": "010011",
+        "source_record_name": "风水涣",
+        "conflicts_with_binary": true
+      }
+    },
+    {
+      "hexagram_id": "hex-061",
+      "king_wen": 61,
+      "name": "中孚",
+      "binary": "110011",
+      "gua_ci": {
+        "text": "中孚中孚。豚鱼，吉。利涉大川，利贞。象曰：泽上有风，中孚。君子以议狱缓死。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "modern_explanation": {
+        "text": "中孚卦：豚鱼献祭，虽物薄但心诚，吉利。并利于涉水过河。这是吉利的贞卜。《象辞》说：本卦上卦为巽，巽为风；下卦为兑，兑为泽，泽上有风，风起波涌。这是中孚的卦象。君子观此卦象，有感于风化邦国，唯德教为先，因而审议讼狱，不轻置重典。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "source_binding": {
+        "source_bin": "110011",
+        "source_record_name": "风泽中孚",
+        "conflicts_with_binary": false
+      }
+    },
+    {
+      "hexagram_id": "hex-062",
+      "king_wen": 62,
+      "name": "小過",
+      "binary": "001100",
+      "gua_ci": {
+        "text": "小过小过。亨，利贞。可小事，不可大事。飞鸟遗之音。不宜上，宜下，大吉。象曰：山上有雷，小过。君子以行过乎恭，丧过乎衰，用过乎俭。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "modern_explanation": {
+        "text": "小过卦：亨通，这是吉利的贞卜。但是只适宜于小事，不适宜大事。飞鸟空中过，叫声耳边留，警惕人们：登高必遇险，下行则吉利。象辞》说：本卦下卦为艮，艮为山；上卦为震，震为雷，山上有雷，是小过的卦象。君子观此卦象，惧畏天雷，不敢有过失。因而行事不敢过于恭谦，居丧不敢过度哀伤，用度不敢过于节俭，唯适中而已。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "source_binding": {
+        "source_bin": "001100",
+        "source_record_name": "雷山小过",
+        "conflicts_with_binary": false
+      }
+    },
+    {
+      "hexagram_id": "hex-063",
+      "king_wen": 63,
+      "name": "既濟",
+      "binary": "101010",
+      "gua_ci": {
+        "text": "既济既济。亨，小利贞，初吉终乱。象曰：水在火上，既济。君子以思患而预防之。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "modern_explanation": {
+        "text": "既济卦：亨通。这是小见吉利的贞卜。起初吉利，最后将发生变故。《象辞》说：本卦上卦为坎，坎为水；下卦为离，离为火。水上火下，水浇火熄，是既济之卦的卦象。君子观此卦象，从而有备于无患之时，防范于未然之际。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "source_binding": {
+        "source_bin": "010101",
+        "source_record_name": "火水未济",
+        "conflicts_with_binary": true
+      }
+    },
+    {
+      "hexagram_id": "hex-064",
+      "king_wen": 64,
+      "name": "未濟",
+      "binary": "010101",
+      "gua_ci": {
+        "text": "未济未济。亨，小狐汔济，濡其尾，无攸利。象曰：火在水上，未济。君子以慎辨物居方。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "modern_explanation": {
+        "text": "未济卦：亨通。小狐狸快要渡过河，却打湿了尾巴。看来此行无所利。《象辞》说：本卦上卦为离，离为火；下卦为坎，坎为水。火在水上，水不能克火，是未济卦的卦象。君子观此卦象，有感于水火错位不能相克，从而以谨慎的态度辨辩事物的性质，审视其方位。",
+        "source_id": "S013",
+        "source_path": "data/hex64_full.json",
+        "source_sha256": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae",
+        "source_license": "CC BY-NC 4.0",
+        "attribution": "self-identified-prefix",
+        "status": "candidate"
+      },
+      "source_binding": {
+        "source_bin": "101010",
+        "source_record_name": "水火既济",
+        "conflicts_with_binary": true
+      }
+    }
+  ]
+}

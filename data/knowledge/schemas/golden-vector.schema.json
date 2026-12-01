@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hexlang.local/schemas/golden-vector.schema.json",
+  "title": "Golden Relation Vector",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "hexagram_id", "binary", "cuo", "zong", "hu", "jiao", "single_line_changes"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^GV-[0-9]{3}$" },
+    "hexagram_id": { "type": "string", "pattern": "^hex-[0-9]{3}$" },
+    "binary": { "type": "string", "pattern": "^[01]{6}$" },
+    "cuo": { "type": "integer", "minimum": 1, "maximum": 64 },
+    "zong": { "type": "integer", "minimum": 1, "maximum": 64 },
+    "hu": { "type": "integer", "minimum": 1, "maximum": 64 },
+    "jiao": { "type": "integer", "minimum": 1, "maximum": 64 },
+    "single_line_changes": { "type": "array", "minItems": 6, "maxItems": 6, "items": { "type": "integer", "minimum": 1, "maximum": 64 } }
+  }
+}

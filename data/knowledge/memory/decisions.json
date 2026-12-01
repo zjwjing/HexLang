@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0.0",
+  "records": [
+    {
+      "id": "MEM-0001",
+      "type": "decision",
+      "status": "active",
+      "created_at": "2026-11-28",
+      "summary": "Use the CC0 Zenodo dataset as the canonical structural source for 64 hexagrams and 384 najia lines.",
+      "rationale": "It has explicit CC0 licensing, a DOI, deterministic generation documentation, complete structural coverage, and local content hashes.",
+      "evidence": ["data/knowledge/source-registry.json:S001", "data/knowledge/validation-report.json"],
+      "source_ids": ["S001", "S002"],
+      "review": "machine-proposed"
+    },
+    {
+      "id": "MEM-0002",
+      "type": "decision",
+      "status": "active",
+      "created_at": "2026-11-28",
+      "summary": "Store every hexagram binary bottom-to-top with line position 1 as the bottom line.",
+      "rationale": "This matches the CC0 source and avoids silent reversal when integrating top-to-bottom implementations.",
+      "evidence": ["data/reference/zenodo-hexagrams-cc0.json:meta.notes", "data/knowledge/schemas/hexagram.schema.json"],
+      "source_ids": ["S001", "S004"],
+      "review": "machine-proposed"
+    },
+    {
+      "id": "MEM-0003",
+      "type": "decision",
+      "status": "active",
+      "created_at": "2026-11-28",
+      "summary": "Keep classical text, school-specific rules, engineering semantics, evaluation, and memory in separate layers.",
+      "rationale": "The existing mixed fields caused cross-hexagram text contamination and made it impossible to validate structure independently from interpretation.",
+      "evidence": ["data/knowledge/collection-plan.json", "data/knowledge/validation-report.json:quarantined"],
+      "source_ids": ["S001", "S013"],
+      "review": "machine-proposed"
+    },
+    {
+      "id": "MEM-0004",
+      "type": "decision",
+      "status": "active",
+      "created_at": "2026-11-28",
+      "summary": "Feedback and corrections never auto-promote into canonical knowledge.",
+      "rationale": "Self-evolution requires reproducible evidence, source review, regression tests, and an explicit promotion decision.",
+      "evidence": ["data/knowledge/schemas/memory-record.schema.json", "data/knowledge/collection-plan.json:KB-015"],
+      "source_ids": ["S001", "S013"],
+      "review": "machine-proposed"
+    },
+    {
+      "id": "MEM-0005",
+      "type": "decision",
+      "status": "active",
+      "created_at": "2026-11-28",
+      "summary": "Treat divination outcomes as out of scope; support deterministic symbolic computation and cultural interpretation only.",
+      "rationale": "This keeps the engine aligned with the project's stated symbolic-infrastructure purpose and avoids unverified predictive claims.",
+      "evidence": ["data/yijing_reference.json:meta.nature", "data/knowledge/collection-plan.json:principles"],
+      "source_ids": ["S014"],
+      "review": "machine-proposed"
+    }
+  ]
+}

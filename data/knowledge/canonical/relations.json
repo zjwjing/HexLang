@@ -1,0 +1,5766 @@
+{
+  "schema_version": "1.0.0",
+  "count": 64,
+  "relations": [
+    {
+      "hexagram_id": "hex-001",
+      "base_binary": "111111",
+      "cuo": {
+        "binary": "000000",
+        "hexagram_id": "hex-002",
+        "king_wen": 2,
+        "name": "坤"
+      },
+      "zong": {
+        "binary": "111111",
+        "hexagram_id": "hex-001",
+        "king_wen": 1,
+        "name": "乾"
+      },
+      "hu": {
+        "binary": "111111",
+        "hexagram_id": "hex-001",
+        "king_wen": 1,
+        "name": "乾"
+      },
+      "jiao": {
+        "binary": "111111",
+        "hexagram_id": "hex-001",
+        "king_wen": 1,
+        "name": "乾"
+      },
+      "single_line_changes": [
+        {
+          "position": 1,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "011111",
+          "hexagram_id": "hex-044",
+          "king_wen": 44,
+          "name": "姤"
+        },
+        {
+          "position": 2,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "101111",
+          "hexagram_id": "hex-013",
+          "king_wen": 13,
+          "name": "同人"
+        },
+        {
+          "position": 3,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "110111",
+          "hexagram_id": "hex-010",
+          "king_wen": 10,
+          "name": "履"
+        },
+        {
+          "position": 4,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "111011",
+          "hexagram_id": "hex-009",
+          "king_wen": 9,
+          "name": "小畜"
+        },
+        {
+          "position": 5,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "111101",
+          "hexagram_id": "hex-014",
+          "king_wen": 14,
+          "name": "大有"
+        },
+        {
+          "position": 6,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "111110",
+          "hexagram_id": "hex-043",
+          "king_wen": 43,
+          "name": "夬"
+        }
+      ],
+      "definitions": {
+        "cuo": "all six lines inverted",
+        "zong": "six-line order reversed",
+        "hu": "lower mutual trigram from lines 2-4; upper mutual trigram from lines 3-5",
+        "jiao": "upper and lower trigrams exchanged"
+      }
+    },
+    {
+      "hexagram_id": "hex-002",
+      "base_binary": "000000",
+      "cuo": {
+        "binary": "111111",
+        "hexagram_id": "hex-001",
+        "king_wen": 1,
+        "name": "乾"
+      },
+      "zong": {
+        "binary": "000000",
+        "hexagram_id": "hex-002",
+        "king_wen": 2,
+        "name": "坤"
+      },
+      "hu": {
+        "binary": "000000",
+        "hexagram_id": "hex-002",
+        "king_wen": 2,
+        "name": "坤"
+      },
+      "jiao": {
+        "binary": "000000",
+        "hexagram_id": "hex-002",
+        "king_wen": 2,
+        "name": "坤"
+      },
+      "single_line_changes": [
+        {
+          "position": 1,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "100000",
+          "hexagram_id": "hex-024",
+          "king_wen": 24,
+          "name": "復"
+        },
+        {
+          "position": 2,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "010000",
+          "hexagram_id": "hex-007",
+          "king_wen": 7,
+          "name": "師"
+        },
+        {
+          "position": 3,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "001000",
+          "hexagram_id": "hex-015",
+          "king_wen": 15,
+          "name": "謙"
+        },
+        {
+          "position": 4,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "000100",
+          "hexagram_id": "hex-016",
+          "king_wen": 16,
+          "name": "豫"
+        },
+        {
+          "position": 5,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "000010",
+          "hexagram_id": "hex-008",
+          "king_wen": 8,
+          "name": "比"
+        },
+        {
+          "position": 6,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "000001",
+          "hexagram_id": "hex-023",
+          "king_wen": 23,
+          "name": "剝"
+        }
+      ],
+      "definitions": {
+        "cuo": "all six lines inverted",
+        "zong": "six-line order reversed",
+        "hu": "lower mutual trigram from lines 2-4; upper mutual trigram from lines 3-5",
+        "jiao": "upper and lower trigrams exchanged"
+      }
+    },
+    {
+      "hexagram_id": "hex-003",
+      "base_binary": "100010",
+      "cuo": {
+        "binary": "011101",
+        "hexagram_id": "hex-050",
+        "king_wen": 50,
+        "name": "鼎"
+      },
+      "zong": {
+        "binary": "010001",
+        "hexagram_id": "hex-004",
+        "king_wen": 4,
+        "name": "蒙"
+      },
+      "hu": {
+        "binary": "000001",
+        "hexagram_id": "hex-023",
+        "king_wen": 23,
+        "name": "剝"
+      },
+      "jiao": {
+        "binary": "010100",
+        "hexagram_id": "hex-040",
+        "king_wen": 40,
+        "name": "解"
+      },
+      "single_line_changes": [
+        {
+          "position": 1,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "000010",
+          "hexagram_id": "hex-008",
+          "king_wen": 8,
+          "name": "比"
+        },
+        {
+          "position": 2,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "110010",
+          "hexagram_id": "hex-060",
+          "king_wen": 60,
+          "name": "節"
+        },
+        {
+          "position": 3,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "101010",
+          "hexagram_id": "hex-063",
+          "king_wen": 63,
+          "name": "既濟"
+        },
+        {
+          "position": 4,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "100110",
+          "hexagram_id": "hex-017",
+          "king_wen": 17,
+          "name": "隨"
+        },
+        {
+          "position": 5,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "100000",
+          "hexagram_id": "hex-024",
+          "king_wen": 24,
+          "name": "復"
+        },
+        {
+          "position": 6,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "100011",
+          "hexagram_id": "hex-042",
+          "king_wen": 42,
+          "name": "益"
+        }
+      ],
+      "definitions": {
+        "cuo": "all six lines inverted",
+        "zong": "six-line order reversed",
+        "hu": "lower mutual trigram from lines 2-4; upper mutual trigram from lines 3-5",
+        "jiao": "upper and lower trigrams exchanged"
+      }
+    },
+    {
+      "hexagram_id": "hex-004",
+      "base_binary": "010001",
+      "cuo": {
+        "binary": "101110",
+        "hexagram_id": "hex-049",
+        "king_wen": 49,
+        "name": "革"
+      },
+      "zong": {
+        "binary": "100010",
+        "hexagram_id": "hex-003",
+        "king_wen": 3,
+        "name": "屯"
+      },
+      "hu": {
+        "binary": "100000",
+        "hexagram_id": "hex-024",
+        "king_wen": 24,
+        "name": "復"
+      },
+      "jiao": {
+        "binary": "001010",
+        "hexagram_id": "hex-039",
+        "king_wen": 39,
+        "name": "蹇"
+      },
+      "single_line_changes": [
+        {
+          "position": 1,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "110001",
+          "hexagram_id": "hex-041",
+          "king_wen": 41,
+          "name": "損"
+        },
+        {
+          "position": 2,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "000001",
+          "hexagram_id": "hex-023",
+          "king_wen": 23,
+          "name": "剝"
+        },
+        {
+          "position": 3,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "011001",
+          "hexagram_id": "hex-018",
+          "king_wen": 18,
+          "name": "蠱"
+        },
+        {
+          "position": 4,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "010101",
+          "hexagram_id": "hex-064",
+          "king_wen": 64,
+          "name": "未濟"
+        },
+        {
+          "position": 5,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "010011",
+          "hexagram_id": "hex-059",
+          "king_wen": 59,
+          "name": "渙"
+        },
+        {
+          "position": 6,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "010000",
+          "hexagram_id": "hex-007",
+          "king_wen": 7,
+          "name": "師"
+        }
+      ],
+      "definitions": {
+        "cuo": "all six lines inverted",
+        "zong": "six-line order reversed",
+        "hu": "lower mutual trigram from lines 2-4; upper mutual trigram from lines 3-5",
+        "jiao": "upper and lower trigrams exchanged"
+      }
+    },
+    {
+      "hexagram_id": "hex-005",
+      "base_binary": "111010",
+      "cuo": {
+        "binary": "000101",
+        "hexagram_id": "hex-035",
+        "king_wen": 35,
+        "name": "晉"
+      },
+      "zong": {
+        "binary": "010111",
+        "hexagram_id": "hex-006",
+        "king_wen": 6,
+        "name": "訟"
+      },
+      "hu": {
+        "binary": "110101",
+        "hexagram_id": "hex-038",
+        "king_wen": 38,
+        "name": "睽"
+      },
+      "jiao": {
+        "binary": "010111",
+        "hexagram_id": "hex-006",
+        "king_wen": 6,
+        "name": "訟"
+      },
+      "single_line_changes": [
+        {
+          "position": 1,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "011010",
+          "hexagram_id": "hex-048",
+          "king_wen": 48,
+          "name": "井"
+        },
+        {
+          "position": 2,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "101010",
+          "hexagram_id": "hex-063",
+          "king_wen": 63,
+          "name": "既濟"
+        },
+        {
+          "position": 3,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "110010",
+          "hexagram_id": "hex-060",
+          "king_wen": 60,
+          "name": "節"
+        },
+        {
+          "position": 4,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "111110",
+          "hexagram_id": "hex-043",
+          "king_wen": 43,
+          "name": "夬"
+        },
+        {
+          "position": 5,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "111000",
+          "hexagram_id": "hex-011",
+          "king_wen": 11,
+          "name": "泰"
+        },
+        {
+          "position": 6,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "111011",
+          "hexagram_id": "hex-009",
+          "king_wen": 9,
+          "name": "小畜"
+        }
+      ],
+      "definitions": {
+        "cuo": "all six lines inverted",
+        "zong": "six-line order reversed",
+        "hu": "lower mutual trigram from lines 2-4; upper mutual trigram from lines 3-5",
+        "jiao": "upper and lower trigrams exchanged"
+      }
+    },
+    {
+      "hexagram_id": "hex-006",
+      "base_binary": "010111",
+      "cuo": {
+        "binary": "101000",
+        "hexagram_id": "hex-036",
+        "king_wen": 36,
+        "name": "明夷"
+      },
+      "zong": {
+        "binary": "111010",
+        "hexagram_id": "hex-005",
+        "king_wen": 5,
+        "name": "需"
+      },
+      "hu": {
+        "binary": "101011",
+        "hexagram_id": "hex-037",
+        "king_wen": 37,
+        "name": "家人"
+      },
+      "jiao": {
+        "binary": "111010",
+        "hexagram_id": "hex-005",
+        "king_wen": 5,
+        "name": "需"
+      },
+      "single_line_changes": [
+        {
+          "position": 1,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "110111",
+          "hexagram_id": "hex-010",
+          "king_wen": 10,
+          "name": "履"
+        },
+        {
+          "position": 2,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "000111",
+          "hexagram_id": "hex-012",
+          "king_wen": 12,
+          "name": "否"
+        },
+        {
+          "position": 3,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "011111",
+          "hexagram_id": "hex-044",
+          "king_wen": 44,
+          "name": "姤"
+        },
+        {
+          "position": 4,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "010011",
+          "hexagram_id": "hex-059",
+          "king_wen": 59,
+          "name": "渙"
+        },
+        {
+          "position": 5,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "010101",
+          "hexagram_id": "hex-064",
+          "king_wen": 64,
+          "name": "未濟"
+        },
+        {
+          "position": 6,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "010110",
+          "hexagram_id": "hex-047",
+          "king_wen": 47,
+          "name": "困"
+        }
+      ],
+      "definitions": {
+        "cuo": "all six lines inverted",
+        "zong": "six-line order reversed",
+        "hu": "lower mutual trigram from lines 2-4; upper mutual trigram from lines 3-5",
+        "jiao": "upper and lower trigrams exchanged"
+      }
+    },
+    {
+      "hexagram_id": "hex-007",
+      "base_binary": "010000",
+      "cuo": {
+        "binary": "101111",
+        "hexagram_id": "hex-013",
+        "king_wen": 13,
+        "name": "同人"
+      },
+      "zong": {
+        "binary": "000010",
+        "hexagram_id": "hex-008",
+        "king_wen": 8,
+        "name": "比"
+      },
+      "hu": {
+        "binary": "100000",
+        "hexagram_id": "hex-024",
+        "king_wen": 24,
+        "name": "復"
+      },
+      "jiao": {
+        "binary": "000010",
+        "hexagram_id": "hex-008",
+        "king_wen": 8,
+        "name": "比"
+      },
+      "single_line_changes": [
+        {
+          "position": 1,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "110000",
+          "hexagram_id": "hex-019",
+          "king_wen": 19,
+          "name": "臨"
+        },
+        {
+          "position": 2,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "000000",
+          "hexagram_id": "hex-002",
+          "king_wen": 2,
+          "name": "坤"
+        },
+        {
+          "position": 3,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "011000",
+          "hexagram_id": "hex-046",
+          "king_wen": 46,
+          "name": "升"
+        },
+        {
+          "position": 4,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "010100",
+          "hexagram_id": "hex-040",
+          "king_wen": 40,
+          "name": "解"
+        },
+        {
+          "position": 5,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "010010",
+          "hexagram_id": "hex-029",
+          "king_wen": 29,
+          "name": "坎"
+        },
+        {
+          "position": 6,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "010001",
+          "hexagram_id": "hex-004",
+          "king_wen": 4,
+          "name": "蒙"
+        }
+      ],
+      "definitions": {
+        "cuo": "all six lines inverted",
+        "zong": "six-line order reversed",
+        "hu": "lower mutual trigram from lines 2-4; upper mutual trigram from lines 3-5",
+        "jiao": "upper and lower trigrams exchanged"
+      }
+    },
+    {
+      "hexagram_id": "hex-008",
+      "base_binary": "000010",
+      "cuo": {
+        "binary": "111101",
+        "hexagram_id": "hex-014",
+        "king_wen": 14,
+        "name": "大有"
+      },
+      "zong": {
+        "binary": "010000",
+        "hexagram_id": "hex-007",
+        "king_wen": 7,
+        "name": "師"
+      },
+      "hu": {
+        "binary": "000001",
+        "hexagram_id": "hex-023",
+        "king_wen": 23,
+        "name": "剝"
+      },
+      "jiao": {
+        "binary": "010000",
+        "hexagram_id": "hex-007",
+        "king_wen": 7,
+        "name": "師"
+      },
+      "single_line_changes": [
+        {
+          "position": 1,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "100010",
+          "hexagram_id": "hex-003",
+          "king_wen": 3,
+          "name": "屯"
+        },
+        {
+          "position": 2,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "010010",
+          "hexagram_id": "hex-029",
+          "king_wen": 29,
+          "name": "坎"
+        },
+        {
+          "position": 3,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "001010",
+          "hexagram_id": "hex-039",
+          "king_wen": 39,
+          "name": "蹇"
+        },
+        {
+          "position": 4,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "000110",
+          "hexagram_id": "hex-045",
+          "king_wen": 45,
+          "name": "萃"
+        },
+        {
+          "position": 5,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "000000",
+          "hexagram_id": "hex-002",
+          "king_wen": 2,
+          "name": "坤"
+        },
+        {
+          "position": 6,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "000011",
+          "hexagram_id": "hex-020",
+          "king_wen": 20,
+          "name": "觀"
+        }
+      ],
+      "definitions": {
+        "cuo": "all six lines inverted",
+        "zong": "six-line order reversed",
+        "hu": "lower mutual trigram from lines 2-4; upper mutual trigram from lines 3-5",
+        "jiao": "upper and lower trigrams exchanged"
+      }
+    },
+    {
+      "hexagram_id": "hex-009",
+      "base_binary": "111011",
+      "cuo": {
+        "binary": "000100",
+        "hexagram_id": "hex-016",
+        "king_wen": 16,
+        "name": "豫"
+      },
+      "zong": {
+        "binary": "110111",
+        "hexagram_id": "hex-010",
+        "king_wen": 10,
+        "name": "履"
+      },
+      "hu": {
+        "binary": "110101",
+        "hexagram_id": "hex-038",
+        "king_wen": 38,
+        "name": "睽"
+      },
+      "jiao": {
+        "binary": "011111",
+        "hexagram_id": "hex-044",
+        "king_wen": 44,
+        "name": "姤"
+      },
+      "single_line_changes": [
+        {
+          "position": 1,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "011011",
+          "hexagram_id": "hex-057",
+          "king_wen": 57,
+          "name": "巽"
+        },
+        {
+          "position": 2,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "101011",
+          "hexagram_id": "hex-037",
+          "king_wen": 37,
+          "name": "家人"
+        },
+        {
+          "position": 3,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "110011",
+          "hexagram_id": "hex-061",
+          "king_wen": 61,
+          "name": "中孚"
+        },
+        {
+          "position": 4,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "111111",
+          "hexagram_id": "hex-001",
+          "king_wen": 1,
+          "name": "乾"
+        },
+        {
+          "position": 5,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "111001",
+          "hexagram_id": "hex-026",
+          "king_wen": 26,
+          "name": "大畜"
+        },
+        {
+          "position": 6,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "111010",
+          "hexagram_id": "hex-005",
+          "king_wen": 5,
+          "name": "需"
+        }
+      ],
+      "definitions": {
+        "cuo": "all six lines inverted",
+        "zong": "six-line order reversed",
+        "hu": "lower mutual trigram from lines 2-4; upper mutual trigram from lines 3-5",
+        "jiao": "upper and lower trigrams exchanged"
+      }
+    },
+    {
+      "hexagram_id": "hex-010",
+      "base_binary": "110111",
+      "cuo": {
+        "binary": "001000",
+        "hexagram_id": "hex-015",
+        "king_wen": 15,
+        "name": "謙"
+      },
+      "zong": {
+        "binary": "111011",
+        "hexagram_id": "hex-009",
+        "king_wen": 9,
+        "name": "小畜"
+      },
+      "hu": {
+        "binary": "101011",
+        "hexagram_id": "hex-037",
+        "king_wen": 37,
+        "name": "家人"
+      },
+      "jiao": {
+        "binary": "111110",
+        "hexagram_id": "hex-043",
+        "king_wen": 43,
+        "name": "夬"
+      },
+      "single_line_changes": [
+        {
+          "position": 1,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "010111",
+          "hexagram_id": "hex-006",
+          "king_wen": 6,
+          "name": "訟"
+        },
+        {
+          "position": 2,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "100111",
+          "hexagram_id": "hex-025",
+          "king_wen": 25,
+          "name": "无妄"
+        },
+        {
+          "position": 3,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "111111",
+          "hexagram_id": "hex-001",
+          "king_wen": 1,
+          "name": "乾"
+        },
+        {
+          "position": 4,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "110011",
+          "hexagram_id": "hex-061",
+          "king_wen": 61,
+          "name": "中孚"
+        },
+        {
+          "position": 5,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "110101",
+          "hexagram_id": "hex-038",
+          "king_wen": 38,
+          "name": "睽"
+        },
+        {
+          "position": 6,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "110110",
+          "hexagram_id": "hex-058",
+          "king_wen": 58,
+          "name": "兌"
+        }
+      ],
+      "definitions": {
+        "cuo": "all six lines inverted",
+        "zong": "six-line order reversed",
+        "hu": "lower mutual trigram from lines 2-4; upper mutual trigram from lines 3-5",
+        "jiao": "upper and lower trigrams exchanged"
+      }
+    },
+    {
+      "hexagram_id": "hex-011",
+      "base_binary": "111000",
+      "cuo": {
+        "binary": "000111",
+        "hexagram_id": "hex-012",
+        "king_wen": 12,
+        "name": "否"
+      },
+      "zong": {
+        "binary": "000111",
+        "hexagram_id": "hex-012",
+        "king_wen": 12,
+        "name": "否"
+      },
+      "hu": {
+        "binary": "110100",
+        "hexagram_id": "hex-054",
+        "king_wen": 54,
+        "name": "歸妹"
+      },
+      "jiao": {
+        "binary": "000111",
+        "hexagram_id": "hex-012",
+        "king_wen": 12,
+        "name": "否"
+      },
+      "single_line_changes": [
+        {
+          "position": 1,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "011000",
+          "hexagram_id": "hex-046",
+          "king_wen": 46,
+          "name": "升"
+        },
+        {
+          "position": 2,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "101000",
+          "hexagram_id": "hex-036",
+          "king_wen": 36,
+          "name": "明夷"
+        },
+        {
+          "position": 3,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "110000",
+          "hexagram_id": "hex-019",
+          "king_wen": 19,
+          "name": "臨"
+        },
+        {
+          "position": 4,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "111100",
+          "hexagram_id": "hex-034",
+          "king_wen": 34,
+          "name": "大壯"
+        },
+        {
+          "position": 5,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "111010",
+          "hexagram_id": "hex-005",
+          "king_wen": 5,
+          "name": "需"
+        },
+        {
+          "position": 6,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "111001",
+          "hexagram_id": "hex-026",
+          "king_wen": 26,
+          "name": "大畜"
+        }
+      ],
+      "definitions": {
+        "cuo": "all six lines inverted",
+        "zong": "six-line order reversed",
+        "hu": "lower mutual trigram from lines 2-4; upper mutual trigram from lines 3-5",
+        "jiao": "upper and lower trigrams exchanged"
+      }
+    },
+    {
+      "hexagram_id": "hex-012",
+      "base_binary": "000111",
+      "cuo": {
+        "binary": "111000",
+        "hexagram_id": "hex-011",
+        "king_wen": 11,
+        "name": "泰"
+      },
+      "zong": {
+        "binary": "111000",
+        "hexagram_id": "hex-011",
+        "king_wen": 11,
+        "name": "泰"
+      },
+      "hu": {
+        "binary": "001011",
+        "hexagram_id": "hex-053",
+        "king_wen": 53,
+        "name": "漸"
+      },
+      "jiao": {
+        "binary": "111000",
+        "hexagram_id": "hex-011",
+        "king_wen": 11,
+        "name": "泰"
+      },
+      "single_line_changes": [
+        {
+          "position": 1,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "100111",
+          "hexagram_id": "hex-025",
+          "king_wen": 25,
+          "name": "无妄"
+        },
+        {
+          "position": 2,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "010111",
+          "hexagram_id": "hex-006",
+          "king_wen": 6,
+          "name": "訟"
+        },
+        {
+          "position": 3,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "001111",
+          "hexagram_id": "hex-033",
+          "king_wen": 33,
+          "name": "遯"
+        },
+        {
+          "position": 4,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "000011",
+          "hexagram_id": "hex-020",
+          "king_wen": 20,
+          "name": "觀"
+        },
+        {
+          "position": 5,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "000101",
+          "hexagram_id": "hex-035",
+          "king_wen": 35,
+          "name": "晉"
+        },
+        {
+          "position": 6,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "000110",
+          "hexagram_id": "hex-045",
+          "king_wen": 45,
+          "name": "萃"
+        }
+      ],
+      "definitions": {
+        "cuo": "all six lines inverted",
+        "zong": "six-line order reversed",
+        "hu": "lower mutual trigram from lines 2-4; upper mutual trigram from lines 3-5",
+        "jiao": "upper and lower trigrams exchanged"
+      }
+    },
+    {
+      "hexagram_id": "hex-013",
+      "base_binary": "101111",
+      "cuo": {
+        "binary": "010000",
+        "hexagram_id": "hex-007",
+        "king_wen": 7,
+        "name": "師"
+      },
+      "zong": {
+        "binary": "111101",
+        "hexagram_id": "hex-014",
+        "king_wen": 14,
+        "name": "大有"
+      },
+      "hu": {
+        "binary": "011111",
+        "hexagram_id": "hex-044",
+        "king_wen": 44,
+        "name": "姤"
+      },
+      "jiao": {
+        "binary": "111101",
+        "hexagram_id": "hex-014",
+        "king_wen": 14,
+        "name": "大有"
+      },
+      "single_line_changes": [
+        {
+          "position": 1,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "001111",
+          "hexagram_id": "hex-033",
+          "king_wen": 33,
+          "name": "遯"
+        },
+        {
+          "position": 2,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "111111",
+          "hexagram_id": "hex-001",
+          "king_wen": 1,
+          "name": "乾"
+        },
+        {
+          "position": 3,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "100111",
+          "hexagram_id": "hex-025",
+          "king_wen": 25,
+          "name": "无妄"
+        },
+        {
+          "position": 4,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "101011",
+          "hexagram_id": "hex-037",
+          "king_wen": 37,
+          "name": "家人"
+        },
+        {
+          "position": 5,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "101101",
+          "hexagram_id": "hex-030",
+          "king_wen": 30,
+          "name": "離"
+        },
+        {
+          "position": 6,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "101110",
+          "hexagram_id": "hex-049",
+          "king_wen": 49,
+          "name": "革"
+        }
+      ],
+      "definitions": {
+        "cuo": "all six lines inverted",
+        "zong": "six-line order reversed",
+        "hu": "lower mutual trigram from lines 2-4; upper mutual trigram from lines 3-5",
+        "jiao": "upper and lower trigrams exchanged"
+      }
+    },
+    {
+      "hexagram_id": "hex-014",
+      "base_binary": "111101",
+      "cuo": {
+        "binary": "000010",
+        "hexagram_id": "hex-008",
+        "king_wen": 8,
+        "name": "比"
+      },
+      "zong": {
+        "binary": "101111",
+        "hexagram_id": "hex-013",
+        "king_wen": 13,
+        "name": "同人"
+      },
+      "hu": {
+        "binary": "111110",
+        "hexagram_id": "hex-043",
+        "king_wen": 43,
+        "name": "夬"
+      },
+      "jiao": {
+        "binary": "101111",
+        "hexagram_id": "hex-013",
+        "king_wen": 13,
+        "name": "同人"
+      },
+      "single_line_changes": [
+        {
+          "position": 1,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "011101",
+          "hexagram_id": "hex-050",
+          "king_wen": 50,
+          "name": "鼎"
+        },
+        {
+          "position": 2,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "101101",
+          "hexagram_id": "hex-030",
+          "king_wen": 30,
+          "name": "離"
+        },
+        {
+          "position": 3,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "110101",
+          "hexagram_id": "hex-038",
+          "king_wen": 38,
+          "name": "睽"
+        },
+        {
+          "position": 4,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "111001",
+          "hexagram_id": "hex-026",
+          "king_wen": 26,
+          "name": "大畜"
+        },
+        {
+          "position": 5,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "111111",
+          "hexagram_id": "hex-001",
+          "king_wen": 1,
+          "name": "乾"
+        },
+        {
+          "position": 6,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "111100",
+          "hexagram_id": "hex-034",
+          "king_wen": 34,
+          "name": "大壯"
+        }
+      ],
+      "definitions": {
+        "cuo": "all six lines inverted",
+        "zong": "six-line order reversed",
+        "hu": "lower mutual trigram from lines 2-4; upper mutual trigram from lines 3-5",
+        "jiao": "upper and lower trigrams exchanged"
+      }
+    },
+    {
+      "hexagram_id": "hex-015",
+      "base_binary": "001000",
+      "cuo": {
+        "binary": "110111",
+        "hexagram_id": "hex-010",
+        "king_wen": 10,
+        "name": "履"
+      },
+      "zong": {
+        "binary": "000100",
+        "hexagram_id": "hex-016",
+        "king_wen": 16,
+        "name": "豫"
+      },
+      "hu": {
+        "binary": "010100",
+        "hexagram_id": "hex-040",
+        "king_wen": 40,
+        "name": "解"
+      },
+      "jiao": {
+        "binary": "000001",
+        "hexagram_id": "hex-023",
+        "king_wen": 23,
+        "name": "剝"
+      },
+      "single_line_changes": [
+        {
+          "position": 1,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "101000",
+          "hexagram_id": "hex-036",
+          "king_wen": 36,
+          "name": "明夷"
+        },
+        {
+          "position": 2,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "011000",
+          "hexagram_id": "hex-046",
+          "king_wen": 46,
+          "name": "升"
+        },
+        {
+          "position": 3,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "000000",
+          "hexagram_id": "hex-002",
+          "king_wen": 2,
+          "name": "坤"
+        },
+        {
+          "position": 4,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "001100",
+          "hexagram_id": "hex-062",
+          "king_wen": 62,
+          "name": "小過"
+        },
+        {
+          "position": 5,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "001010",
+          "hexagram_id": "hex-039",
+          "king_wen": 39,
+          "name": "蹇"
+        },
+        {
+          "position": 6,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "001001",
+          "hexagram_id": "hex-052",
+          "king_wen": 52,
+          "name": "艮"
+        }
+      ],
+      "definitions": {
+        "cuo": "all six lines inverted",
+        "zong": "six-line order reversed",
+        "hu": "lower mutual trigram from lines 2-4; upper mutual trigram from lines 3-5",
+        "jiao": "upper and lower trigrams exchanged"
+      }
+    },
+    {
+      "hexagram_id": "hex-016",
+      "base_binary": "000100",
+      "cuo": {
+        "binary": "111011",
+        "hexagram_id": "hex-009",
+        "king_wen": 9,
+        "name": "小畜"
+      },
+      "zong": {
+        "binary": "001000",
+        "hexagram_id": "hex-015",
+        "king_wen": 15,
+        "name": "謙"
+      },
+      "hu": {
+        "binary": "001010",
+        "hexagram_id": "hex-039",
+        "king_wen": 39,
+        "name": "蹇"
+      },
+      "jiao": {
+        "binary": "100000",
+        "hexagram_id": "hex-024",
+        "king_wen": 24,
+        "name": "復"
+      },
+      "single_line_changes": [
+        {
+          "position": 1,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "100100",
+          "hexagram_id": "hex-051",
+          "king_wen": 51,
+          "name": "震"
+        },
+        {
+          "position": 2,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "010100",
+          "hexagram_id": "hex-040",
+          "king_wen": 40,
+          "name": "解"
+        },
+        {
+          "position": 3,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "001100",
+          "hexagram_id": "hex-062",
+          "king_wen": 62,
+          "name": "小過"
+        },
+        {
+          "position": 4,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "000000",
+          "hexagram_id": "hex-002",
+          "king_wen": 2,
+          "name": "坤"
+        },
+        {
+          "position": 5,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "000110",
+          "hexagram_id": "hex-045",
+          "king_wen": 45,
+          "name": "萃"
+        },
+        {
+          "position": 6,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "000101",
+          "hexagram_id": "hex-035",
+          "king_wen": 35,
+          "name": "晉"
+        }
+      ],
+      "definitions": {
+        "cuo": "all six lines inverted",
+        "zong": "six-line order reversed",
+        "hu": "lower mutual trigram from lines 2-4; upper mutual trigram from lines 3-5",
+        "jiao": "upper and lower trigrams exchanged"
+      }
+    },
+    {
+      "hexagram_id": "hex-017",
+      "base_binary": "100110",
+      "cuo": {
+        "binary": "011001",
+        "hexagram_id": "hex-018",
+        "king_wen": 18,
+        "name": "蠱"
+      },
+      "zong": {
+        "binary": "011001",
+        "hexagram_id": "hex-018",
+        "king_wen": 18,
+        "name": "蠱"
+      },
+      "hu": {
+        "binary": "001011",
+        "hexagram_id": "hex-053",
+        "king_wen": 53,
+        "name": "漸"
+      },
+      "jiao": {
+        "binary": "110100",
+        "hexagram_id": "hex-054",
+        "king_wen": 54,
+        "name": "歸妹"
+      },
+      "single_line_changes": [
+        {
+          "position": 1,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "000110",
+          "hexagram_id": "hex-045",
+          "king_wen": 45,
+          "name": "萃"
+        },
+        {
+          "position": 2,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "110110",
+          "hexagram_id": "hex-058",
+          "king_wen": 58,
+          "name": "兌"
+        },
+        {
+          "position": 3,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "101110",
+          "hexagram_id": "hex-049",
+          "king_wen": 49,
+          "name": "革"
+        },
+        {
+          "position": 4,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "100010",
+          "hexagram_id": "hex-003",
+          "king_wen": 3,
+          "name": "屯"
+        },
+        {
+          "position": 5,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "100100",
+          "hexagram_id": "hex-051",
+          "king_wen": 51,
+          "name": "震"
+        },
+        {
+          "position": 6,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "100111",
+          "hexagram_id": "hex-025",
+          "king_wen": 25,
+          "name": "无妄"
+        }
+      ],
+      "definitions": {
+        "cuo": "all six lines inverted",
+        "zong": "six-line order reversed",
+        "hu": "lower mutual trigram from lines 2-4; upper mutual trigram from lines 3-5",
+        "jiao": "upper and lower trigrams exchanged"
+      }
+    },
+    {
+      "hexagram_id": "hex-018",
+      "base_binary": "011001",
+      "cuo": {
+        "binary": "100110",
+        "hexagram_id": "hex-017",
+        "king_wen": 17,
+        "name": "隨"
+      },
+      "zong": {
+        "binary": "100110",
+        "hexagram_id": "hex-017",
+        "king_wen": 17,
+        "name": "隨"
+      },
+      "hu": {
+        "binary": "110100",
+        "hexagram_id": "hex-054",
+        "king_wen": 54,
+        "name": "歸妹"
+      },
+      "jiao": {
+        "binary": "001011",
+        "hexagram_id": "hex-053",
+        "king_wen": 53,
+        "name": "漸"
+      },
+      "single_line_changes": [
+        {
+          "position": 1,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "111001",
+          "hexagram_id": "hex-026",
+          "king_wen": 26,
+          "name": "大畜"
+        },
+        {
+          "position": 2,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "001001",
+          "hexagram_id": "hex-052",
+          "king_wen": 52,
+          "name": "艮"
+        },
+        {
+          "position": 3,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "010001",
+          "hexagram_id": "hex-004",
+          "king_wen": 4,
+          "name": "蒙"
+        },
+        {
+          "position": 4,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "011101",
+          "hexagram_id": "hex-050",
+          "king_wen": 50,
+          "name": "鼎"
+        },
+        {
+          "position": 5,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "011011",
+          "hexagram_id": "hex-057",
+          "king_wen": 57,
+          "name": "巽"
+        },
+        {
+          "position": 6,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "011000",
+          "hexagram_id": "hex-046",
+          "king_wen": 46,
+          "name": "升"
+        }
+      ],
+      "definitions": {
+        "cuo": "all six lines inverted",
+        "zong": "six-line order reversed",
+        "hu": "lower mutual trigram from lines 2-4; upper mutual trigram from lines 3-5",
+        "jiao": "upper and lower trigrams exchanged"
+      }
+    },
+    {
+      "hexagram_id": "hex-019",
+      "base_binary": "110000",
+      "cuo": {
+        "binary": "001111",
+        "hexagram_id": "hex-033",
+        "king_wen": 33,
+        "name": "遯"
+      },
+      "zong": {
+        "binary": "000011",
+        "hexagram_id": "hex-020",
+        "king_wen": 20,
+        "name": "觀"
+      },
+      "hu": {
+        "binary": "100000",
+        "hexagram_id": "hex-024",
+        "king_wen": 24,
+        "name": "復"
+      },
+      "jiao": {
+        "binary": "000110",
+        "hexagram_id": "hex-045",
+        "king_wen": 45,
+        "name": "萃"
+      },
+      "single_line_changes": [
+        {
+          "position": 1,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "010000",
+          "hexagram_id": "hex-007",
+          "king_wen": 7,
+          "name": "師"
+        },
+        {
+          "position": 2,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "100000",
+          "hexagram_id": "hex-024",
+          "king_wen": 24,
+          "name": "復"
+        },
+        {
+          "position": 3,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "111000",
+          "hexagram_id": "hex-011",
+          "king_wen": 11,
+          "name": "泰"
+        },
+        {
+          "position": 4,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "110100",
+          "hexagram_id": "hex-054",
+          "king_wen": 54,
+          "name": "歸妹"
+        },
+        {
+          "position": 5,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "110010",
+          "hexagram_id": "hex-060",
+          "king_wen": 60,
+          "name": "節"
+        },
+        {
+          "position": 6,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "110001",
+          "hexagram_id": "hex-041",
+          "king_wen": 41,
+          "name": "損"
+        }
+      ],
+      "definitions": {
+        "cuo": "all six lines inverted",
+        "zong": "six-line order reversed",
+        "hu": "lower mutual trigram from lines 2-4; upper mutual trigram from lines 3-5",
+        "jiao": "upper and lower trigrams exchanged"
+      }
+    },
+    {
+      "hexagram_id": "hex-020",
+      "base_binary": "000011",
+      "cuo": {
+        "binary": "111100",
+        "hexagram_id": "hex-034",
+        "king_wen": 34,
+        "name": "大壯"
+      },
+      "zong": {
+        "binary": "110000",
+        "hexagram_id": "hex-019",
+        "king_wen": 19,
+        "name": "臨"
+      },
+      "hu": {
+        "binary": "000001",
+        "hexagram_id": "hex-023",
+        "king_wen": 23,
+        "name": "剝"
+      },
+      "jiao": {
+        "binary": "011000",
+        "hexagram_id": "hex-046",
+        "king_wen": 46,
+        "name": "升"
+      },
+      "single_line_changes": [
+        {
+          "position": 1,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "100011",
+          "hexagram_id": "hex-042",
+          "king_wen": 42,
+          "name": "益"
+        },
+        {
+          "position": 2,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "010011",
+          "hexagram_id": "hex-059",
+          "king_wen": 59,
+          "name": "渙"
+        },
+        {
+          "position": 3,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "001011",
+          "hexagram_id": "hex-053",
+          "king_wen": 53,
+          "name": "漸"
+        },
+        {
+          "position": 4,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "000111",
+          "hexagram_id": "hex-012",
+          "king_wen": 12,
+          "name": "否"
+        },
+        {
+          "position": 5,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "000001",
+          "hexagram_id": "hex-023",
+          "king_wen": 23,
+          "name": "剝"
+        },
+        {
+          "position": 6,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "000010",
+          "hexagram_id": "hex-008",
+          "king_wen": 8,
+          "name": "比"
+        }
+      ],
+      "definitions": {
+        "cuo": "all six lines inverted",
+        "zong": "six-line order reversed",
+        "hu": "lower mutual trigram from lines 2-4; upper mutual trigram from lines 3-5",
+        "jiao": "upper and lower trigrams exchanged"
+      }
+    },
+    {
+      "hexagram_id": "hex-021",
+      "base_binary": "100101",
+      "cuo": {
+        "binary": "011010",
+        "hexagram_id": "hex-048",
+        "king_wen": 48,
+        "name": "井"
+      },
+      "zong": {
+        "binary": "101001",
+        "hexagram_id": "hex-022",
+        "king_wen": 22,
+        "name": "賁"
+      },
+      "hu": {
+        "binary": "001010",
+        "hexagram_id": "hex-039",
+        "king_wen": 39,
+        "name": "蹇"
+      },
+      "jiao": {
+        "binary": "101100",
+        "hexagram_id": "hex-055",
+        "king_wen": 55,
+        "name": "豐"
+      },
+      "single_line_changes": [
+        {
+          "position": 1,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "000101",
+          "hexagram_id": "hex-035",
+          "king_wen": 35,
+          "name": "晉"
+        },
+        {
+          "position": 2,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "110101",
+          "hexagram_id": "hex-038",
+          "king_wen": 38,
+          "name": "睽"
+        },
+        {
+          "position": 3,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "101101",
+          "hexagram_id": "hex-030",
+          "king_wen": 30,
+          "name": "離"
+        },
+        {
+          "position": 4,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "100001",
+          "hexagram_id": "hex-027",
+          "king_wen": 27,
+          "name": "頤"
+        },
+        {
+          "position": 5,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "100111",
+          "hexagram_id": "hex-025",
+          "king_wen": 25,
+          "name": "无妄"
+        },
+        {
+          "position": 6,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "100100",
+          "hexagram_id": "hex-051",
+          "king_wen": 51,
+          "name": "震"
+        }
+      ],
+      "definitions": {
+        "cuo": "all six lines inverted",
+        "zong": "six-line order reversed",
+        "hu": "lower mutual trigram from lines 2-4; upper mutual trigram from lines 3-5",
+        "jiao": "upper and lower trigrams exchanged"
+      }
+    },
+    {
+      "hexagram_id": "hex-022",
+      "base_binary": "101001",
+      "cuo": {
+        "binary": "010110",
+        "hexagram_id": "hex-047",
+        "king_wen": 47,
+        "name": "困"
+      },
+      "zong": {
+        "binary": "100101",
+        "hexagram_id": "hex-021",
+        "king_wen": 21,
+        "name": "噬嗑"
+      },
+      "hu": {
+        "binary": "010100",
+        "hexagram_id": "hex-040",
+        "king_wen": 40,
+        "name": "解"
+      },
+      "jiao": {
+        "binary": "001101",
+        "hexagram_id": "hex-056",
+        "king_wen": 56,
+        "name": "旅"
+      },
+      "single_line_changes": [
+        {
+          "position": 1,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "001001",
+          "hexagram_id": "hex-052",
+          "king_wen": 52,
+          "name": "艮"
+        },
+        {
+          "position": 2,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "111001",
+          "hexagram_id": "hex-026",
+          "king_wen": 26,
+          "name": "大畜"
+        },
+        {
+          "position": 3,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "100001",
+          "hexagram_id": "hex-027",
+          "king_wen": 27,
+          "name": "頤"
+        },
+        {
+          "position": 4,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "101101",
+          "hexagram_id": "hex-030",
+          "king_wen": 30,
+          "name": "離"
+        },
+        {
+          "position": 5,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "101011",
+          "hexagram_id": "hex-037",
+          "king_wen": 37,
+          "name": "家人"
+        },
+        {
+          "position": 6,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "101000",
+          "hexagram_id": "hex-036",
+          "king_wen": 36,
+          "name": "明夷"
+        }
+      ],
+      "definitions": {
+        "cuo": "all six lines inverted",
+        "zong": "six-line order reversed",
+        "hu": "lower mutual trigram from lines 2-4; upper mutual trigram from lines 3-5",
+        "jiao": "upper and lower trigrams exchanged"
+      }
+    },
+    {
+      "hexagram_id": "hex-023",
+      "base_binary": "000001",
+      "cuo": {
+        "binary": "111110",
+        "hexagram_id": "hex-043",
+        "king_wen": 43,
+        "name": "夬"
+      },
+      "zong": {
+        "binary": "100000",
+        "hexagram_id": "hex-024",
+        "king_wen": 24,
+        "name": "復"
+      },
+      "hu": {
+        "binary": "000000",
+        "hexagram_id": "hex-002",
+        "king_wen": 2,
+        "name": "坤"
+      },
+      "jiao": {
+        "binary": "001000",
+        "hexagram_id": "hex-015",
+        "king_wen": 15,
+        "name": "謙"
+      },
+      "single_line_changes": [
+        {
+          "position": 1,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "100001",
+          "hexagram_id": "hex-027",
+          "king_wen": 27,
+          "name": "頤"
+        },
+        {
+          "position": 2,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "010001",
+          "hexagram_id": "hex-004",
+          "king_wen": 4,
+          "name": "蒙"
+        },
+        {
+          "position": 3,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "001001",
+          "hexagram_id": "hex-052",
+          "king_wen": 52,
+          "name": "艮"
+        },
+        {
+          "position": 4,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "000101",
+          "hexagram_id": "hex-035",
+          "king_wen": 35,
+          "name": "晉"
+        },
+        {
+          "position": 5,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "000011",
+          "hexagram_id": "hex-020",
+          "king_wen": 20,
+          "name": "觀"
+        },
+        {
+          "position": 6,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "000000",
+          "hexagram_id": "hex-002",
+          "king_wen": 2,
+          "name": "坤"
+        }
+      ],
+      "definitions": {
+        "cuo": "all six lines inverted",
+        "zong": "six-line order reversed",
+        "hu": "lower mutual trigram from lines 2-4; upper mutual trigram from lines 3-5",
+        "jiao": "upper and lower trigrams exchanged"
+      }
+    },
+    {
+      "hexagram_id": "hex-024",
+      "base_binary": "100000",
+      "cuo": {
+        "binary": "011111",
+        "hexagram_id": "hex-044",
+        "king_wen": 44,
+        "name": "姤"
+      },
+      "zong": {
+        "binary": "000001",
+        "hexagram_id": "hex-023",
+        "king_wen": 23,
+        "name": "剝"
+      },
+      "hu": {
+        "binary": "000000",
+        "hexagram_id": "hex-002",
+        "king_wen": 2,
+        "name": "坤"
+      },
+      "jiao": {
+        "binary": "000100",
+        "hexagram_id": "hex-016",
+        "king_wen": 16,
+        "name": "豫"
+      },
+      "single_line_changes": [
+        {
+          "position": 1,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "000000",
+          "hexagram_id": "hex-002",
+          "king_wen": 2,
+          "name": "坤"
+        },
+        {
+          "position": 2,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "110000",
+          "hexagram_id": "hex-019",
+          "king_wen": 19,
+          "name": "臨"
+        },
+        {
+          "position": 3,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "101000",
+          "hexagram_id": "hex-036",
+          "king_wen": 36,
+          "name": "明夷"
+        },
+        {
+          "position": 4,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "100100",
+          "hexagram_id": "hex-051",
+          "king_wen": 51,
+          "name": "震"
+        },
+        {
+          "position": 5,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "100010",
+          "hexagram_id": "hex-003",
+          "king_wen": 3,
+          "name": "屯"
+        },
+        {
+          "position": 6,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "100001",
+          "hexagram_id": "hex-027",
+          "king_wen": 27,
+          "name": "頤"
+        }
+      ],
+      "definitions": {
+        "cuo": "all six lines inverted",
+        "zong": "six-line order reversed",
+        "hu": "lower mutual trigram from lines 2-4; upper mutual trigram from lines 3-5",
+        "jiao": "upper and lower trigrams exchanged"
+      }
+    },
+    {
+      "hexagram_id": "hex-025",
+      "base_binary": "100111",
+      "cuo": {
+        "binary": "011000",
+        "hexagram_id": "hex-046",
+        "king_wen": 46,
+        "name": "升"
+      },
+      "zong": {
+        "binary": "111001",
+        "hexagram_id": "hex-026",
+        "king_wen": 26,
+        "name": "大畜"
+      },
+      "hu": {
+        "binary": "001011",
+        "hexagram_id": "hex-053",
+        "king_wen": 53,
+        "name": "漸"
+      },
+      "jiao": {
+        "binary": "111100",
+        "hexagram_id": "hex-034",
+        "king_wen": 34,
+        "name": "大壯"
+      },
+      "single_line_changes": [
+        {
+          "position": 1,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "000111",
+          "hexagram_id": "hex-012",
+          "king_wen": 12,
+          "name": "否"
+        },
+        {
+          "position": 2,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "110111",
+          "hexagram_id": "hex-010",
+          "king_wen": 10,
+          "name": "履"
+        },
+        {
+          "position": 3,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "101111",
+          "hexagram_id": "hex-013",
+          "king_wen": 13,
+          "name": "同人"
+        },
+        {
+          "position": 4,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "100011",
+          "hexagram_id": "hex-042",
+          "king_wen": 42,
+          "name": "益"
+        },
+        {
+          "position": 5,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "100101",
+          "hexagram_id": "hex-021",
+          "king_wen": 21,
+          "name": "噬嗑"
+        },
+        {
+          "position": 6,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "100110",
+          "hexagram_id": "hex-017",
+          "king_wen": 17,
+          "name": "隨"
+        }
+      ],
+      "definitions": {
+        "cuo": "all six lines inverted",
+        "zong": "six-line order reversed",
+        "hu": "lower mutual trigram from lines 2-4; upper mutual trigram from lines 3-5",
+        "jiao": "upper and lower trigrams exchanged"
+      }
+    },
+    {
+      "hexagram_id": "hex-026",
+      "base_binary": "111001",
+      "cuo": {
+        "binary": "000110",
+        "hexagram_id": "hex-045",
+        "king_wen": 45,
+        "name": "萃"
+      },
+      "zong": {
+        "binary": "100111",
+        "hexagram_id": "hex-025",
+        "king_wen": 25,
+        "name": "无妄"
+      },
+      "hu": {
+        "binary": "110100",
+        "hexagram_id": "hex-054",
+        "king_wen": 54,
+        "name": "歸妹"
+      },
+      "jiao": {
+        "binary": "001111",
+        "hexagram_id": "hex-033",
+        "king_wen": 33,
+        "name": "遯"
+      },
+      "single_line_changes": [
+        {
+          "position": 1,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "011001",
+          "hexagram_id": "hex-018",
+          "king_wen": 18,
+          "name": "蠱"
+        },
+        {
+          "position": 2,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "101001",
+          "hexagram_id": "hex-022",
+          "king_wen": 22,
+          "name": "賁"
+        },
+        {
+          "position": 3,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "110001",
+          "hexagram_id": "hex-041",
+          "king_wen": 41,
+          "name": "損"
+        },
+        {
+          "position": 4,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "111101",
+          "hexagram_id": "hex-014",
+          "king_wen": 14,
+          "name": "大有"
+        },
+        {
+          "position": 5,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "111011",
+          "hexagram_id": "hex-009",
+          "king_wen": 9,
+          "name": "小畜"
+        },
+        {
+          "position": 6,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "111000",
+          "hexagram_id": "hex-011",
+          "king_wen": 11,
+          "name": "泰"
+        }
+      ],
+      "definitions": {
+        "cuo": "all six lines inverted",
+        "zong": "six-line order reversed",
+        "hu": "lower mutual trigram from lines 2-4; upper mutual trigram from lines 3-5",
+        "jiao": "upper and lower trigrams exchanged"
+      }
+    },
+    {
+      "hexagram_id": "hex-027",
+      "base_binary": "100001",
+      "cuo": {
+        "binary": "011110",
+        "hexagram_id": "hex-028",
+        "king_wen": 28,
+        "name": "大過"
+      },
+      "zong": {
+        "binary": "100001",
+        "hexagram_id": "hex-027",
+        "king_wen": 27,
+        "name": "頤"
+      },
+      "hu": {
+        "binary": "000000",
+        "hexagram_id": "hex-002",
+        "king_wen": 2,
+        "name": "坤"
+      },
+      "jiao": {
+        "binary": "001100",
+        "hexagram_id": "hex-062",
+        "king_wen": 62,
+        "name": "小過"
+      },
+      "single_line_changes": [
+        {
+          "position": 1,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "000001",
+          "hexagram_id": "hex-023",
+          "king_wen": 23,
+          "name": "剝"
+        },
+        {
+          "position": 2,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "110001",
+          "hexagram_id": "hex-041",
+          "king_wen": 41,
+          "name": "損"
+        },
+        {
+          "position": 3,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "101001",
+          "hexagram_id": "hex-022",
+          "king_wen": 22,
+          "name": "賁"
+        },
+        {
+          "position": 4,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "100101",
+          "hexagram_id": "hex-021",
+          "king_wen": 21,
+          "name": "噬嗑"
+        },
+        {
+          "position": 5,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "100011",
+          "hexagram_id": "hex-042",
+          "king_wen": 42,
+          "name": "益"
+        },
+        {
+          "position": 6,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "100000",
+          "hexagram_id": "hex-024",
+          "king_wen": 24,
+          "name": "復"
+        }
+      ],
+      "definitions": {
+        "cuo": "all six lines inverted",
+        "zong": "six-line order reversed",
+        "hu": "lower mutual trigram from lines 2-4; upper mutual trigram from lines 3-5",
+        "jiao": "upper and lower trigrams exchanged"
+      }
+    },
+    {
+      "hexagram_id": "hex-028",
+      "base_binary": "011110",
+      "cuo": {
+        "binary": "100001",
+        "hexagram_id": "hex-027",
+        "king_wen": 27,
+        "name": "頤"
+      },
+      "zong": {
+        "binary": "011110",
+        "hexagram_id": "hex-028",
+        "king_wen": 28,
+        "name": "大過"
+      },
+      "hu": {
+        "binary": "111111",
+        "hexagram_id": "hex-001",
+        "king_wen": 1,
+        "name": "乾"
+      },
+      "jiao": {
+        "binary": "110011",
+        "hexagram_id": "hex-061",
+        "king_wen": 61,
+        "name": "中孚"
+      },
+      "single_line_changes": [
+        {
+          "position": 1,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "111110",
+          "hexagram_id": "hex-043",
+          "king_wen": 43,
+          "name": "夬"
+        },
+        {
+          "position": 2,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "001110",
+          "hexagram_id": "hex-031",
+          "king_wen": 31,
+          "name": "咸"
+        },
+        {
+          "position": 3,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "010110",
+          "hexagram_id": "hex-047",
+          "king_wen": 47,
+          "name": "困"
+        },
+        {
+          "position": 4,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "011010",
+          "hexagram_id": "hex-048",
+          "king_wen": 48,
+          "name": "井"
+        },
+        {
+          "position": 5,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "011100",
+          "hexagram_id": "hex-032",
+          "king_wen": 32,
+          "name": "恆"
+        },
+        {
+          "position": 6,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "011111",
+          "hexagram_id": "hex-044",
+          "king_wen": 44,
+          "name": "姤"
+        }
+      ],
+      "definitions": {
+        "cuo": "all six lines inverted",
+        "zong": "six-line order reversed",
+        "hu": "lower mutual trigram from lines 2-4; upper mutual trigram from lines 3-5",
+        "jiao": "upper and lower trigrams exchanged"
+      }
+    },
+    {
+      "hexagram_id": "hex-029",
+      "base_binary": "010010",
+      "cuo": {
+        "binary": "101101",
+        "hexagram_id": "hex-030",
+        "king_wen": 30,
+        "name": "離"
+      },
+      "zong": {
+        "binary": "010010",
+        "hexagram_id": "hex-029",
+        "king_wen": 29,
+        "name": "坎"
+      },
+      "hu": {
+        "binary": "100001",
+        "hexagram_id": "hex-027",
+        "king_wen": 27,
+        "name": "頤"
+      },
+      "jiao": {
+        "binary": "010010",
+        "hexagram_id": "hex-029",
+        "king_wen": 29,
+        "name": "坎"
+      },
+      "single_line_changes": [
+        {
+          "position": 1,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "110010",
+          "hexagram_id": "hex-060",
+          "king_wen": 60,
+          "name": "節"
+        },
+        {
+          "position": 2,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "000010",
+          "hexagram_id": "hex-008",
+          "king_wen": 8,
+          "name": "比"
+        },
+        {
+          "position": 3,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "011010",
+          "hexagram_id": "hex-048",
+          "king_wen": 48,
+          "name": "井"
+        },
+        {
+          "position": 4,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "010110",
+          "hexagram_id": "hex-047",
+          "king_wen": 47,
+          "name": "困"
+        },
+        {
+          "position": 5,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "010000",
+          "hexagram_id": "hex-007",
+          "king_wen": 7,
+          "name": "師"
+        },
+        {
+          "position": 6,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "010011",
+          "hexagram_id": "hex-059",
+          "king_wen": 59,
+          "name": "渙"
+        }
+      ],
+      "definitions": {
+        "cuo": "all six lines inverted",
+        "zong": "six-line order reversed",
+        "hu": "lower mutual trigram from lines 2-4; upper mutual trigram from lines 3-5",
+        "jiao": "upper and lower trigrams exchanged"
+      }
+    },
+    {
+      "hexagram_id": "hex-030",
+      "base_binary": "101101",
+      "cuo": {
+        "binary": "010010",
+        "hexagram_id": "hex-029",
+        "king_wen": 29,
+        "name": "坎"
+      },
+      "zong": {
+        "binary": "101101",
+        "hexagram_id": "hex-030",
+        "king_wen": 30,
+        "name": "離"
+      },
+      "hu": {
+        "binary": "011110",
+        "hexagram_id": "hex-028",
+        "king_wen": 28,
+        "name": "大過"
+      },
+      "jiao": {
+        "binary": "101101",
+        "hexagram_id": "hex-030",
+        "king_wen": 30,
+        "name": "離"
+      },
+      "single_line_changes": [
+        {
+          "position": 1,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "001101",
+          "hexagram_id": "hex-056",
+          "king_wen": 56,
+          "name": "旅"
+        },
+        {
+          "position": 2,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "111101",
+          "hexagram_id": "hex-014",
+          "king_wen": 14,
+          "name": "大有"
+        },
+        {
+          "position": 3,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "100101",
+          "hexagram_id": "hex-021",
+          "king_wen": 21,
+          "name": "噬嗑"
+        },
+        {
+          "position": 4,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "101001",
+          "hexagram_id": "hex-022",
+          "king_wen": 22,
+          "name": "賁"
+        },
+        {
+          "position": 5,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "101111",
+          "hexagram_id": "hex-013",
+          "king_wen": 13,
+          "name": "同人"
+        },
+        {
+          "position": 6,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "101100",
+          "hexagram_id": "hex-055",
+          "king_wen": 55,
+          "name": "豐"
+        }
+      ],
+      "definitions": {
+        "cuo": "all six lines inverted",
+        "zong": "six-line order reversed",
+        "hu": "lower mutual trigram from lines 2-4; upper mutual trigram from lines 3-5",
+        "jiao": "upper and lower trigrams exchanged"
+      }
+    },
+    {
+      "hexagram_id": "hex-031",
+      "base_binary": "001110",
+      "cuo": {
+        "binary": "110001",
+        "hexagram_id": "hex-041",
+        "king_wen": 41,
+        "name": "損"
+      },
+      "zong": {
+        "binary": "011100",
+        "hexagram_id": "hex-032",
+        "king_wen": 32,
+        "name": "恆"
+      },
+      "hu": {
+        "binary": "011111",
+        "hexagram_id": "hex-044",
+        "king_wen": 44,
+        "name": "姤"
+      },
+      "jiao": {
+        "binary": "110001",
+        "hexagram_id": "hex-041",
+        "king_wen": 41,
+        "name": "損"
+      },
+      "single_line_changes": [
+        {
+          "position": 1,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "101110",
+          "hexagram_id": "hex-049",
+          "king_wen": 49,
+          "name": "革"
+        },
+        {
+          "position": 2,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "011110",
+          "hexagram_id": "hex-028",
+          "king_wen": 28,
+          "name": "大過"
+        },
+        {
+          "position": 3,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "000110",
+          "hexagram_id": "hex-045",
+          "king_wen": 45,
+          "name": "萃"
+        },
+        {
+          "position": 4,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "001010",
+          "hexagram_id": "hex-039",
+          "king_wen": 39,
+          "name": "蹇"
+        },
+        {
+          "position": 5,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "001100",
+          "hexagram_id": "hex-062",
+          "king_wen": 62,
+          "name": "小過"
+        },
+        {
+          "position": 6,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "001111",
+          "hexagram_id": "hex-033",
+          "king_wen": 33,
+          "name": "遯"
+        }
+      ],
+      "definitions": {
+        "cuo": "all six lines inverted",
+        "zong": "six-line order reversed",
+        "hu": "lower mutual trigram from lines 2-4; upper mutual trigram from lines 3-5",
+        "jiao": "upper and lower trigrams exchanged"
+      }
+    },
+    {
+      "hexagram_id": "hex-032",
+      "base_binary": "011100",
+      "cuo": {
+        "binary": "100011",
+        "hexagram_id": "hex-042",
+        "king_wen": 42,
+        "name": "益"
+      },
+      "zong": {
+        "binary": "001110",
+        "hexagram_id": "hex-031",
+        "king_wen": 31,
+        "name": "咸"
+      },
+      "hu": {
+        "binary": "111110",
+        "hexagram_id": "hex-043",
+        "king_wen": 43,
+        "name": "夬"
+      },
+      "jiao": {
+        "binary": "100011",
+        "hexagram_id": "hex-042",
+        "king_wen": 42,
+        "name": "益"
+      },
+      "single_line_changes": [
+        {
+          "position": 1,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "111100",
+          "hexagram_id": "hex-034",
+          "king_wen": 34,
+          "name": "大壯"
+        },
+        {
+          "position": 2,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "001100",
+          "hexagram_id": "hex-062",
+          "king_wen": 62,
+          "name": "小過"
+        },
+        {
+          "position": 3,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "010100",
+          "hexagram_id": "hex-040",
+          "king_wen": 40,
+          "name": "解"
+        },
+        {
+          "position": 4,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "011000",
+          "hexagram_id": "hex-046",
+          "king_wen": 46,
+          "name": "升"
+        },
+        {
+          "position": 5,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "011110",
+          "hexagram_id": "hex-028",
+          "king_wen": 28,
+          "name": "大過"
+        },
+        {
+          "position": 6,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "011101",
+          "hexagram_id": "hex-050",
+          "king_wen": 50,
+          "name": "鼎"
+        }
+      ],
+      "definitions": {
+        "cuo": "all six lines inverted",
+        "zong": "six-line order reversed",
+        "hu": "lower mutual trigram from lines 2-4; upper mutual trigram from lines 3-5",
+        "jiao": "upper and lower trigrams exchanged"
+      }
+    },
+    {
+      "hexagram_id": "hex-033",
+      "base_binary": "001111",
+      "cuo": {
+        "binary": "110000",
+        "hexagram_id": "hex-019",
+        "king_wen": 19,
+        "name": "臨"
+      },
+      "zong": {
+        "binary": "111100",
+        "hexagram_id": "hex-034",
+        "king_wen": 34,
+        "name": "大壯"
+      },
+      "hu": {
+        "binary": "011111",
+        "hexagram_id": "hex-044",
+        "king_wen": 44,
+        "name": "姤"
+      },
+      "jiao": {
+        "binary": "111001",
+        "hexagram_id": "hex-026",
+        "king_wen": 26,
+        "name": "大畜"
+      },
+      "single_line_changes": [
+        {
+          "position": 1,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "101111",
+          "hexagram_id": "hex-013",
+          "king_wen": 13,
+          "name": "同人"
+        },
+        {
+          "position": 2,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "011111",
+          "hexagram_id": "hex-044",
+          "king_wen": 44,
+          "name": "姤"
+        },
+        {
+          "position": 3,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "000111",
+          "hexagram_id": "hex-012",
+          "king_wen": 12,
+          "name": "否"
+        },
+        {
+          "position": 4,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "001011",
+          "hexagram_id": "hex-053",
+          "king_wen": 53,
+          "name": "漸"
+        },
+        {
+          "position": 5,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "001101",
+          "hexagram_id": "hex-056",
+          "king_wen": 56,
+          "name": "旅"
+        },
+        {
+          "position": 6,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "001110",
+          "hexagram_id": "hex-031",
+          "king_wen": 31,
+          "name": "咸"
+        }
+      ],
+      "definitions": {
+        "cuo": "all six lines inverted",
+        "zong": "six-line order reversed",
+        "hu": "lower mutual trigram from lines 2-4; upper mutual trigram from lines 3-5",
+        "jiao": "upper and lower trigrams exchanged"
+      }
+    },
+    {
+      "hexagram_id": "hex-034",
+      "base_binary": "111100",
+      "cuo": {
+        "binary": "000011",
+        "hexagram_id": "hex-020",
+        "king_wen": 20,
+        "name": "觀"
+      },
+      "zong": {
+        "binary": "001111",
+        "hexagram_id": "hex-033",
+        "king_wen": 33,
+        "name": "遯"
+      },
+      "hu": {
+        "binary": "111110",
+        "hexagram_id": "hex-043",
+        "king_wen": 43,
+        "name": "夬"
+      },
+      "jiao": {
+        "binary": "100111",
+        "hexagram_id": "hex-025",
+        "king_wen": 25,
+        "name": "无妄"
+      },
+      "single_line_changes": [
+        {
+          "position": 1,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "011100",
+          "hexagram_id": "hex-032",
+          "king_wen": 32,
+          "name": "恆"
+        },
+        {
+          "position": 2,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "101100",
+          "hexagram_id": "hex-055",
+          "king_wen": 55,
+          "name": "豐"
+        },
+        {
+          "position": 3,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "110100",
+          "hexagram_id": "hex-054",
+          "king_wen": 54,
+          "name": "歸妹"
+        },
+        {
+          "position": 4,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "111000",
+          "hexagram_id": "hex-011",
+          "king_wen": 11,
+          "name": "泰"
+        },
+        {
+          "position": 5,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "111110",
+          "hexagram_id": "hex-043",
+          "king_wen": 43,
+          "name": "夬"
+        },
+        {
+          "position": 6,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "111101",
+          "hexagram_id": "hex-014",
+          "king_wen": 14,
+          "name": "大有"
+        }
+      ],
+      "definitions": {
+        "cuo": "all six lines inverted",
+        "zong": "six-line order reversed",
+        "hu": "lower mutual trigram from lines 2-4; upper mutual trigram from lines 3-5",
+        "jiao": "upper and lower trigrams exchanged"
+      }
+    },
+    {
+      "hexagram_id": "hex-035",
+      "base_binary": "000101",
+      "cuo": {
+        "binary": "111010",
+        "hexagram_id": "hex-005",
+        "king_wen": 5,
+        "name": "需"
+      },
+      "zong": {
+        "binary": "101000",
+        "hexagram_id": "hex-036",
+        "king_wen": 36,
+        "name": "明夷"
+      },
+      "hu": {
+        "binary": "001010",
+        "hexagram_id": "hex-039",
+        "king_wen": 39,
+        "name": "蹇"
+      },
+      "jiao": {
+        "binary": "101000",
+        "hexagram_id": "hex-036",
+        "king_wen": 36,
+        "name": "明夷"
+      },
+      "single_line_changes": [
+        {
+          "position": 1,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "100101",
+          "hexagram_id": "hex-021",
+          "king_wen": 21,
+          "name": "噬嗑"
+        },
+        {
+          "position": 2,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "010101",
+          "hexagram_id": "hex-064",
+          "king_wen": 64,
+          "name": "未濟"
+        },
+        {
+          "position": 3,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "001101",
+          "hexagram_id": "hex-056",
+          "king_wen": 56,
+          "name": "旅"
+        },
+        {
+          "position": 4,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "000001",
+          "hexagram_id": "hex-023",
+          "king_wen": 23,
+          "name": "剝"
+        },
+        {
+          "position": 5,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "000111",
+          "hexagram_id": "hex-012",
+          "king_wen": 12,
+          "name": "否"
+        },
+        {
+          "position": 6,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "000100",
+          "hexagram_id": "hex-016",
+          "king_wen": 16,
+          "name": "豫"
+        }
+      ],
+      "definitions": {
+        "cuo": "all six lines inverted",
+        "zong": "six-line order reversed",
+        "hu": "lower mutual trigram from lines 2-4; upper mutual trigram from lines 3-5",
+        "jiao": "upper and lower trigrams exchanged"
+      }
+    },
+    {
+      "hexagram_id": "hex-036",
+      "base_binary": "101000",
+      "cuo": {
+        "binary": "010111",
+        "hexagram_id": "hex-006",
+        "king_wen": 6,
+        "name": "訟"
+      },
+      "zong": {
+        "binary": "000101",
+        "hexagram_id": "hex-035",
+        "king_wen": 35,
+        "name": "晉"
+      },
+      "hu": {
+        "binary": "010100",
+        "hexagram_id": "hex-040",
+        "king_wen": 40,
+        "name": "解"
+      },
+      "jiao": {
+        "binary": "000101",
+        "hexagram_id": "hex-035",
+        "king_wen": 35,
+        "name": "晉"
+      },
+      "single_line_changes": [
+        {
+          "position": 1,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "001000",
+          "hexagram_id": "hex-015",
+          "king_wen": 15,
+          "name": "謙"
+        },
+        {
+          "position": 2,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "111000",
+          "hexagram_id": "hex-011",
+          "king_wen": 11,
+          "name": "泰"
+        },
+        {
+          "position": 3,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "100000",
+          "hexagram_id": "hex-024",
+          "king_wen": 24,
+          "name": "復"
+        },
+        {
+          "position": 4,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "101100",
+          "hexagram_id": "hex-055",
+          "king_wen": 55,
+          "name": "豐"
+        },
+        {
+          "position": 5,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "101010",
+          "hexagram_id": "hex-063",
+          "king_wen": 63,
+          "name": "既濟"
+        },
+        {
+          "position": 6,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "101001",
+          "hexagram_id": "hex-022",
+          "king_wen": 22,
+          "name": "賁"
+        }
+      ],
+      "definitions": {
+        "cuo": "all six lines inverted",
+        "zong": "six-line order reversed",
+        "hu": "lower mutual trigram from lines 2-4; upper mutual trigram from lines 3-5",
+        "jiao": "upper and lower trigrams exchanged"
+      }
+    },
+    {
+      "hexagram_id": "hex-037",
+      "base_binary": "101011",
+      "cuo": {
+        "binary": "010100",
+        "hexagram_id": "hex-040",
+        "king_wen": 40,
+        "name": "解"
+      },
+      "zong": {
+        "binary": "110101",
+        "hexagram_id": "hex-038",
+        "king_wen": 38,
+        "name": "睽"
+      },
+      "hu": {
+        "binary": "010101",
+        "hexagram_id": "hex-064",
+        "king_wen": 64,
+        "name": "未濟"
+      },
+      "jiao": {
+        "binary": "011101",
+        "hexagram_id": "hex-050",
+        "king_wen": 50,
+        "name": "鼎"
+      },
+      "single_line_changes": [
+        {
+          "position": 1,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "001011",
+          "hexagram_id": "hex-053",
+          "king_wen": 53,
+          "name": "漸"
+        },
+        {
+          "position": 2,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "111011",
+          "hexagram_id": "hex-009",
+          "king_wen": 9,
+          "name": "小畜"
+        },
+        {
+          "position": 3,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "100011",
+          "hexagram_id": "hex-042",
+          "king_wen": 42,
+          "name": "益"
+        },
+        {
+          "position": 4,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "101111",
+          "hexagram_id": "hex-013",
+          "king_wen": 13,
+          "name": "同人"
+        },
+        {
+          "position": 5,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "101001",
+          "hexagram_id": "hex-022",
+          "king_wen": 22,
+          "name": "賁"
+        },
+        {
+          "position": 6,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "101010",
+          "hexagram_id": "hex-063",
+          "king_wen": 63,
+          "name": "既濟"
+        }
+      ],
+      "definitions": {
+        "cuo": "all six lines inverted",
+        "zong": "six-line order reversed",
+        "hu": "lower mutual trigram from lines 2-4; upper mutual trigram from lines 3-5",
+        "jiao": "upper and lower trigrams exchanged"
+      }
+    },
+    {
+      "hexagram_id": "hex-038",
+      "base_binary": "110101",
+      "cuo": {
+        "binary": "001010",
+        "hexagram_id": "hex-039",
+        "king_wen": 39,
+        "name": "蹇"
+      },
+      "zong": {
+        "binary": "101011",
+        "hexagram_id": "hex-037",
+        "king_wen": 37,
+        "name": "家人"
+      },
+      "hu": {
+        "binary": "101010",
+        "hexagram_id": "hex-063",
+        "king_wen": 63,
+        "name": "既濟"
+      },
+      "jiao": {
+        "binary": "101110",
+        "hexagram_id": "hex-049",
+        "king_wen": 49,
+        "name": "革"
+      },
+      "single_line_changes": [
+        {
+          "position": 1,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "010101",
+          "hexagram_id": "hex-064",
+          "king_wen": 64,
+          "name": "未濟"
+        },
+        {
+          "position": 2,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "100101",
+          "hexagram_id": "hex-021",
+          "king_wen": 21,
+          "name": "噬嗑"
+        },
+        {
+          "position": 3,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "111101",
+          "hexagram_id": "hex-014",
+          "king_wen": 14,
+          "name": "大有"
+        },
+        {
+          "position": 4,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "110001",
+          "hexagram_id": "hex-041",
+          "king_wen": 41,
+          "name": "損"
+        },
+        {
+          "position": 5,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "110111",
+          "hexagram_id": "hex-010",
+          "king_wen": 10,
+          "name": "履"
+        },
+        {
+          "position": 6,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "110100",
+          "hexagram_id": "hex-054",
+          "king_wen": 54,
+          "name": "歸妹"
+        }
+      ],
+      "definitions": {
+        "cuo": "all six lines inverted",
+        "zong": "six-line order reversed",
+        "hu": "lower mutual trigram from lines 2-4; upper mutual trigram from lines 3-5",
+        "jiao": "upper and lower trigrams exchanged"
+      }
+    },
+    {
+      "hexagram_id": "hex-039",
+      "base_binary": "001010",
+      "cuo": {
+        "binary": "110101",
+        "hexagram_id": "hex-038",
+        "king_wen": 38,
+        "name": "睽"
+      },
+      "zong": {
+        "binary": "010100",
+        "hexagram_id": "hex-040",
+        "king_wen": 40,
+        "name": "解"
+      },
+      "hu": {
+        "binary": "010101",
+        "hexagram_id": "hex-064",
+        "king_wen": 64,
+        "name": "未濟"
+      },
+      "jiao": {
+        "binary": "010001",
+        "hexagram_id": "hex-004",
+        "king_wen": 4,
+        "name": "蒙"
+      },
+      "single_line_changes": [
+        {
+          "position": 1,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "101010",
+          "hexagram_id": "hex-063",
+          "king_wen": 63,
+          "name": "既濟"
+        },
+        {
+          "position": 2,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "011010",
+          "hexagram_id": "hex-048",
+          "king_wen": 48,
+          "name": "井"
+        },
+        {
+          "position": 3,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "000010",
+          "hexagram_id": "hex-008",
+          "king_wen": 8,
+          "name": "比"
+        },
+        {
+          "position": 4,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "001110",
+          "hexagram_id": "hex-031",
+          "king_wen": 31,
+          "name": "咸"
+        },
+        {
+          "position": 5,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "001000",
+          "hexagram_id": "hex-015",
+          "king_wen": 15,
+          "name": "謙"
+        },
+        {
+          "position": 6,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "001011",
+          "hexagram_id": "hex-053",
+          "king_wen": 53,
+          "name": "漸"
+        }
+      ],
+      "definitions": {
+        "cuo": "all six lines inverted",
+        "zong": "six-line order reversed",
+        "hu": "lower mutual trigram from lines 2-4; upper mutual trigram from lines 3-5",
+        "jiao": "upper and lower trigrams exchanged"
+      }
+    },
+    {
+      "hexagram_id": "hex-040",
+      "base_binary": "010100",
+      "cuo": {
+        "binary": "101011",
+        "hexagram_id": "hex-037",
+        "king_wen": 37,
+        "name": "家人"
+      },
+      "zong": {
+        "binary": "001010",
+        "hexagram_id": "hex-039",
+        "king_wen": 39,
+        "name": "蹇"
+      },
+      "hu": {
+        "binary": "101010",
+        "hexagram_id": "hex-063",
+        "king_wen": 63,
+        "name": "既濟"
+      },
+      "jiao": {
+        "binary": "100010",
+        "hexagram_id": "hex-003",
+        "king_wen": 3,
+        "name": "屯"
+      },
+      "single_line_changes": [
+        {
+          "position": 1,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "110100",
+          "hexagram_id": "hex-054",
+          "king_wen": 54,
+          "name": "歸妹"
+        },
+        {
+          "position": 2,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "000100",
+          "hexagram_id": "hex-016",
+          "king_wen": 16,
+          "name": "豫"
+        },
+        {
+          "position": 3,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "011100",
+          "hexagram_id": "hex-032",
+          "king_wen": 32,
+          "name": "恆"
+        },
+        {
+          "position": 4,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "010000",
+          "hexagram_id": "hex-007",
+          "king_wen": 7,
+          "name": "師"
+        },
+        {
+          "position": 5,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "010110",
+          "hexagram_id": "hex-047",
+          "king_wen": 47,
+          "name": "困"
+        },
+        {
+          "position": 6,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "010101",
+          "hexagram_id": "hex-064",
+          "king_wen": 64,
+          "name": "未濟"
+        }
+      ],
+      "definitions": {
+        "cuo": "all six lines inverted",
+        "zong": "six-line order reversed",
+        "hu": "lower mutual trigram from lines 2-4; upper mutual trigram from lines 3-5",
+        "jiao": "upper and lower trigrams exchanged"
+      }
+    },
+    {
+      "hexagram_id": "hex-041",
+      "base_binary": "110001",
+      "cuo": {
+        "binary": "001110",
+        "hexagram_id": "hex-031",
+        "king_wen": 31,
+        "name": "咸"
+      },
+      "zong": {
+        "binary": "100011",
+        "hexagram_id": "hex-042",
+        "king_wen": 42,
+        "name": "益"
+      },
+      "hu": {
+        "binary": "100000",
+        "hexagram_id": "hex-024",
+        "king_wen": 24,
+        "name": "復"
+      },
+      "jiao": {
+        "binary": "001110",
+        "hexagram_id": "hex-031",
+        "king_wen": 31,
+        "name": "咸"
+      },
+      "single_line_changes": [
+        {
+          "position": 1,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "010001",
+          "hexagram_id": "hex-004",
+          "king_wen": 4,
+          "name": "蒙"
+        },
+        {
+          "position": 2,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "100001",
+          "hexagram_id": "hex-027",
+          "king_wen": 27,
+          "name": "頤"
+        },
+        {
+          "position": 3,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "111001",
+          "hexagram_id": "hex-026",
+          "king_wen": 26,
+          "name": "大畜"
+        },
+        {
+          "position": 4,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "110101",
+          "hexagram_id": "hex-038",
+          "king_wen": 38,
+          "name": "睽"
+        },
+        {
+          "position": 5,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "110011",
+          "hexagram_id": "hex-061",
+          "king_wen": 61,
+          "name": "中孚"
+        },
+        {
+          "position": 6,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "110000",
+          "hexagram_id": "hex-019",
+          "king_wen": 19,
+          "name": "臨"
+        }
+      ],
+      "definitions": {
+        "cuo": "all six lines inverted",
+        "zong": "six-line order reversed",
+        "hu": "lower mutual trigram from lines 2-4; upper mutual trigram from lines 3-5",
+        "jiao": "upper and lower trigrams exchanged"
+      }
+    },
+    {
+      "hexagram_id": "hex-042",
+      "base_binary": "100011",
+      "cuo": {
+        "binary": "011100",
+        "hexagram_id": "hex-032",
+        "king_wen": 32,
+        "name": "恆"
+      },
+      "zong": {
+        "binary": "110001",
+        "hexagram_id": "hex-041",
+        "king_wen": 41,
+        "name": "損"
+      },
+      "hu": {
+        "binary": "000001",
+        "hexagram_id": "hex-023",
+        "king_wen": 23,
+        "name": "剝"
+      },
+      "jiao": {
+        "binary": "011100",
+        "hexagram_id": "hex-032",
+        "king_wen": 32,
+        "name": "恆"
+      },
+      "single_line_changes": [
+        {
+          "position": 1,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "000011",
+          "hexagram_id": "hex-020",
+          "king_wen": 20,
+          "name": "觀"
+        },
+        {
+          "position": 2,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "110011",
+          "hexagram_id": "hex-061",
+          "king_wen": 61,
+          "name": "中孚"
+        },
+        {
+          "position": 3,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "101011",
+          "hexagram_id": "hex-037",
+          "king_wen": 37,
+          "name": "家人"
+        },
+        {
+          "position": 4,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "100111",
+          "hexagram_id": "hex-025",
+          "king_wen": 25,
+          "name": "无妄"
+        },
+        {
+          "position": 5,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "100001",
+          "hexagram_id": "hex-027",
+          "king_wen": 27,
+          "name": "頤"
+        },
+        {
+          "position": 6,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "100010",
+          "hexagram_id": "hex-003",
+          "king_wen": 3,
+          "name": "屯"
+        }
+      ],
+      "definitions": {
+        "cuo": "all six lines inverted",
+        "zong": "six-line order reversed",
+        "hu": "lower mutual trigram from lines 2-4; upper mutual trigram from lines 3-5",
+        "jiao": "upper and lower trigrams exchanged"
+      }
+    },
+    {
+      "hexagram_id": "hex-043",
+      "base_binary": "111110",
+      "cuo": {
+        "binary": "000001",
+        "hexagram_id": "hex-023",
+        "king_wen": 23,
+        "name": "剝"
+      },
+      "zong": {
+        "binary": "011111",
+        "hexagram_id": "hex-044",
+        "king_wen": 44,
+        "name": "姤"
+      },
+      "hu": {
+        "binary": "111111",
+        "hexagram_id": "hex-001",
+        "king_wen": 1,
+        "name": "乾"
+      },
+      "jiao": {
+        "binary": "110111",
+        "hexagram_id": "hex-010",
+        "king_wen": 10,
+        "name": "履"
+      },
+      "single_line_changes": [
+        {
+          "position": 1,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "011110",
+          "hexagram_id": "hex-028",
+          "king_wen": 28,
+          "name": "大過"
+        },
+        {
+          "position": 2,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "101110",
+          "hexagram_id": "hex-049",
+          "king_wen": 49,
+          "name": "革"
+        },
+        {
+          "position": 3,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "110110",
+          "hexagram_id": "hex-058",
+          "king_wen": 58,
+          "name": "兌"
+        },
+        {
+          "position": 4,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "111010",
+          "hexagram_id": "hex-005",
+          "king_wen": 5,
+          "name": "需"
+        },
+        {
+          "position": 5,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "111100",
+          "hexagram_id": "hex-034",
+          "king_wen": 34,
+          "name": "大壯"
+        },
+        {
+          "position": 6,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "111111",
+          "hexagram_id": "hex-001",
+          "king_wen": 1,
+          "name": "乾"
+        }
+      ],
+      "definitions": {
+        "cuo": "all six lines inverted",
+        "zong": "six-line order reversed",
+        "hu": "lower mutual trigram from lines 2-4; upper mutual trigram from lines 3-5",
+        "jiao": "upper and lower trigrams exchanged"
+      }
+    },
+    {
+      "hexagram_id": "hex-044",
+      "base_binary": "011111",
+      "cuo": {
+        "binary": "100000",
+        "hexagram_id": "hex-024",
+        "king_wen": 24,
+        "name": "復"
+      },
+      "zong": {
+        "binary": "111110",
+        "hexagram_id": "hex-043",
+        "king_wen": 43,
+        "name": "夬"
+      },
+      "hu": {
+        "binary": "111111",
+        "hexagram_id": "hex-001",
+        "king_wen": 1,
+        "name": "乾"
+      },
+      "jiao": {
+        "binary": "111011",
+        "hexagram_id": "hex-009",
+        "king_wen": 9,
+        "name": "小畜"
+      },
+      "single_line_changes": [
+        {
+          "position": 1,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "111111",
+          "hexagram_id": "hex-001",
+          "king_wen": 1,
+          "name": "乾"
+        },
+        {
+          "position": 2,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "001111",
+          "hexagram_id": "hex-033",
+          "king_wen": 33,
+          "name": "遯"
+        },
+        {
+          "position": 3,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "010111",
+          "hexagram_id": "hex-006",
+          "king_wen": 6,
+          "name": "訟"
+        },
+        {
+          "position": 4,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "011011",
+          "hexagram_id": "hex-057",
+          "king_wen": 57,
+          "name": "巽"
+        },
+        {
+          "position": 5,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "011101",
+          "hexagram_id": "hex-050",
+          "king_wen": 50,
+          "name": "鼎"
+        },
+        {
+          "position": 6,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "011110",
+          "hexagram_id": "hex-028",
+          "king_wen": 28,
+          "name": "大過"
+        }
+      ],
+      "definitions": {
+        "cuo": "all six lines inverted",
+        "zong": "six-line order reversed",
+        "hu": "lower mutual trigram from lines 2-4; upper mutual trigram from lines 3-5",
+        "jiao": "upper and lower trigrams exchanged"
+      }
+    },
+    {
+      "hexagram_id": "hex-045",
+      "base_binary": "000110",
+      "cuo": {
+        "binary": "111001",
+        "hexagram_id": "hex-026",
+        "king_wen": 26,
+        "name": "大畜"
+      },
+      "zong": {
+        "binary": "011000",
+        "hexagram_id": "hex-046",
+        "king_wen": 46,
+        "name": "升"
+      },
+      "hu": {
+        "binary": "001011",
+        "hexagram_id": "hex-053",
+        "king_wen": 53,
+        "name": "漸"
+      },
+      "jiao": {
+        "binary": "110000",
+        "hexagram_id": "hex-019",
+        "king_wen": 19,
+        "name": "臨"
+      },
+      "single_line_changes": [
+        {
+          "position": 1,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "100110",
+          "hexagram_id": "hex-017",
+          "king_wen": 17,
+          "name": "隨"
+        },
+        {
+          "position": 2,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "010110",
+          "hexagram_id": "hex-047",
+          "king_wen": 47,
+          "name": "困"
+        },
+        {
+          "position": 3,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "001110",
+          "hexagram_id": "hex-031",
+          "king_wen": 31,
+          "name": "咸"
+        },
+        {
+          "position": 4,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "000010",
+          "hexagram_id": "hex-008",
+          "king_wen": 8,
+          "name": "比"
+        },
+        {
+          "position": 5,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "000100",
+          "hexagram_id": "hex-016",
+          "king_wen": 16,
+          "name": "豫"
+        },
+        {
+          "position": 6,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "000111",
+          "hexagram_id": "hex-012",
+          "king_wen": 12,
+          "name": "否"
+        }
+      ],
+      "definitions": {
+        "cuo": "all six lines inverted",
+        "zong": "six-line order reversed",
+        "hu": "lower mutual trigram from lines 2-4; upper mutual trigram from lines 3-5",
+        "jiao": "upper and lower trigrams exchanged"
+      }
+    },
+    {
+      "hexagram_id": "hex-046",
+      "base_binary": "011000",
+      "cuo": {
+        "binary": "100111",
+        "hexagram_id": "hex-025",
+        "king_wen": 25,
+        "name": "无妄"
+      },
+      "zong": {
+        "binary": "000110",
+        "hexagram_id": "hex-045",
+        "king_wen": 45,
+        "name": "萃"
+      },
+      "hu": {
+        "binary": "110100",
+        "hexagram_id": "hex-054",
+        "king_wen": 54,
+        "name": "歸妹"
+      },
+      "jiao": {
+        "binary": "000011",
+        "hexagram_id": "hex-020",
+        "king_wen": 20,
+        "name": "觀"
+      },
+      "single_line_changes": [
+        {
+          "position": 1,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "111000",
+          "hexagram_id": "hex-011",
+          "king_wen": 11,
+          "name": "泰"
+        },
+        {
+          "position": 2,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "001000",
+          "hexagram_id": "hex-015",
+          "king_wen": 15,
+          "name": "謙"
+        },
+        {
+          "position": 3,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "010000",
+          "hexagram_id": "hex-007",
+          "king_wen": 7,
+          "name": "師"
+        },
+        {
+          "position": 4,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "011100",
+          "hexagram_id": "hex-032",
+          "king_wen": 32,
+          "name": "恆"
+        },
+        {
+          "position": 5,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "011010",
+          "hexagram_id": "hex-048",
+          "king_wen": 48,
+          "name": "井"
+        },
+        {
+          "position": 6,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "011001",
+          "hexagram_id": "hex-018",
+          "king_wen": 18,
+          "name": "蠱"
+        }
+      ],
+      "definitions": {
+        "cuo": "all six lines inverted",
+        "zong": "six-line order reversed",
+        "hu": "lower mutual trigram from lines 2-4; upper mutual trigram from lines 3-5",
+        "jiao": "upper and lower trigrams exchanged"
+      }
+    },
+    {
+      "hexagram_id": "hex-047",
+      "base_binary": "010110",
+      "cuo": {
+        "binary": "101001",
+        "hexagram_id": "hex-022",
+        "king_wen": 22,
+        "name": "賁"
+      },
+      "zong": {
+        "binary": "011010",
+        "hexagram_id": "hex-048",
+        "king_wen": 48,
+        "name": "井"
+      },
+      "hu": {
+        "binary": "101011",
+        "hexagram_id": "hex-037",
+        "king_wen": 37,
+        "name": "家人"
+      },
+      "jiao": {
+        "binary": "110010",
+        "hexagram_id": "hex-060",
+        "king_wen": 60,
+        "name": "節"
+      },
+      "single_line_changes": [
+        {
+          "position": 1,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "110110",
+          "hexagram_id": "hex-058",
+          "king_wen": 58,
+          "name": "兌"
+        },
+        {
+          "position": 2,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "000110",
+          "hexagram_id": "hex-045",
+          "king_wen": 45,
+          "name": "萃"
+        },
+        {
+          "position": 3,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "011110",
+          "hexagram_id": "hex-028",
+          "king_wen": 28,
+          "name": "大過"
+        },
+        {
+          "position": 4,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "010010",
+          "hexagram_id": "hex-029",
+          "king_wen": 29,
+          "name": "坎"
+        },
+        {
+          "position": 5,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "010100",
+          "hexagram_id": "hex-040",
+          "king_wen": 40,
+          "name": "解"
+        },
+        {
+          "position": 6,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "010111",
+          "hexagram_id": "hex-006",
+          "king_wen": 6,
+          "name": "訟"
+        }
+      ],
+      "definitions": {
+        "cuo": "all six lines inverted",
+        "zong": "six-line order reversed",
+        "hu": "lower mutual trigram from lines 2-4; upper mutual trigram from lines 3-5",
+        "jiao": "upper and lower trigrams exchanged"
+      }
+    },
+    {
+      "hexagram_id": "hex-048",
+      "base_binary": "011010",
+      "cuo": {
+        "binary": "100101",
+        "hexagram_id": "hex-021",
+        "king_wen": 21,
+        "name": "噬嗑"
+      },
+      "zong": {
+        "binary": "010110",
+        "hexagram_id": "hex-047",
+        "king_wen": 47,
+        "name": "困"
+      },
+      "hu": {
+        "binary": "110101",
+        "hexagram_id": "hex-038",
+        "king_wen": 38,
+        "name": "睽"
+      },
+      "jiao": {
+        "binary": "010011",
+        "hexagram_id": "hex-059",
+        "king_wen": 59,
+        "name": "渙"
+      },
+      "single_line_changes": [
+        {
+          "position": 1,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "111010",
+          "hexagram_id": "hex-005",
+          "king_wen": 5,
+          "name": "需"
+        },
+        {
+          "position": 2,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "001010",
+          "hexagram_id": "hex-039",
+          "king_wen": 39,
+          "name": "蹇"
+        },
+        {
+          "position": 3,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "010010",
+          "hexagram_id": "hex-029",
+          "king_wen": 29,
+          "name": "坎"
+        },
+        {
+          "position": 4,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "011110",
+          "hexagram_id": "hex-028",
+          "king_wen": 28,
+          "name": "大過"
+        },
+        {
+          "position": 5,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "011000",
+          "hexagram_id": "hex-046",
+          "king_wen": 46,
+          "name": "升"
+        },
+        {
+          "position": 6,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "011011",
+          "hexagram_id": "hex-057",
+          "king_wen": 57,
+          "name": "巽"
+        }
+      ],
+      "definitions": {
+        "cuo": "all six lines inverted",
+        "zong": "six-line order reversed",
+        "hu": "lower mutual trigram from lines 2-4; upper mutual trigram from lines 3-5",
+        "jiao": "upper and lower trigrams exchanged"
+      }
+    },
+    {
+      "hexagram_id": "hex-049",
+      "base_binary": "101110",
+      "cuo": {
+        "binary": "010001",
+        "hexagram_id": "hex-004",
+        "king_wen": 4,
+        "name": "蒙"
+      },
+      "zong": {
+        "binary": "011101",
+        "hexagram_id": "hex-050",
+        "king_wen": 50,
+        "name": "鼎"
+      },
+      "hu": {
+        "binary": "011111",
+        "hexagram_id": "hex-044",
+        "king_wen": 44,
+        "name": "姤"
+      },
+      "jiao": {
+        "binary": "110101",
+        "hexagram_id": "hex-038",
+        "king_wen": 38,
+        "name": "睽"
+      },
+      "single_line_changes": [
+        {
+          "position": 1,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "001110",
+          "hexagram_id": "hex-031",
+          "king_wen": 31,
+          "name": "咸"
+        },
+        {
+          "position": 2,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "111110",
+          "hexagram_id": "hex-043",
+          "king_wen": 43,
+          "name": "夬"
+        },
+        {
+          "position": 3,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "100110",
+          "hexagram_id": "hex-017",
+          "king_wen": 17,
+          "name": "隨"
+        },
+        {
+          "position": 4,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "101010",
+          "hexagram_id": "hex-063",
+          "king_wen": 63,
+          "name": "既濟"
+        },
+        {
+          "position": 5,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "101100",
+          "hexagram_id": "hex-055",
+          "king_wen": 55,
+          "name": "豐"
+        },
+        {
+          "position": 6,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "101111",
+          "hexagram_id": "hex-013",
+          "king_wen": 13,
+          "name": "同人"
+        }
+      ],
+      "definitions": {
+        "cuo": "all six lines inverted",
+        "zong": "six-line order reversed",
+        "hu": "lower mutual trigram from lines 2-4; upper mutual trigram from lines 3-5",
+        "jiao": "upper and lower trigrams exchanged"
+      }
+    },
+    {
+      "hexagram_id": "hex-050",
+      "base_binary": "011101",
+      "cuo": {
+        "binary": "100010",
+        "hexagram_id": "hex-003",
+        "king_wen": 3,
+        "name": "屯"
+      },
+      "zong": {
+        "binary": "101110",
+        "hexagram_id": "hex-049",
+        "king_wen": 49,
+        "name": "革"
+      },
+      "hu": {
+        "binary": "111110",
+        "hexagram_id": "hex-043",
+        "king_wen": 43,
+        "name": "夬"
+      },
+      "jiao": {
+        "binary": "101011",
+        "hexagram_id": "hex-037",
+        "king_wen": 37,
+        "name": "家人"
+      },
+      "single_line_changes": [
+        {
+          "position": 1,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "111101",
+          "hexagram_id": "hex-014",
+          "king_wen": 14,
+          "name": "大有"
+        },
+        {
+          "position": 2,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "001101",
+          "hexagram_id": "hex-056",
+          "king_wen": 56,
+          "name": "旅"
+        },
+        {
+          "position": 3,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "010101",
+          "hexagram_id": "hex-064",
+          "king_wen": 64,
+          "name": "未濟"
+        },
+        {
+          "position": 4,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "011001",
+          "hexagram_id": "hex-018",
+          "king_wen": 18,
+          "name": "蠱"
+        },
+        {
+          "position": 5,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "011111",
+          "hexagram_id": "hex-044",
+          "king_wen": 44,
+          "name": "姤"
+        },
+        {
+          "position": 6,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "011100",
+          "hexagram_id": "hex-032",
+          "king_wen": 32,
+          "name": "恆"
+        }
+      ],
+      "definitions": {
+        "cuo": "all six lines inverted",
+        "zong": "six-line order reversed",
+        "hu": "lower mutual trigram from lines 2-4; upper mutual trigram from lines 3-5",
+        "jiao": "upper and lower trigrams exchanged"
+      }
+    },
+    {
+      "hexagram_id": "hex-051",
+      "base_binary": "100100",
+      "cuo": {
+        "binary": "011011",
+        "hexagram_id": "hex-057",
+        "king_wen": 57,
+        "name": "巽"
+      },
+      "zong": {
+        "binary": "001001",
+        "hexagram_id": "hex-052",
+        "king_wen": 52,
+        "name": "艮"
+      },
+      "hu": {
+        "binary": "001010",
+        "hexagram_id": "hex-039",
+        "king_wen": 39,
+        "name": "蹇"
+      },
+      "jiao": {
+        "binary": "100100",
+        "hexagram_id": "hex-051",
+        "king_wen": 51,
+        "name": "震"
+      },
+      "single_line_changes": [
+        {
+          "position": 1,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "000100",
+          "hexagram_id": "hex-016",
+          "king_wen": 16,
+          "name": "豫"
+        },
+        {
+          "position": 2,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "110100",
+          "hexagram_id": "hex-054",
+          "king_wen": 54,
+          "name": "歸妹"
+        },
+        {
+          "position": 3,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "101100",
+          "hexagram_id": "hex-055",
+          "king_wen": 55,
+          "name": "豐"
+        },
+        {
+          "position": 4,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "100000",
+          "hexagram_id": "hex-024",
+          "king_wen": 24,
+          "name": "復"
+        },
+        {
+          "position": 5,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "100110",
+          "hexagram_id": "hex-017",
+          "king_wen": 17,
+          "name": "隨"
+        },
+        {
+          "position": 6,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "100101",
+          "hexagram_id": "hex-021",
+          "king_wen": 21,
+          "name": "噬嗑"
+        }
+      ],
+      "definitions": {
+        "cuo": "all six lines inverted",
+        "zong": "six-line order reversed",
+        "hu": "lower mutual trigram from lines 2-4; upper mutual trigram from lines 3-5",
+        "jiao": "upper and lower trigrams exchanged"
+      }
+    },
+    {
+      "hexagram_id": "hex-052",
+      "base_binary": "001001",
+      "cuo": {
+        "binary": "110110",
+        "hexagram_id": "hex-058",
+        "king_wen": 58,
+        "name": "兌"
+      },
+      "zong": {
+        "binary": "100100",
+        "hexagram_id": "hex-051",
+        "king_wen": 51,
+        "name": "震"
+      },
+      "hu": {
+        "binary": "010100",
+        "hexagram_id": "hex-040",
+        "king_wen": 40,
+        "name": "解"
+      },
+      "jiao": {
+        "binary": "001001",
+        "hexagram_id": "hex-052",
+        "king_wen": 52,
+        "name": "艮"
+      },
+      "single_line_changes": [
+        {
+          "position": 1,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "101001",
+          "hexagram_id": "hex-022",
+          "king_wen": 22,
+          "name": "賁"
+        },
+        {
+          "position": 2,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "011001",
+          "hexagram_id": "hex-018",
+          "king_wen": 18,
+          "name": "蠱"
+        },
+        {
+          "position": 3,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "000001",
+          "hexagram_id": "hex-023",
+          "king_wen": 23,
+          "name": "剝"
+        },
+        {
+          "position": 4,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "001101",
+          "hexagram_id": "hex-056",
+          "king_wen": 56,
+          "name": "旅"
+        },
+        {
+          "position": 5,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "001011",
+          "hexagram_id": "hex-053",
+          "king_wen": 53,
+          "name": "漸"
+        },
+        {
+          "position": 6,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "001000",
+          "hexagram_id": "hex-015",
+          "king_wen": 15,
+          "name": "謙"
+        }
+      ],
+      "definitions": {
+        "cuo": "all six lines inverted",
+        "zong": "six-line order reversed",
+        "hu": "lower mutual trigram from lines 2-4; upper mutual trigram from lines 3-5",
+        "jiao": "upper and lower trigrams exchanged"
+      }
+    },
+    {
+      "hexagram_id": "hex-053",
+      "base_binary": "001011",
+      "cuo": {
+        "binary": "110100",
+        "hexagram_id": "hex-054",
+        "king_wen": 54,
+        "name": "歸妹"
+      },
+      "zong": {
+        "binary": "110100",
+        "hexagram_id": "hex-054",
+        "king_wen": 54,
+        "name": "歸妹"
+      },
+      "hu": {
+        "binary": "010101",
+        "hexagram_id": "hex-064",
+        "king_wen": 64,
+        "name": "未濟"
+      },
+      "jiao": {
+        "binary": "011001",
+        "hexagram_id": "hex-018",
+        "king_wen": 18,
+        "name": "蠱"
+      },
+      "single_line_changes": [
+        {
+          "position": 1,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "101011",
+          "hexagram_id": "hex-037",
+          "king_wen": 37,
+          "name": "家人"
+        },
+        {
+          "position": 2,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "011011",
+          "hexagram_id": "hex-057",
+          "king_wen": 57,
+          "name": "巽"
+        },
+        {
+          "position": 3,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "000011",
+          "hexagram_id": "hex-020",
+          "king_wen": 20,
+          "name": "觀"
+        },
+        {
+          "position": 4,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "001111",
+          "hexagram_id": "hex-033",
+          "king_wen": 33,
+          "name": "遯"
+        },
+        {
+          "position": 5,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "001001",
+          "hexagram_id": "hex-052",
+          "king_wen": 52,
+          "name": "艮"
+        },
+        {
+          "position": 6,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "001010",
+          "hexagram_id": "hex-039",
+          "king_wen": 39,
+          "name": "蹇"
+        }
+      ],
+      "definitions": {
+        "cuo": "all six lines inverted",
+        "zong": "six-line order reversed",
+        "hu": "lower mutual trigram from lines 2-4; upper mutual trigram from lines 3-5",
+        "jiao": "upper and lower trigrams exchanged"
+      }
+    },
+    {
+      "hexagram_id": "hex-054",
+      "base_binary": "110100",
+      "cuo": {
+        "binary": "001011",
+        "hexagram_id": "hex-053",
+        "king_wen": 53,
+        "name": "漸"
+      },
+      "zong": {
+        "binary": "001011",
+        "hexagram_id": "hex-053",
+        "king_wen": 53,
+        "name": "漸"
+      },
+      "hu": {
+        "binary": "101010",
+        "hexagram_id": "hex-063",
+        "king_wen": 63,
+        "name": "既濟"
+      },
+      "jiao": {
+        "binary": "100110",
+        "hexagram_id": "hex-017",
+        "king_wen": 17,
+        "name": "隨"
+      },
+      "single_line_changes": [
+        {
+          "position": 1,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "010100",
+          "hexagram_id": "hex-040",
+          "king_wen": 40,
+          "name": "解"
+        },
+        {
+          "position": 2,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "100100",
+          "hexagram_id": "hex-051",
+          "king_wen": 51,
+          "name": "震"
+        },
+        {
+          "position": 3,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "111100",
+          "hexagram_id": "hex-034",
+          "king_wen": 34,
+          "name": "大壯"
+        },
+        {
+          "position": 4,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "110000",
+          "hexagram_id": "hex-019",
+          "king_wen": 19,
+          "name": "臨"
+        },
+        {
+          "position": 5,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "110110",
+          "hexagram_id": "hex-058",
+          "king_wen": 58,
+          "name": "兌"
+        },
+        {
+          "position": 6,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "110101",
+          "hexagram_id": "hex-038",
+          "king_wen": 38,
+          "name": "睽"
+        }
+      ],
+      "definitions": {
+        "cuo": "all six lines inverted",
+        "zong": "six-line order reversed",
+        "hu": "lower mutual trigram from lines 2-4; upper mutual trigram from lines 3-5",
+        "jiao": "upper and lower trigrams exchanged"
+      }
+    },
+    {
+      "hexagram_id": "hex-055",
+      "base_binary": "101100",
+      "cuo": {
+        "binary": "010011",
+        "hexagram_id": "hex-059",
+        "king_wen": 59,
+        "name": "渙"
+      },
+      "zong": {
+        "binary": "001101",
+        "hexagram_id": "hex-056",
+        "king_wen": 56,
+        "name": "旅"
+      },
+      "hu": {
+        "binary": "011110",
+        "hexagram_id": "hex-028",
+        "king_wen": 28,
+        "name": "大過"
+      },
+      "jiao": {
+        "binary": "100101",
+        "hexagram_id": "hex-021",
+        "king_wen": 21,
+        "name": "噬嗑"
+      },
+      "single_line_changes": [
+        {
+          "position": 1,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "001100",
+          "hexagram_id": "hex-062",
+          "king_wen": 62,
+          "name": "小過"
+        },
+        {
+          "position": 2,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "111100",
+          "hexagram_id": "hex-034",
+          "king_wen": 34,
+          "name": "大壯"
+        },
+        {
+          "position": 3,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "100100",
+          "hexagram_id": "hex-051",
+          "king_wen": 51,
+          "name": "震"
+        },
+        {
+          "position": 4,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "101000",
+          "hexagram_id": "hex-036",
+          "king_wen": 36,
+          "name": "明夷"
+        },
+        {
+          "position": 5,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "101110",
+          "hexagram_id": "hex-049",
+          "king_wen": 49,
+          "name": "革"
+        },
+        {
+          "position": 6,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "101101",
+          "hexagram_id": "hex-030",
+          "king_wen": 30,
+          "name": "離"
+        }
+      ],
+      "definitions": {
+        "cuo": "all six lines inverted",
+        "zong": "six-line order reversed",
+        "hu": "lower mutual trigram from lines 2-4; upper mutual trigram from lines 3-5",
+        "jiao": "upper and lower trigrams exchanged"
+      }
+    },
+    {
+      "hexagram_id": "hex-056",
+      "base_binary": "001101",
+      "cuo": {
+        "binary": "110010",
+        "hexagram_id": "hex-060",
+        "king_wen": 60,
+        "name": "節"
+      },
+      "zong": {
+        "binary": "101100",
+        "hexagram_id": "hex-055",
+        "king_wen": 55,
+        "name": "豐"
+      },
+      "hu": {
+        "binary": "011110",
+        "hexagram_id": "hex-028",
+        "king_wen": 28,
+        "name": "大過"
+      },
+      "jiao": {
+        "binary": "101001",
+        "hexagram_id": "hex-022",
+        "king_wen": 22,
+        "name": "賁"
+      },
+      "single_line_changes": [
+        {
+          "position": 1,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "101101",
+          "hexagram_id": "hex-030",
+          "king_wen": 30,
+          "name": "離"
+        },
+        {
+          "position": 2,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "011101",
+          "hexagram_id": "hex-050",
+          "king_wen": 50,
+          "name": "鼎"
+        },
+        {
+          "position": 3,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "000101",
+          "hexagram_id": "hex-035",
+          "king_wen": 35,
+          "name": "晉"
+        },
+        {
+          "position": 4,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "001001",
+          "hexagram_id": "hex-052",
+          "king_wen": 52,
+          "name": "艮"
+        },
+        {
+          "position": 5,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "001111",
+          "hexagram_id": "hex-033",
+          "king_wen": 33,
+          "name": "遯"
+        },
+        {
+          "position": 6,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "001100",
+          "hexagram_id": "hex-062",
+          "king_wen": 62,
+          "name": "小過"
+        }
+      ],
+      "definitions": {
+        "cuo": "all six lines inverted",
+        "zong": "six-line order reversed",
+        "hu": "lower mutual trigram from lines 2-4; upper mutual trigram from lines 3-5",
+        "jiao": "upper and lower trigrams exchanged"
+      }
+    },
+    {
+      "hexagram_id": "hex-057",
+      "base_binary": "011011",
+      "cuo": {
+        "binary": "100100",
+        "hexagram_id": "hex-051",
+        "king_wen": 51,
+        "name": "震"
+      },
+      "zong": {
+        "binary": "110110",
+        "hexagram_id": "hex-058",
+        "king_wen": 58,
+        "name": "兌"
+      },
+      "hu": {
+        "binary": "110101",
+        "hexagram_id": "hex-038",
+        "king_wen": 38,
+        "name": "睽"
+      },
+      "jiao": {
+        "binary": "011011",
+        "hexagram_id": "hex-057",
+        "king_wen": 57,
+        "name": "巽"
+      },
+      "single_line_changes": [
+        {
+          "position": 1,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "111011",
+          "hexagram_id": "hex-009",
+          "king_wen": 9,
+          "name": "小畜"
+        },
+        {
+          "position": 2,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "001011",
+          "hexagram_id": "hex-053",
+          "king_wen": 53,
+          "name": "漸"
+        },
+        {
+          "position": 3,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "010011",
+          "hexagram_id": "hex-059",
+          "king_wen": 59,
+          "name": "渙"
+        },
+        {
+          "position": 4,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "011111",
+          "hexagram_id": "hex-044",
+          "king_wen": 44,
+          "name": "姤"
+        },
+        {
+          "position": 5,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "011001",
+          "hexagram_id": "hex-018",
+          "king_wen": 18,
+          "name": "蠱"
+        },
+        {
+          "position": 6,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "011010",
+          "hexagram_id": "hex-048",
+          "king_wen": 48,
+          "name": "井"
+        }
+      ],
+      "definitions": {
+        "cuo": "all six lines inverted",
+        "zong": "six-line order reversed",
+        "hu": "lower mutual trigram from lines 2-4; upper mutual trigram from lines 3-5",
+        "jiao": "upper and lower trigrams exchanged"
+      }
+    },
+    {
+      "hexagram_id": "hex-058",
+      "base_binary": "110110",
+      "cuo": {
+        "binary": "001001",
+        "hexagram_id": "hex-052",
+        "king_wen": 52,
+        "name": "艮"
+      },
+      "zong": {
+        "binary": "011011",
+        "hexagram_id": "hex-057",
+        "king_wen": 57,
+        "name": "巽"
+      },
+      "hu": {
+        "binary": "101011",
+        "hexagram_id": "hex-037",
+        "king_wen": 37,
+        "name": "家人"
+      },
+      "jiao": {
+        "binary": "110110",
+        "hexagram_id": "hex-058",
+        "king_wen": 58,
+        "name": "兌"
+      },
+      "single_line_changes": [
+        {
+          "position": 1,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "010110",
+          "hexagram_id": "hex-047",
+          "king_wen": 47,
+          "name": "困"
+        },
+        {
+          "position": 2,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "100110",
+          "hexagram_id": "hex-017",
+          "king_wen": 17,
+          "name": "隨"
+        },
+        {
+          "position": 3,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "111110",
+          "hexagram_id": "hex-043",
+          "king_wen": 43,
+          "name": "夬"
+        },
+        {
+          "position": 4,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "110010",
+          "hexagram_id": "hex-060",
+          "king_wen": 60,
+          "name": "節"
+        },
+        {
+          "position": 5,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "110100",
+          "hexagram_id": "hex-054",
+          "king_wen": 54,
+          "name": "歸妹"
+        },
+        {
+          "position": 6,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "110111",
+          "hexagram_id": "hex-010",
+          "king_wen": 10,
+          "name": "履"
+        }
+      ],
+      "definitions": {
+        "cuo": "all six lines inverted",
+        "zong": "six-line order reversed",
+        "hu": "lower mutual trigram from lines 2-4; upper mutual trigram from lines 3-5",
+        "jiao": "upper and lower trigrams exchanged"
+      }
+    },
+    {
+      "hexagram_id": "hex-059",
+      "base_binary": "010011",
+      "cuo": {
+        "binary": "101100",
+        "hexagram_id": "hex-055",
+        "king_wen": 55,
+        "name": "豐"
+      },
+      "zong": {
+        "binary": "110010",
+        "hexagram_id": "hex-060",
+        "king_wen": 60,
+        "name": "節"
+      },
+      "hu": {
+        "binary": "100001",
+        "hexagram_id": "hex-027",
+        "king_wen": 27,
+        "name": "頤"
+      },
+      "jiao": {
+        "binary": "011010",
+        "hexagram_id": "hex-048",
+        "king_wen": 48,
+        "name": "井"
+      },
+      "single_line_changes": [
+        {
+          "position": 1,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "110011",
+          "hexagram_id": "hex-061",
+          "king_wen": 61,
+          "name": "中孚"
+        },
+        {
+          "position": 2,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "000011",
+          "hexagram_id": "hex-020",
+          "king_wen": 20,
+          "name": "觀"
+        },
+        {
+          "position": 3,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "011011",
+          "hexagram_id": "hex-057",
+          "king_wen": 57,
+          "name": "巽"
+        },
+        {
+          "position": 4,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "010111",
+          "hexagram_id": "hex-006",
+          "king_wen": 6,
+          "name": "訟"
+        },
+        {
+          "position": 5,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "010001",
+          "hexagram_id": "hex-004",
+          "king_wen": 4,
+          "name": "蒙"
+        },
+        {
+          "position": 6,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "010010",
+          "hexagram_id": "hex-029",
+          "king_wen": 29,
+          "name": "坎"
+        }
+      ],
+      "definitions": {
+        "cuo": "all six lines inverted",
+        "zong": "six-line order reversed",
+        "hu": "lower mutual trigram from lines 2-4; upper mutual trigram from lines 3-5",
+        "jiao": "upper and lower trigrams exchanged"
+      }
+    },
+    {
+      "hexagram_id": "hex-060",
+      "base_binary": "110010",
+      "cuo": {
+        "binary": "001101",
+        "hexagram_id": "hex-056",
+        "king_wen": 56,
+        "name": "旅"
+      },
+      "zong": {
+        "binary": "010011",
+        "hexagram_id": "hex-059",
+        "king_wen": 59,
+        "name": "渙"
+      },
+      "hu": {
+        "binary": "100001",
+        "hexagram_id": "hex-027",
+        "king_wen": 27,
+        "name": "頤"
+      },
+      "jiao": {
+        "binary": "010110",
+        "hexagram_id": "hex-047",
+        "king_wen": 47,
+        "name": "困"
+      },
+      "single_line_changes": [
+        {
+          "position": 1,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "010010",
+          "hexagram_id": "hex-029",
+          "king_wen": 29,
+          "name": "坎"
+        },
+        {
+          "position": 2,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "100010",
+          "hexagram_id": "hex-003",
+          "king_wen": 3,
+          "name": "屯"
+        },
+        {
+          "position": 3,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "111010",
+          "hexagram_id": "hex-005",
+          "king_wen": 5,
+          "name": "需"
+        },
+        {
+          "position": 4,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "110110",
+          "hexagram_id": "hex-058",
+          "king_wen": 58,
+          "name": "兌"
+        },
+        {
+          "position": 5,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "110000",
+          "hexagram_id": "hex-019",
+          "king_wen": 19,
+          "name": "臨"
+        },
+        {
+          "position": 6,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "110011",
+          "hexagram_id": "hex-061",
+          "king_wen": 61,
+          "name": "中孚"
+        }
+      ],
+      "definitions": {
+        "cuo": "all six lines inverted",
+        "zong": "six-line order reversed",
+        "hu": "lower mutual trigram from lines 2-4; upper mutual trigram from lines 3-5",
+        "jiao": "upper and lower trigrams exchanged"
+      }
+    },
+    {
+      "hexagram_id": "hex-061",
+      "base_binary": "110011",
+      "cuo": {
+        "binary": "001100",
+        "hexagram_id": "hex-062",
+        "king_wen": 62,
+        "name": "小過"
+      },
+      "zong": {
+        "binary": "110011",
+        "hexagram_id": "hex-061",
+        "king_wen": 61,
+        "name": "中孚"
+      },
+      "hu": {
+        "binary": "100001",
+        "hexagram_id": "hex-027",
+        "king_wen": 27,
+        "name": "頤"
+      },
+      "jiao": {
+        "binary": "011110",
+        "hexagram_id": "hex-028",
+        "king_wen": 28,
+        "name": "大過"
+      },
+      "single_line_changes": [
+        {
+          "position": 1,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "010011",
+          "hexagram_id": "hex-059",
+          "king_wen": 59,
+          "name": "渙"
+        },
+        {
+          "position": 2,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "100011",
+          "hexagram_id": "hex-042",
+          "king_wen": 42,
+          "name": "益"
+        },
+        {
+          "position": 3,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "111011",
+          "hexagram_id": "hex-009",
+          "king_wen": 9,
+          "name": "小畜"
+        },
+        {
+          "position": 4,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "110111",
+          "hexagram_id": "hex-010",
+          "king_wen": 10,
+          "name": "履"
+        },
+        {
+          "position": 5,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "110001",
+          "hexagram_id": "hex-041",
+          "king_wen": 41,
+          "name": "損"
+        },
+        {
+          "position": 6,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "110010",
+          "hexagram_id": "hex-060",
+          "king_wen": 60,
+          "name": "節"
+        }
+      ],
+      "definitions": {
+        "cuo": "all six lines inverted",
+        "zong": "six-line order reversed",
+        "hu": "lower mutual trigram from lines 2-4; upper mutual trigram from lines 3-5",
+        "jiao": "upper and lower trigrams exchanged"
+      }
+    },
+    {
+      "hexagram_id": "hex-062",
+      "base_binary": "001100",
+      "cuo": {
+        "binary": "110011",
+        "hexagram_id": "hex-061",
+        "king_wen": 61,
+        "name": "中孚"
+      },
+      "zong": {
+        "binary": "001100",
+        "hexagram_id": "hex-062",
+        "king_wen": 62,
+        "name": "小過"
+      },
+      "hu": {
+        "binary": "011110",
+        "hexagram_id": "hex-028",
+        "king_wen": 28,
+        "name": "大過"
+      },
+      "jiao": {
+        "binary": "100001",
+        "hexagram_id": "hex-027",
+        "king_wen": 27,
+        "name": "頤"
+      },
+      "single_line_changes": [
+        {
+          "position": 1,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "101100",
+          "hexagram_id": "hex-055",
+          "king_wen": 55,
+          "name": "豐"
+        },
+        {
+          "position": 2,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "011100",
+          "hexagram_id": "hex-032",
+          "king_wen": 32,
+          "name": "恆"
+        },
+        {
+          "position": 3,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "000100",
+          "hexagram_id": "hex-016",
+          "king_wen": 16,
+          "name": "豫"
+        },
+        {
+          "position": 4,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "001000",
+          "hexagram_id": "hex-015",
+          "king_wen": 15,
+          "name": "謙"
+        },
+        {
+          "position": 5,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "001110",
+          "hexagram_id": "hex-031",
+          "king_wen": 31,
+          "name": "咸"
+        },
+        {
+          "position": 6,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "001101",
+          "hexagram_id": "hex-056",
+          "king_wen": 56,
+          "name": "旅"
+        }
+      ],
+      "definitions": {
+        "cuo": "all six lines inverted",
+        "zong": "six-line order reversed",
+        "hu": "lower mutual trigram from lines 2-4; upper mutual trigram from lines 3-5",
+        "jiao": "upper and lower trigrams exchanged"
+      }
+    },
+    {
+      "hexagram_id": "hex-063",
+      "base_binary": "101010",
+      "cuo": {
+        "binary": "010101",
+        "hexagram_id": "hex-064",
+        "king_wen": 64,
+        "name": "未濟"
+      },
+      "zong": {
+        "binary": "010101",
+        "hexagram_id": "hex-064",
+        "king_wen": 64,
+        "name": "未濟"
+      },
+      "hu": {
+        "binary": "010101",
+        "hexagram_id": "hex-064",
+        "king_wen": 64,
+        "name": "未濟"
+      },
+      "jiao": {
+        "binary": "010101",
+        "hexagram_id": "hex-064",
+        "king_wen": 64,
+        "name": "未濟"
+      },
+      "single_line_changes": [
+        {
+          "position": 1,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "001010",
+          "hexagram_id": "hex-039",
+          "king_wen": 39,
+          "name": "蹇"
+        },
+        {
+          "position": 2,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "111010",
+          "hexagram_id": "hex-005",
+          "king_wen": 5,
+          "name": "需"
+        },
+        {
+          "position": 3,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "100010",
+          "hexagram_id": "hex-003",
+          "king_wen": 3,
+          "name": "屯"
+        },
+        {
+          "position": 4,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "101110",
+          "hexagram_id": "hex-049",
+          "king_wen": 49,
+          "name": "革"
+        },
+        {
+          "position": 5,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "101000",
+          "hexagram_id": "hex-036",
+          "king_wen": 36,
+          "name": "明夷"
+        },
+        {
+          "position": 6,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "101011",
+          "hexagram_id": "hex-037",
+          "king_wen": 37,
+          "name": "家人"
+        }
+      ],
+      "definitions": {
+        "cuo": "all six lines inverted",
+        "zong": "six-line order reversed",
+        "hu": "lower mutual trigram from lines 2-4; upper mutual trigram from lines 3-5",
+        "jiao": "upper and lower trigrams exchanged"
+      }
+    },
+    {
+      "hexagram_id": "hex-064",
+      "base_binary": "010101",
+      "cuo": {
+        "binary": "101010",
+        "hexagram_id": "hex-063",
+        "king_wen": 63,
+        "name": "既濟"
+      },
+      "zong": {
+        "binary": "101010",
+        "hexagram_id": "hex-063",
+        "king_wen": 63,
+        "name": "既濟"
+      },
+      "hu": {
+        "binary": "101010",
+        "hexagram_id": "hex-063",
+        "king_wen": 63,
+        "name": "既濟"
+      },
+      "jiao": {
+        "binary": "101010",
+        "hexagram_id": "hex-063",
+        "king_wen": 63,
+        "name": "既濟"
+      },
+      "single_line_changes": [
+        {
+          "position": 1,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "110101",
+          "hexagram_id": "hex-038",
+          "king_wen": 38,
+          "name": "睽"
+        },
+        {
+          "position": 2,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "000101",
+          "hexagram_id": "hex-035",
+          "king_wen": 35,
+          "name": "晉"
+        },
+        {
+          "position": 3,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "011101",
+          "hexagram_id": "hex-050",
+          "king_wen": 50,
+          "name": "鼎"
+        },
+        {
+          "position": 4,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "010001",
+          "hexagram_id": "hex-004",
+          "king_wen": 4,
+          "name": "蒙"
+        },
+        {
+          "position": 5,
+          "from_bit": "0",
+          "to_bit": "1",
+          "binary": "010111",
+          "hexagram_id": "hex-006",
+          "king_wen": 6,
+          "name": "訟"
+        },
+        {
+          "position": 6,
+          "from_bit": "1",
+          "to_bit": "0",
+          "binary": "010100",
+          "hexagram_id": "hex-040",
+          "king_wen": 40,
+          "name": "解"
+        }
+      ],
+      "definitions": {
+        "cuo": "all six lines inverted",
+        "zong": "six-line order reversed",
+        "hu": "lower mutual trigram from lines 2-4; upper mutual trigram from lines 3-5",
+        "jiao": "upper and lower trigrams exchanged"
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schema": "hexlang.tool-sft-data/2.0",
+  "created_at": "2026-11-29T18:54:44.695328+00:00",
+  "seed": 42,
+  "eval_ratio": 0.1,
+  "git_commit": "0516be683f1fb8c428879ab8ac283bb97284b29f",
+  "code_sha256": "ffb5680d6fc433430cb3bf575b2ea5a1c02b9fe69121726b6a60769fbb0c9efa",
+  "encoder_sha256": "57b22bac1d87ecc22cb0b1b3dd3bc6a9abda9ca99cb9fe609a178637e81db23d",
+  "source_sha256": {
+    "expand_data": "c239bd60008b8818c90750911137db04d01614336131cba0f3053a4d3df400a1",
+    "hexagrams": "76aaab352b5844a7e8fb1f249ff1b99dee71ffa60b1f9e38d6b975cc03f5f120",
+    "hex64_full": "dd73957a684671fe156f977b2cd15bb650258b3ec6bbec25fc895d821d5c2dae"
+  },
+  "test_source": "data/test_hex64.jsonl",
+  "test_source_sha256": "b557889dabb96f9eed9f9292e56f906172178005c9f29868e50856a2e6dc4a80",
+  "files": {
+    "train": {
+      "path": "data/training/hex64_tool_sft_v13/train.jsonl",
+      "sha256": "7557f8d22c4d3a06bf3fc26a71cf69ddaa9f7cfbdcb52702b1c157e6008bb03b"
+    },
+    "eval": {
+      "path": "data/training/hex64_tool_sft_v13/eval.jsonl",
+      "sha256": "12f6366c1dc46b93d1ca392e29eff73fa7e0b832fcae67c74baf4343a42d6e8f"
+    },
+    "test": {
+      "path": "data/training/hex64_tool_sft_v13/test_hex64_engine.jsonl",
+      "sha256": "10b4cfb050f37d74ea0feee065f822975d2ee5bbe26276e02afdc1b30a2e3fc4"
+    }
+  },
+  "quality": {
+    "status": "pass",
+    "prompt_count": 6104,
+    "train_count": 5696,
+    "eval_count": 408,
+    "fidelity_count": 3200,
+    "eval_test_count": 20,
+    "prompt_leak_count": 0,
+    "record_error_count": 0,
+    "group_overlap_count": 0,
+    "template_body_overlap_count": 0,
+    "eval_scene_count": 10,
+    "missing_eval_scenes": [],
+    "gold_source": "Hex64Encoder"
+  }
+}

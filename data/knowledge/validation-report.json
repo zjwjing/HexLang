@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-11-28",
+  "status": "passed",
+  "checks": {
+    "trigrams": 8,
+    "hexagrams": 64,
+    "najia_lines": 384,
+    "relations": 64,
+    "golden_vectors": 5,
+    "unique_king_wen": 64,
+    "unique_binaries": 64,
+    "unique_glyphs": 64
+  },
+  "invariants": [
+    "binary is bottom-to-top; 1=yang, 0=yin",
+    "glyph code point follows King Wen order U+4DC0..U+4DFF",
+    "ying_yao = ((shi_yao + 2) mod 6) + 1",
+    "line yin/yang matches the source hexagram bit",
+    "gan-zhi matches the eight-trigram najia table",
+    "six-relative is derived from palace element and branch element"
+  ],
+  "errors": [],
+  "quarantined": [
+    {
+      "path": "data/hex64_full.json",
+      "reason": "classical text fields are cross-hexagram misaligned; structural tags remain separately usable"
+    },
+    {
+      "path": "data/train_hex64.jsonl",
+      "reason": "extreme duplication; not an evaluation corpus"
+    },
+    {
+      "path": "data/test_result_v1.jsonl",
+      "reason": "empty outputs marked as hits; not valid evaluation evidence"
+    },
+    {
+      "source_id": "S006",
+      "reason": "candidate text contains at least one line-label error (地山谦 六三/九三) and requires collation"
+    }
+  ],
+  "source_hashes": {
+    "data/reference/zenodo-hexagrams-cc0.json": "0517b1af05df39db37ea9d2f096244df74e450e41465ebf826af24593bb222fa",
+    "data/reference/zenodo-lines-cc0.json": "20fde919e53ace400320ce5f038b9720f7cab595a2fb700dcd09ecaabdc45d98",
+    "data/yijing_reference.json": "c110fef51ac9b75867a6729ec6a40ef8fd27371eb344c2f3f7f5285519ecd307"
+  }
+}

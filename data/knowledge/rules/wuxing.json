@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "order": [
+    "木",
+    "火",
+    "土",
+    "金",
+    "水"
+  ],
+  "sheng": {
+    "木": "火",
+    "火": "土",
+    "土": "金",
+    "金": "水",
+    "水": "木"
+  },
+  "ke": {
+    "木": "土",
+    "土": "水",
+    "水": "火",
+    "火": "金",
+    "金": "木"
+  },
+  "six_relative": {
+    "same": "兄弟",
+    "palace_generates_branch": "子孙",
+    "branch_generates_palace": "父母",
+    "palace_controls_branch": "妻财",
+    "branch_controls_palace": "官鬼"
+  },
+  "source_ids": [
+    "S003",
+    "S006"
+  ]
+}

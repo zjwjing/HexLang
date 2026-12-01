@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0.0",
+  "convention": "line positions are 1=bottom, 6=top; binaries are bottom-to-top",
+  "vectors": [
+    {
+      "id": "GV-001",
+      "hexagram_id": "hex-001",
+      "binary": "111111",
+      "cuo": 2,
+      "zong": 1,
+      "hu": 1,
+      "jiao": 1,
+      "single_line_changes": [
+        44,
+        13,
+        10,
+        9,
+        14,
+        43
+      ]
+    },
+    {
+      "id": "GV-002",
+      "hexagram_id": "hex-002",
+      "binary": "000000",
+      "cuo": 1,
+      "zong": 2,
+      "hu": 2,
+      "jiao": 2,
+      "single_line_changes": [
+        24,
+        7,
+        15,
+        16,
+        8,
+        23
+      ]
+    },
+    {
+      "id": "GV-003",
+      "hexagram_id": "hex-019",
+      "binary": "110000",
+      "cuo": 33,
+      "zong": 20,
+      "hu": 24,
+      "jiao": 45,
+      "single_line_changes": [
+        7,
+        24,
+        11,
+        54,
+        60,
+        41
+      ]
+    },
+    {
+      "id": "GV-004",
+      "hexagram_id": "hex-024",
+      "binary": "100000",
+      "cuo": 44,
+      "zong": 23,
+      "hu": 2,
+      "jiao": 16,
+      "single_line_changes": [
+        2,
+        19,
+        36,
+        51,
+        3,
+        27
+      ]
+    },
+    {
+      "id": "GV-005",
+      "hexagram_id": "hex-003",
+      "binary": "100010",
+      "cuo": 50,
+      "zong": 4,
+      "hu": 23,
+      "jiao": 40,
+      "single_line_changes": [
+        8,
+        60,
+        63,
+        17,
+        24,
+        42
+      ]
+    }
+  ]
+}
