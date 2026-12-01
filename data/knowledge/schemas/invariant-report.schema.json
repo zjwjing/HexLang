@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "hexlang.hexagram-invariant-report/1.0",
+  "title": "HexLang hexagram algebra invariant report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "scope", "datasetSha256", "results", "summary", "counterexamples"],
+  "properties": {
+    "schema": { "const": "hexlang.hexagram-invariant-report/1.0" },
+    "scope": { "type": "string", "enum": ["all", "single", "set"] },
+    "datasetSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "results": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "passed", "passRate", "checked", "failed", "counterexamples"],
+        "properties": {
+          "name": {
+            "enum": [
+              "closure",
+              "involution",
+              "commutativity",
+              "group",
+              "mutual-convergence",
+              "change-cancellation",
+              "data-consistency"
+            ]
+          },
+          "passed": { "type": "boolean" },
+          "passRate": { "type": "number", "minimum": 0, "maximum": 100 },
+          "checked": { "type": "integer", "minimum": 0 },
+          "failed": { "type": "integer", "minimum": 0 },
+          "counterexamples": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["invariant", "hexagram", "path", "expected", "actual"],
+              "properties": {
+                "invariant": { "type": "string" },
+                "operator": { "type": ["string", "null"] },
+                "hexagram": { "type": "string" },
+                "path": { "type": "array", "items": { "type": "string" } },
+                "expected": { "type": "string" },
+                "actual": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["total", "pass", "fail"],
+      "properties": {
+        "total": { "type": "integer", "minimum": 1 },
+        "pass": { "type": "integer", "minimum": 0 },
+        "fail": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "counterexamples": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["invariant", "hexagram", "path", "expected", "actual"],
+        "properties": {
+          "invariant": { "type": "string" },
+          "operator": { "type": ["string", "null"] },
+          "hexagram": { "type": "string" },
+          "path": { "type": "array", "items": { "type": "string" } },
+          "expected": { "type": "string" },
+          "actual": { "type": "string" }
+        }
+      }
+    }
+  }
+}

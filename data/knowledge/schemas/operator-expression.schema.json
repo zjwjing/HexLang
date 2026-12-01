@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "hexlang.hexagram-operator-expression/1.0",
+  "title": "HexLang hexagram operator composition expression",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["steps", "normalized", "initial"],
+  "properties": {
+    "steps": { "type": "integer", "minimum": 1, "maximum": 256 },
+    "normalized": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 256,
+      "items": { "enum": ["identity", "invert", "reverse", "mutual", "exchange", "change"] }
+    },
+    "initial": {
+      "oneOf": [
+        { "type": "string", "pattern": "^[01]{6}$" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "value"],
+          "properties": {
+            "kind": { "enum": ["binary", "king_wen", "xiantian"] },
+            "value": { "type": ["string", "integer"] }
+          }
+        }
+      ]
+    }
+  }
+}

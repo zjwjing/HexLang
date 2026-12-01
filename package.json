@@ -14,6 +14,10 @@
       "import": "./src/database.js",
       "types": "./src/database.d.ts"
     },
+    "./algebra": {
+      "import": "./src/algebra/index.js",
+      "types": "./src/algebra/algebra.d.ts"
+    },
     "./data": "./data/hex64_engineering.json"
   },
   "files": [
@@ -50,7 +54,7 @@
     "bench:full": "node benchmarks/bench-core.js --table",
     "bench:api": "node benchmarks/api-bench.js --quick",
     "bench:load": "node benchmarks/load-test.js --quick",
-    "bench:regression": "node --test benchmarks/perf-stats.test.js benchmarks/perf-regression.test.js benchmarks/computation-perf.test.js",
+    "bench:regression": "node --test benchmarks/perf-stats.test.js benchmarks/perf-regression.test.js benchmarks/computation-perf.test.js benchmarks/algebra-perf.test.js",
     "electron": "electron electron/main.js",
     "electron:smoke": "electron electron/main.js --smoke",
     "demo": "node src/core.js",
