@@ -53,7 +53,7 @@ class RuleMapper:
 
     def __init__(self, hex_db_path: Optional[str] = None):
         if hex_db_path is None:
-            hex_db_path = str(Path(__file__).parent.parent.parent / 'data' / 'hex64_full.json')
+            hex_db_path = str(Path(__file__).parent.parent.parent / 'data' / 'hex64_engineering.json')
 
         with open(hex_db_path, 'r', encoding='utf-8') as f:
             data = json.load(f)

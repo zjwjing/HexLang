@@ -31,7 +31,14 @@ AI 模型加载和管理模块
 支持 Ollama API 调用
 """
 
-from .qwen_loader import QwenLoader, load_qwen
-from .ollama_loader import OllamaLoader, load_ollama
-
 __all__ = ['QwenLoader', 'load_qwen', 'OllamaLoader', 'load_ollama']
+
+
+def __getattr__(name):
+    if name in {'QwenLoader', 'load_qwen'}:
+        from .qwen_loader import QwenLoader, load_qwen
+        return {'QwenLoader': QwenLoader, 'load_qwen': load_qwen}[name]
+    if name in {'OllamaLoader', 'load_ollama'}:
+        from .ollama_loader import OllamaLoader, load_ollama
+        return {'OllamaLoader': OllamaLoader, 'load_ollama': load_ollama}[name]
+    raise AttributeError(name)

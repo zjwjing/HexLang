@@ -61,13 +61,13 @@ class Hex64Encoder:
         # 构建 name -> hexagram 映射
         self.name_to_hex = {hex_item['name']: hex_item for hex_item in self.hex_db}
         
-        # 标签到操作码映射（从 hex64_full.json 加载）
-        full_db_path = str(Path(__file__).parent.parent.parent / 'data' / 'hex64_full.json')
+        # 标签到操作码映射（从 hex64_engineering.json 加载）
+        full_db_path = str(Path(__file__).parent.parent.parent / 'data' / 'hex64_engineering.json')
         with open(full_db_path, 'r', encoding='utf-8') as f:
             full_data = json.load(f)
             self.tag_to_op = full_data.get('tagToOp', {})
             
-        # 爻权重数据（从 hex64_full.json 加载）
+        # 爻权重数据（从 hex64_engineering.json 加载）
         self.yao_weights_db = {}
         for hex_item in full_data.get('hexagrams', []):
             if 'yao_weights' in hex_item and len(hex_item['yao_weights']) == 6:
@@ -312,17 +312,15 @@ class Hex64Encoder:
                 'parameters': {
                     'type': 'object',
                     'properties': {
-                        'input_str': {
+                        'input': {
                             'type': 'string',
-                            'description': '需要转码的输入内容，如文本、日志、指令等'
-                        },
-                        'include_details': {
-                            'type': 'boolean',
-                            'description': '是否包含详细信息（拼音、英文翻译等）',
-                            'default': True
+                            'description': '需要转码的输入内容，如文本、日志、指令等',
+                            'minLength': 1,
+                            'maxLength': 8000,
                         }
                     },
-                    'required': ['input_str']
+                    'required': ['input'],
+                    'additionalProperties': False,
                 }
             }
         }

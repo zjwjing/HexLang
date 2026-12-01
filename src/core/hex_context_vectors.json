@@ -5,25 +5,31 @@
       "input": "CPU overload",
       "binary": "001001",
       "index": 9,
-      "context_sha256": "d963e291a387990aeb9d5c55b9a96b8ca1400e3815ff90d8353def57fe54124f"
+      "context_sha256": "9543609d16be0a485433bf5e5a3b4881905020a083f9d1e6f0cb0a4ec91682de"
     },
     {
       "input": "磁盘写满",
       "binary": "011000",
       "index": 24,
-      "context_sha256": "3fb4717eb9cceb2afd7142f2b7eb1c29f64e0e5472f1e0e35be63628f506016b"
+      "context_sha256": "8f52bf86ca1bfec90ca40117a3d629bf50677781eb9082945976bf11e8949721"
     },
     {
       "input": "service health degraded while requests queue",
       "binary": "110110",
       "index": 54,
-      "context_sha256": "8752bbb04d68184901931418b524b36d2a6aa6152cb96ff9c9661520d7ac6550"
+      "context_sha256": "03c51a32271e710b5ff930485d5ab16866c91722cf1878d3c6705634c5f29d8a"
     },
     {
       "input": "姿态示例",
       "binary": "101010",
       "index": 42,
-      "context_sha256": "bd2e2ca6fb9552a18e985f2ca312a3e932d08506b46751134883256a6b872a3c"
+      "context_sha256": "5815d836725e0297783be8f0f588c67c659fd004dad5b9d7b454bde402457500"
+    },
+    {
+      "input": "CPU overload 🚀",
+      "binary": "101001",
+      "index": 41,
+      "context_sha256": "506972047d9d8eaa9d38d36680f353d91d8567983dc93b55ed3372f27f6e0207"
     }
   ],
   "index_feature": {

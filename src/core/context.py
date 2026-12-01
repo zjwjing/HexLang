@@ -1,5 +1,6 @@
 import hashlib
 import json
+import math
 from collections import Counter
 from pathlib import Path
 from typing import Any, Dict, Optional
@@ -14,6 +15,9 @@ DEFAULT_KNOWLEDGE_ROOT = Path(__file__).resolve().parents[2] / 'data' / 'knowled
 def _load_json(path: Path) -> Dict[str, Any]:
     with path.open('r', encoding='utf-8') as handle:
         return json.load(handle)
+
+
+CONTEXT_SCHEMA = _load_json(DEFAULT_KNOWLEDGE_ROOT / 'schemas' / 'hex-context.schema.json')
 
 
 def _djb2_u32(text: str) -> int:
@@ -160,17 +164,8 @@ class HexContextBuilder:
             },
         }
         fingerprint = {
-            'schema': context['schema'],
-            'input_sha256': context['input']['sha256'],
-            'algorithm': context['encoding']['algorithm'],
-            'hash': context['encoding']['hash'],
-            'index': context['encoding']['index'],
-            'binary': context['encoding']['binary'],
-            'hexagram_id': context['hexagram']['id'],
-            'knowledge_version': context['sources']['knowledge_version'],
-            'transformations': {
-                key: value['binary'] for key, value in transformations.items()
-            },
+            key: value for key, value in context.items()
+            if key not in ('features', 'context_sha256')
         }
         canonical = json.dumps(
             fingerprint,
@@ -180,6 +175,84 @@ class HexContextBuilder:
         )
         context['context_sha256'] = hashlib.sha256(canonical.encode('utf-8')).hexdigest()
         return context
+
+
+def _resolve_schema_ref(root: Dict[str, Any], ref: str) -> Dict[str, Any]:
+    if not ref.startswith('#/'):
+        raise ValueError(f'unsupported schema ref: {ref}')
+    value: Any = root
+    for key in ref[2:].split('/'):
+        value = value[key]
+    return value
+
+
+def _validate_against_schema(value: Any, schema: Dict[str, Any], root: Dict[str, Any], path: str, errors: list) -> None:
+    if '$ref' in schema:
+        _validate_against_schema(value, _resolve_schema_ref(root, schema['$ref']), root, path, errors)
+        return
+    if 'const' in schema and (type(value) is not type(schema['const']) or value != schema['const']):
+        errors.append(f"{path}: expected const {schema['const']!r}")
+    expected_type = schema.get('type')
+    valid_type = {
+        'object': isinstance(value, dict),
+        'array': isinstance(value, list),
+        'string': isinstance(value, str),
+        'boolean': isinstance(value, bool),
+        'integer': isinstance(value, int) and not isinstance(value, bool),
+        'number': isinstance(value, (int, float)) and not isinstance(value, bool) and (not isinstance(value, float) or math.isfinite(value)),
+    }.get(expected_type, True)
+    if not valid_type:
+        errors.append(f'{path}: expected {expected_type}')
+        return
+    if isinstance(value, str) and 'pattern' in schema:
+        import re
+        if re.search(schema['pattern'], value) is None:
+            errors.append(f"{path}: does not match {schema['pattern']}")
+    if isinstance(value, (int, float)) and not isinstance(value, bool):
+        if 'minimum' in schema and value < schema['minimum']:
+            errors.append(f'{path}: below minimum')
+        if 'maximum' in schema and value > schema['maximum']:
+            errors.append(f'{path}: above maximum')
+    if isinstance(value, list):
+        if 'minItems' in schema and len(value) < schema['minItems']:
+            errors.append(f'{path}: too few items')
+        if 'maxItems' in schema and len(value) > schema['maxItems']:
+            errors.append(f'{path}: too many items')
+        if 'items' in schema:
+            for index, item in enumerate(value):
+                _validate_against_schema(item, schema['items'], root, f'{path}[{index}]', errors)
+    if isinstance(value, dict):
+        for key in schema.get('required', []):
+            if key not in value:
+                errors.append(f'{path}: missing {key}')
+        for key, item in value.items():
+            if key in schema.get('properties', {}):
+                _validate_against_schema(item, schema['properties'][key], root, f'{path}.{key}', errors)
+            elif schema.get('additionalProperties') is False:
+                errors.append(f'{path}: unexpected {key}')
+
+
+def validate_hex_context(context: Dict[str, Any]) -> list:
+    errors: list = []
+    _validate_against_schema(context, CONTEXT_SCHEMA, CONTEXT_SCHEMA, '$', errors)
+    if errors:
+        return errors
+    if context['encoding']['hash'] % 64 != context['encoding']['index']:
+        errors.append('encoding.index does not match hash')
+    if context['hexagram']['binary'] != context['encoding']['binary']:
+        errors.append('hexagram.binary does not match encoding.binary')
+    fingerprint = {
+        key: value for key, value in context.items()
+        if key not in ('features', 'context_sha256')
+    }
+    canonical = json.dumps(fingerprint, ensure_ascii=False, sort_keys=True, separators=(',', ':'))
+    digest = hashlib.sha256(canonical.encode('utf-8')).hexdigest()
+    if context['context_sha256'] != digest:
+        errors.append('context_sha256 mismatch')
+    expected_feature = _index_embedding(context['encoding']['index'])
+    if any(abs(actual - expected) > 1e-12 for actual, expected in zip(context['features']['index_embedding_64d'], expected_feature)):
+        errors.append('features.index_embedding_64d does not match encoding.index')
+    return errors
 
 
 def build_hex_context(input_text: str, builder: Optional[HexContextBuilder] = None) -> Dict[str, Any]:

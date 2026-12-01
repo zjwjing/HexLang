@@ -7,6 +7,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from src.core.context import build_hex_context, format_hex_context
+from src.core import context as context_module
 from src.core.encoder import Hex64Encoder
 
 
@@ -62,6 +63,34 @@ class HexContextTests(unittest.TestCase):
     def test_canonical_files_resolve_from_project_root(self):
         context = build_hex_context('磁盘写满')
         self.assertEqual(context['encoding']['binary'], '011000')
+
+    def test_validates_a_freshly_built_context(self):
+        self.assertEqual(context_module.validate_hex_context(build_hex_context('CPU overload')), [])
+
+    def test_rejects_fields_outside_the_frozen_schema(self):
+        context = build_hex_context('CPU overload')
+        context['unexpected'] = True
+        self.assertTrue(any('unexpected' in error for error in context_module.validate_hex_context(context)))
+
+    def test_detects_authoritative_content_changed_without_updating_digest(self):
+        context = build_hex_context('CPU overload')
+        context['hexagram']['category'] = 'tampered'
+        self.assertTrue(any('context_sha256' in error for error in context_module.validate_hex_context(context)))
+
+    def test_detects_a_changed_derived_index_feature(self):
+        context = build_hex_context('CPU overload')
+        context['features']['index_embedding_64d'][0] += 0.5
+        self.assertTrue(any('index_embedding_64d' in error for error in context_module.validate_hex_context(context)))
+
+    def test_rejects_boolean_const_when_integer_is_supplied(self):
+        context = build_hex_context('CPU overload')
+        context['deterministic'] = 1
+        self.assertTrue(any('deterministic' in error for error in context_module.validate_hex_context(context)))
+
+    def test_rejects_non_finite_index_features(self):
+        context = build_hex_context('CPU overload')
+        context['features']['index_embedding_64d'][0] = float('nan')
+        self.assertTrue(any('index_embedding_64d' in error for error in context_module.validate_hex_context(context)))
 
 
 if __name__ == '__main__':

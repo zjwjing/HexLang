@@ -246,6 +246,13 @@ class FeedbackManager:
         versions_data = self._load_json(self.version_file)
         return versions_data.get('history', [])
     
+    def _version_dir(self, version: str) -> Optional[Path]:
+        if not isinstance(version, str) or not version or version in {'.', '..'}:
+            return None
+        if Path(version).name != version:
+            return None
+        return self.adapters_dir / version
+
     def save_version(self, adapter_path: str, label: str = None) -> Dict[str, Any]:
         """
         保存当前 adapter 为版本
@@ -257,7 +264,10 @@ class FeedbackManager:
         Returns:
             版本信息
         """
-        if not os.path.exists(adapter_path):
+        source_path = Path(adapter_path)
+        if not source_path.is_absolute():
+            source_path = self.base_dir / source_path
+        if not source_path.exists():
             raise FileNotFoundError(f"Adapter 路径不存在: {adapter_path}")
         
         # 生成版本号
@@ -274,10 +284,12 @@ class FeedbackManager:
             version_num = label
         
         # 复制 adapter 到版本目录
-        version_dir = self.adapters_dir / version_num
+        version_dir = self._version_dir(version_num)
+        if version_dir is None:
+            raise ValueError(f"非法版本号: {version_num}")
         if version_dir.exists():
             rmtree(version_dir)
-        copytree(adapter_path, str(version_dir))
+        copytree(str(source_path), str(version_dir))
         
         # 记录版本信息
         version_info = {
@@ -290,7 +302,7 @@ class FeedbackManager:
                 for f in filenames
             ) / (1024 * 1024),
             "feedback_count": len(self._load_json(self.feedback_file)),
-            "label": version_info.get('label', label)
+            "label": label
         }
         
         versions_data = self._load_json(self.version_file)
@@ -312,9 +324,9 @@ class FeedbackManager:
         Returns:
             是否成功
         """
-        version_dir = self.adapters_dir / version
+        version_dir = self._version_dir(version)
         
-        if not version_dir.exists():
+        if version_dir is None or not version_dir.exists():
             print(f"❌ 版本不存在: {version}")
             return False
         

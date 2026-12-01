@@ -67,21 +67,32 @@ class SemanticCache:
         with open(self.cache_path, 'w', encoding='utf-8') as f:
             json.dump(self.cache, f, ensure_ascii=False, indent=2)
 
-    def _make_key(self, hex_result: dict) -> str:
-        bin_code = hex_result.get('binary', '')
-        yao = hex_result.get('yao_weights', [0] * 6)
-        rounded = [round(w, 1) for w in yao]
-        return f"{bin_code}|{','.join(str(r) for r in rounded)}"
+    def _make_key(self, hex_result: dict, request: dict) -> str:
+        if not isinstance(request, dict):
+            raise TypeError('request must be a dict')
+        payload = {
+            'binary': hex_result.get('binary', ''),
+            'yao_weights': hex_result.get('yao_weights', []),
+            'user_id': request.get('user_id', ''),
+            'message': request.get('message', ''),
+            'history': request.get('history', []),
+            'system_prompt': request.get('system_prompt', ''),
+            'model_id': request.get('model_id', ''),
+            'adapter_id': request.get('adapter_id', ''),
+            'generation': request.get('generation', {}),
+        }
+        raw = json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(',', ':'))
+        return hashlib.sha256(raw.encode('utf-8')).hexdigest()
 
-    def get(self, hex_result: dict) -> Optional[str]:
-        key = self._make_key(hex_result)
+    def get(self, hex_result: dict, request: dict) -> Optional[str]:
+        key = self._make_key(hex_result, request)
         entry = self.cache.get(key)
         if entry:
             return entry.get('response')
         return None
 
-    def put(self, hex_result: dict, response: str):
-        key = self._make_key(hex_result)
+    def put(self, hex_result: dict, response: str, request: dict):
+        key = self._make_key(hex_result, request)
         self.cache[key] = {
             'binary': hex_result.get('binary'),
             'hex_name': hex_result.get('hex_name'),
@@ -158,6 +169,7 @@ class QwenLoader:
         self.tokenizer = None
         self.cache = SemanticCache() if enable_cache else None
         self._encoder = None
+        self._context_builder = None
         self.use_adapter = adapter_path is not None and os.path.exists(adapter_path)
         print(f"🖥️  加载模型: {self.model_path}")
         if self.use_adapter:
@@ -169,6 +181,12 @@ class QwenLoader:
             from src.core.encoder import Hex64Encoder
             self._encoder = Hex64Encoder()
         return self._encoder
+
+    def _get_context_builder(self):
+        if getattr(self, '_context_builder', None) is None:
+            from src.core.context import HexContextBuilder
+            self._context_builder = HexContextBuilder(encoder=self._get_encoder())
+        return self._context_builder
     
     def _auto_detect_model(self) -> str:
         """
@@ -299,7 +317,8 @@ class QwenLoader:
                 max_new_tokens=max_new_tokens,
                 temperature=temperature,
                 do_sample=do_sample,
-                pad_token_id=self.tokenizer.eos_token_id
+                pad_token_id=self.tokenizer.eos_token_id,
+                eos_token_id=self.tokenizer.eos_token_id
             )
         
         # 解码生成的 token
@@ -313,6 +332,7 @@ class QwenLoader:
         user_message: str,
         history: Optional[List[Dict[str, str]]] = None,
         system_prompt: Optional[str] = None,
+        user_id: Optional[str] = None,
         **kwargs
     ) -> str:
         """
@@ -330,42 +350,45 @@ class QwenLoader:
         # 1. 计算 Hex64 编码
         encoder = self._get_encoder()
         hex_result = encoder.encode(user_message)
+        active_system_prompt = system_prompt or self.SYSTEM_PROMPT
+        active_history = history[-6:] if history else []
+        request_context = {
+            'user_id': user_id or 'anonymous',
+            'message': user_message,
+            'history': active_history,
+            'system_prompt': active_system_prompt,
+            'model_id': self.model_path,
+            'adapter_id': self.adapter_path if self.use_adapter else 'base',
+            'generation': {
+                key: kwargs[key]
+                for key in ('max_new_tokens', 'temperature', 'do_sample', 'top_p', 'top_k')
+                if key in kwargs
+            },
+        }
 
         # 2. 检查语义缓存
         if self.cache:
-            cached = self.cache.get(hex_result)
+            cached = self.cache.get(hex_result, request_context)
             if cached:
                 print(f"⚡ 语义缓存命中: {hex_result['hex_name']} ({hex_result['binary']})")
                 return cached
 
         # 3. 构建消息
         messages = []
-        if system_prompt:
-            messages.append({'role': 'system', 'content': system_prompt})
-        else:
-            messages.append({'role': 'system', 'content': self.SYSTEM_PROMPT})
+        messages.append({'role': 'system', 'content': active_system_prompt})
+        messages.extend(active_history)
 
-        if history:
-            messages.extend(history[-6:])
-
-        # 在用户消息前注入 Hex64 编码上下文
-        hex_context = (
-            f"[Hex64 编码]\n"
-            f"本卦: {hex_result['hex_name']} ({hex_result['binary']})\n"
-            f"标签: {', '.join(hex_result['tags'])}\n"
-            f"权重: {hex_result['weight']}\n"
-            f"爻权重: {hex_result['yao_weights']}\n"
-            f"互卦: {hex_result['inter_hex'].get('hex_name', '无')} ({hex_result['inter_hex'].get('binary', '-')})\n"
-            f"\n{user_message}"
-        )
-        messages.append({'role': 'user', 'content': hex_context})
+        # 在用户消息前注入统一的 HexContext
+        from src.core.context import format_hex_context
+        hex_context = format_hex_context(self._get_context_builder().build(user_message))
+        messages.append({'role': 'user', 'content': f'{hex_context}\n\n{user_message}'})
 
         # 4. 调用模型
         response = self.chat(messages, **kwargs)
 
         # 5. 写入缓存
         if self.cache:
-            self.cache.put(hex_result, response)
+            self.cache.put(hex_result, response, request_context)
 
         return response
 
