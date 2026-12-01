@@ -47,12 +47,30 @@ venv/
 .env
 
 # training data (runtime generated, contains user conversations)
-data/training/
+data/training/*
+!data/training/hex64_tool_sft_v13/
+!data/training/hex64_tool_sft_v13_2_1/
+data/training/hex64_tool_sft_v13/*
+!data/training/hex64_tool_sft_v13/manifest.json
+!data/training/hex64_tool_sft_v13/train.jsonl
+!data/training/hex64_tool_sft_v13/eval.jsonl
+!data/training/hex64_tool_sft_v13/test_hex64_engine.jsonl
+!data/training/hex64_tool_sft_v13/eval_v13_holdout_408_report.json
+!data/training/hex64_tool_sft_v13/eval_v13_holdout_408_report.jsonl
+!data/training/hex64_tool_sft_v13/eval_v13_strict_20_report.json
+!data/training/hex64_tool_sft_v13/eval_v13_strict_20_report.jsonl
+!data/training/hex64_tool_sft_v13/eval_v13_role_correction.json
+data/training/hex64_tool_sft_v13_2_1/*
+!data/training/hex64_tool_sft_v13_2_1/manifest.json
+!data/training/hex64_tool_sft_v13_2_1/train.jsonl
+!data/training/hex64_tool_sft_v13_2_1/eval.jsonl
+!data/training/hex64_tool_sft_v13_2_1/test_hex64_engine.jsonl
 
 # Large model files (weight data ~33GB)
 models/qwen3-8b/
 models/Qwen/
 models/qwen3.5-9b/
+models/Qwen3.5-4B/
 models/unsloth_Qwen3.5-9B/
 models/*.safetensors
 models/*.bin
@@ -69,3 +87,5 @@ adapters/*/adapter_model.safetensors
 # Build output
 vscode-ext/out/
 *.js.map
+# Unsloth compiled cache
+unsloth_compiled_cache/

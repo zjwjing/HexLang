@@ -1,0 +1,91 @@
+{
+  "schema": "hexlang.training-manifest/1.0",
+  "created_at": "2026-11-28T16:44:08.448989+00:00",
+  "status": "complete",
+  "adapter_format": "unsloth-lora",
+  "base_model": "models/Qwen3.5-4B",
+  "precision": "bf16",
+  "data_mode": "tool-sft",
+  "data_file": "data/training/hex64_tool_sft_v5/train.jsonl",
+  "data_sha256": "cb6e69656fc77f0784612a12ce1e9d4b8da1133f7b0929c32029d9cf2ca1a471",
+  "eval_data_file": "data/training/hex64_tool_sft_v5/eval.jsonl",
+  "eval_data_sha256": "12f6366c1dc46b93d1ca392e29eff73fa7e0b832fcae67c74baf4343a42d6e8f",
+  "code_sha256": "ceaf4dcb2c9ee0f9466d63e9aeb2351a621c46891f57a66cd762e7723e72e502",
+  "train_samples": 3520,
+  "eval_samples": 408,
+  "seed": 42,
+  "packages": {
+    "unsloth": "2026.11.12",
+    "unsloth_zoo": "2026.11.12",
+    "transformers": "5.17.0",
+    "torch": "2.14.1+cu132",
+    "trl": "1.15.0",
+    "datasets": "4.8.5"
+  },
+  "config": {
+    "model": {
+      "model_name": "models/Qwen3.5-4B",
+      "max_seq_length": 1280,
+      "load_in_4bit": false,
+      "load_in_16bit": true,
+      "full_finetuning": false
+    },
+    "lora": {
+      "r": 16,
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj"
+      ],
+      "lora_alpha": 16,
+      "lora_dropout": 0,
+      "bias": "none",
+      "use_gradient_checkpointing": "unsloth",
+      "random_state": 42,
+      "use_rslora": false,
+      "loftq_config": null
+    },
+    "sft": {
+      "output_dir": "adapters/hex64-qwen3.5-4b-v5",
+      "max_length": 1280,
+      "per_device_train_batch_size": 1,
+      "gradient_accumulation_steps": 4,
+      "warmup_steps": 200,
+      "learning_rate": 0.0002,
+      "logging_steps": 10,
+      "save_steps": 200,
+      "save_total_limit": 2,
+      "save_strategy": "steps",
+      "optim": "adamw_8bit",
+      "weight_decay": 0.01,
+      "lr_scheduler_type": "cosine",
+      "bf16": true,
+      "fp16": false,
+      "gradient_checkpointing": true,
+      "gradient_checkpointing_kwargs": {
+        "use_reentrant": false
+      },
+      "assistant_only_loss": true,
+      "packing": false,
+      "dataset_num_proc": 1,
+      "dataloader_num_workers": 0,
+      "remove_unused_columns": false,
+      "report_to": "none",
+      "seed": 42,
+      "num_train_epochs": 3,
+      "eval_strategy": "steps",
+      "eval_steps": 200,
+      "load_best_model_at_end": true,
+      "metric_for_best_model": "eval_loss",
+      "greater_is_better": false
+    }
+  },
+  "metrics": {
+    "train_loss": 0.013318234080702495,
+    "best_metric": 1.9652572973427596e-06
+  }
+}
